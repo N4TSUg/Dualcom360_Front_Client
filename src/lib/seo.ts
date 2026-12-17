@@ -64,8 +64,20 @@ export function buildOrganizationJsonLd(config: SiteConfig): Record<string, unkn
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: config.legalName,
-    alternateName: config.brandShortName,
+    alternateName: config.brandName,
     email: config.email,
+    ...(config.ruc ? { taxID: config.ruc } : {}),
+    ...(config.phoneDisplay ? { telephone: config.phoneDisplay } : {}),
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Cajamarca',
+      addressCountry: 'PE',
+      ...(config.legalAddress ? { streetAddress: config.legalAddress } : {}),
+    },
+    areaServed: {
+      '@type': 'Country',
+      name: 'Perú',
+    },
     ...(config.siteUrl ? { url: config.siteUrl } : {}),
     ...(socialUrls.length > 0 ? { sameAs: socialUrls } : {}),
   };

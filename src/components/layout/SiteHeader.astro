@@ -8,10 +8,9 @@ import Icon from '@/components/ui/Icon.astro';
 
 export interface Props {
   currentPath: string;
-  showDevLogoNote?: boolean;
 }
 
-const { currentPath, showDevLogoNote = false } = Astro.props;
+const { currentPath } = Astro.props;
 
 const quoteHref = resolveQuoteActionHref(
   buildMailtoUrl({
@@ -30,7 +29,7 @@ const quoteHref = resolveQuoteActionHref(
       class="inline-flex min-h-control min-w-0 items-center rounded-corporate py-1 no-underline lg:shrink-0"
       aria-label={`${siteConfig.legalName} — Ir al inicio`}
     >
-      <BrandLogo tone="dark" size="sm" showDevNote={showDevLogoNote} />
+      <BrandLogo tone="dark" size="sm" variant="lockup" />
     </a>
 
     <nav aria-label="Navegación principal" class="hidden items-center gap-1 lg:flex">

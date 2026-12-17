@@ -117,10 +117,14 @@ test.describe('Stage 4 commercial catalog, service details, programs, blog, and 
     );
   });
 
-  test('exposes portfolio email fallback cleanly across Inicio, Nosotros, Servicios, and footer when public PDF is not yet published', async ({
+  test('blocks direct access to unapproved portfolio PDF (HTTP 404) and activates corporate email fallback across key pages', async ({
     page,
+    request,
   }) => {
-    for (const route of ['/', '/nosotros', '/servicios']) {
+    const pdfResponse = await request.get('/docs/portafolio-dualcom.pdf');
+    expect(pdfResponse.status()).toBe(404);
+
+    for (const route of ['/', '/nosotros', '/servicios', '/contacto']) {
       await page.goto(route);
       const emailBrochureLink = page.locator(
         'main a[href^="mailto:dualcomsrl@gmail.com"][href*="portafolio" i]',

@@ -1,5 +1,5 @@
 ---
-import { resolveQuoteActionHref } from '@/config/navigation';
+import { resolveQuoteActionHref, type QuoteActionContext } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
 import { buildMailtoUrl, buildWhatsAppUrl } from '@/lib/contact';
 import Button from '@/components/ui/Button.astro';
@@ -13,6 +13,7 @@ export interface Props {
   emailSubject?: string;
   ctaLabel?: string;
   ctaHref?: string;
+  quoteContext?: QuoteActionContext;
 }
 
 const {
@@ -23,6 +24,7 @@ const {
   emailSubject = 'Solicitud de cotización — DUALCOM INGENIEROS S.R.L.',
   ctaLabel = 'Solicitar cotización',
   ctaHref,
+  quoteContext,
 } = Astro.props;
 
 const mailtoHref = buildMailtoUrl({
@@ -30,10 +32,10 @@ const mailtoHref = buildMailtoUrl({
   subject: emailSubject,
 });
 
-const quoteHref = ctaHref ?? resolveQuoteActionHref(mailtoHref);
+const quoteHref = ctaHref ?? resolveQuoteActionHref(mailtoHref, quoteContext);
 const whatsappHref = buildWhatsAppUrl(
   siteConfig.whatsappNumber,
-  'Hola equipo de DUALCOM INGENIEROS S.R.L., deseo solicitar información y cotización.',
+  'Hola, quisiera recibir información sobre los servicios de DUALCOM INGENIEROS.',
 );
 ---
 
@@ -113,6 +115,19 @@ const whatsappHref = buildWhatsAppUrl(
       >
         <h3 class="m-0 text-lg font-bold text-ui-text">Canales corporativos de contacto</h3>
         <ul class="m-0 flex flex-col gap-3 p-0 text-sm text-ui-text">
+          {
+            siteConfig.phoneHref && siteConfig.phoneDisplay && (
+              <li class="flex items-start gap-3">
+                <Icon name="phone" size={18} class="mt-0.5 text-ui-primary" />
+                <a
+                  href={siteConfig.phoneHref}
+                  class="font-semibold text-ui-primary underline-offset-4 hover:text-ui-primary-hover hover:underline"
+                >
+                  {siteConfig.phoneDisplay}
+                </a>
+              </li>
+            )
+          }
           <li class="flex items-start gap-3">
             <Icon name="mail" size={18} class="mt-0.5 text-ui-primary" />
             <a
@@ -132,14 +147,16 @@ const whatsappHref = buildWhatsAppUrl(
                   rel="noopener noreferrer"
                   class="font-semibold text-ui-primary underline-offset-4 hover:text-ui-primary-hover hover:underline"
                 >
-                  Atención directa por WhatsApp corporativo
+                  WhatsApp directo ({siteConfig.phoneDisplay})
                 </a>
               </li>
             )
           }
           <li class="flex items-start gap-3">
-            <Icon name="clipboard-check" size={18} class="mt-0.5 text-ui-primary" />
-            <span>Evaluación técnico-comercial directa según sector, sede y alcance.</span>
+            <Icon name="map-pin" size={18} class="mt-0.5 text-ui-primary" />
+            <span>
+              Base operativa en {siteConfig.operatingBase} · {siteConfig.coverage}
+            </span>
           </li>
         </ul>
       </aside>

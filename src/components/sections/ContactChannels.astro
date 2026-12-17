@@ -12,7 +12,7 @@ export interface Props {
 
 const {
   emailSubject = 'Solicitud de cotización — DUALCOM INGENIEROS S.R.L.',
-  whatsappMessage = 'Hola equipo de DUALCOM INGENIEROS S.R.L., deseo realizar una consulta comercial.',
+  whatsappMessage = 'Hola, quisiera recibir información sobre los servicios de DUALCOM INGENIEROS.',
 } = Astro.props;
 
 const mailtoHref = buildMailtoUrl({
@@ -23,57 +23,69 @@ const mailtoHref = buildMailtoUrl({
 const whatsappHref = buildWhatsAppUrl(siteConfig.whatsappNumber, whatsappMessage);
 ---
 
-<div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
   <article
-    class="flex flex-col justify-between gap-5 rounded-corporate border border-ui-border bg-ui-surface p-6 sm:p-8"
+    class="flex h-full flex-col justify-between gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-petroleum bg-ui-surface p-6 shadow-xs"
   >
-    <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-3">
       <div
-        class="flex h-12 w-12 items-center justify-center rounded-corporate border border-ui-border bg-ui-background text-ui-primary"
+        class="flex h-12 w-12 items-center justify-center rounded-corporate bg-ui-nav text-brand-turquoise"
       >
-        <Icon name="mail" size={24} />
+        <Icon name="phone" size={24} />
       </div>
-      <h3 class="m-0 text-xl font-bold text-ui-text">Correo corporativo directo</h3>
-      <p class="m-0 text-base leading-relaxed text-ui-text">
-        Envíanos tu requerimiento comercial, solicitud de auditoría SG-SST, consultoría SSOMA,
-        capacitación técnica o programa DUALCOM Protege directamente a nuestra bandeja oficial.
+      <h3 class="m-0 text-xl font-bold text-ui-text">Teléfono corporativo</h3>
+      <p class="m-0 text-sm leading-relaxed text-ui-text">
+        Línea telefónica oficial para consultas comerciales, coordinación inicial y atención directa
+        con nuestro equipo.
       </p>
-      <div
-        class="rounded-corporate border border-ui-border bg-ui-background px-4 py-3 font-mono text-sm font-semibold break-all text-ui-text"
-      >
-        {siteConfig.email}
-      </div>
+      {
+        siteConfig.phoneDisplay && (
+          <div class="rounded-corporate border border-ui-border bg-ui-background px-4 py-3 font-mono text-sm font-semibold text-ui-text">
+            {siteConfig.phoneDisplay}
+          </div>
+        )
+      }
     </div>
 
     <div>
-      <Button href={mailtoHref} variant="cta" size="lg" iconLeft="mail">
-        Enviar solicitud por correo
-      </Button>
+      {
+        siteConfig.phoneHref ? (
+          <Button href={siteConfig.phoneHref} variant="primary" size="md" iconLeft="phone">
+            Llamar ahora
+          </Button>
+        ) : (
+          <Button href={mailtoHref} variant="primary" size="md" iconLeft="mail">
+            Escribir por correo
+          </Button>
+        )
+      }
     </div>
   </article>
 
   <article
     id="canal-whatsapp"
-    class="flex flex-col justify-between gap-5 rounded-corporate border border-ui-border bg-ui-surface p-6 sm:p-8"
+    class="flex h-full flex-col justify-between gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-turquoise bg-ui-surface p-6 shadow-xs"
   >
-    <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-3">
       <div
-        class="flex h-12 w-12 items-center justify-center rounded-corporate border border-ui-border bg-ui-background text-ui-primary"
+        class="flex h-12 w-12 items-center justify-center rounded-corporate bg-ui-nav text-brand-turquoise"
       >
         <Icon name="message-circle" size={24} />
       </div>
-      <h3 class="m-0 text-xl font-bold text-ui-text">Canal directo por WhatsApp</h3>
-      <p class="m-0 text-base leading-relaxed text-ui-text">
-        Mensajería directa para coordinar alcances, resolver consultas técnicas iniciales y agilizar
-        propuestas empresariales.
+      <h3 class="m-0 text-xl font-bold text-ui-text">WhatsApp empresarial</h3>
+      <p class="m-0 text-sm leading-relaxed text-ui-text">
+        Mensajería directa para coordinar alcances técnicos, resolver dudas rápidas y agilizar tu
+        solicitud de cotización.
       </p>
-
       {
-        !whatsappHref && (
+        whatsappHref && siteConfig.phoneDisplay ? (
+          <div class="rounded-corporate border border-ui-border bg-ui-background px-4 py-3 font-mono text-sm font-semibold text-ui-text">
+            {siteConfig.phoneDisplay}
+          </div>
+        ) : (
           <StatusNotice variant="info" title="Atención disponible por correo corporativo">
             <p class="m-0">
-              Mientras se habilita la línea oficial de WhatsApp, atendemos todas las solicitudes de
-              forma directa en <strong>{siteConfig.email}</strong>.
+              Atendemos todas las consultas de forma directa en <strong>{siteConfig.email}</strong>.
             </p>
           </StatusNotice>
         )
@@ -83,21 +95,43 @@ const whatsappHref = buildWhatsAppUrl(siteConfig.whatsappNumber, whatsappMessage
     <div>
       {
         whatsappHref ? (
-          <Button
-            href={whatsappHref}
-            variant="primary"
-            size="lg"
-            iconLeft="message-circle"
-            external
-          >
+          <Button href={whatsappHref} variant="cta" size="md" iconLeft="message-circle" external>
             Escribir por WhatsApp
           </Button>
         ) : (
-          <Button href={mailtoHref} variant="primary" size="lg" iconLeft="mail">
-            Coordinar por correo corporativo
+          <Button href={mailtoHref} variant="cta" size="md" iconLeft="mail">
+            Coordinar por correo
           </Button>
         )
       }
+    </div>
+  </article>
+
+  <article
+    class="flex h-full flex-col justify-between gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-yellow bg-ui-surface p-6 shadow-xs"
+  >
+    <div class="flex flex-col gap-3">
+      <div
+        class="flex h-12 w-12 items-center justify-center rounded-corporate bg-ui-nav text-brand-turquoise"
+      >
+        <Icon name="mail" size={24} />
+      </div>
+      <h3 class="m-0 text-xl font-bold text-ui-text">Correo electrónico oficial</h3>
+      <p class="m-0 text-sm leading-relaxed text-ui-text">
+        Canal formal para requerimientos detallados, solicitudes de auditoría SG-SST, propuestas
+        multisede y documentación comercial.
+      </p>
+      <div
+        class="rounded-corporate border border-ui-border bg-ui-background px-4 py-3 font-mono text-sm font-semibold break-all text-ui-text"
+      >
+        {siteConfig.email}
+      </div>
+    </div>
+
+    <div>
+      <Button href={mailtoHref} variant="secondary" size="md" iconLeft="mail">
+        Enviar correo corporativo
+      </Button>
     </div>
   </article>
 </div>

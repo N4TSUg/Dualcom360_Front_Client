@@ -31,6 +31,17 @@ export function buildWhatsAppUrl(phoneDigits: string | null, message?: string): 
   return `https://wa.me/${cleanDigits}`;
 }
 
+export function buildTelUrl(phoneDigits: string | null): string | null {
+  if (!phoneDigits) {
+    return null;
+  }
+  const cleanDigits = phoneDigits.replace(/\D/g, '');
+  if (cleanDigits.length < 8 || cleanDigits.length > 15) {
+    return null;
+  }
+  return `tel:+${cleanDigits}`;
+}
+
 export function isApprovedBrochurePath(brochureUrl: string | null): boolean {
   if (!brochureUrl) {
     return false;

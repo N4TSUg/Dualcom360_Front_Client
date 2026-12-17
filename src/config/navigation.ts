@@ -98,7 +98,7 @@ export const siteRoutes: readonly SiteRoute[] = [
     id: 'contact',
     label: 'Contacto',
     href: '/contacto',
-    status: 'planned',
+    status: 'implemented',
     publishable: true,
     inHeader: true,
     footerGroup: 'contactResources',
@@ -108,7 +108,7 @@ export const siteRoutes: readonly SiteRoute[] = [
     id: 'quote',
     label: 'Solicitar cotización',
     href: '/cotizacion',
-    status: 'planned',
+    status: 'implemented',
     publishable: true,
     inHeader: false,
     footerGroup: 'contactResources',
@@ -117,8 +117,8 @@ export const siteRoutes: readonly SiteRoute[] = [
     id: 'privacy',
     label: 'Aviso de privacidad',
     href: '/privacidad',
-    status: 'planned',
-    // Documento legal sujeto a validación final antes de indexar
+    status: 'implemented',
+    // Documento legal sujeto a validación final de Gerencia antes de indexar
     publishable: false,
     inHeader: false,
     footerGroup: 'contactResources',
@@ -154,10 +154,25 @@ export function isRouteActive(currentPathname: string, targetHref: string): bool
   return current === target || current.startsWith(`${target}/`);
 }
 
-export function resolveQuoteActionHref(fallbackMailto: string): string {
+export interface QuoteActionContext {
+  readonly serviceSlug?: string;
+  readonly program?: 'training' | 'protege' | 'protege-escolar';
+}
+
+export function resolveQuoteActionHref(
+  fallbackMailto: string,
+  context?: QuoteActionContext,
+): string {
   const quoteRoute = getRouteById('quote');
   if (quoteRoute && quoteRoute.status === 'implemented') {
-    return quoteRoute.href;
+    const params = new URLSearchParams();
+    if (context?.serviceSlug) {
+      params.set('servicio', context.serviceSlug);
+    } else if (context?.program) {
+      params.set('programa', context.program);
+    }
+    const query = params.toString();
+    return query ? `${quoteRoute.href}?${query}` : quoteRoute.href;
   }
   return fallbackMailto;
 }

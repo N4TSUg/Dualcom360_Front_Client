@@ -1,0 +1,835 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+import { buildMailtoUrl, buildWhatsAppUrl } from '@/lib/contact';
+import { buildBreadcrumbJsonLd, type BreadcrumbItem } from '@/lib/seo';
+import { ORGANIZATION_TYPES, PERU_DEPARTMENTS, QUOTE_OPTIONS, SECTOR_OPTIONS } from '@/lib/quote';
+import PageHero from '@/components/sections/PageHero.astro';
+import StatusNotice from '@/components/ui/StatusNotice.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+const breadcrumbs: readonly BreadcrumbItem[] = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Solicitar cotización' },
+];
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs, siteConfig.siteUrl);
+
+const serviceOptions = QUOTE_OPTIONS.filter((opt) => opt.group === 'servicio');
+const programOptions = QUOTE_OPTIONS.filter((opt) => opt.group === 'programa');
+const otherOptions = QUOTE_OPTIONS.filter((opt) => opt.group === 'otro');
+
+const defaultWhatsappHref =
+  buildWhatsAppUrl(
+    siteConfig.whatsappNumber,
+    'Hola, quisiera recibir información sobre los servicios de DUALCOM INGENIEROS.',
+  ) ?? '/contacto';
+const defaultMailtoHref = buildMailtoUrl({
+  email: siteConfig.email,
+  subject: 'Solicitud de cotización — DUALCOM INGENIEROS',
+});
+---
+
+<BaseLayout
+  title="Solicitar Cotización — DUALCOM INGENIEROS S.R.L."
+  description="Asistente guiado de DUALCOM INGENIEROS S.R.L. para estructurar tu solicitud de cotización en auditorías SG-SST MTPE, consultoría SSOMA, DUALCOM TRAINING o DUALCOM Protege y enviarla por WhatsApp o correo."
+  pathname="/cotizacion"
+  pageIndexable={true}
+  structuredData={breadcrumbJsonLd ? [breadcrumbJsonLd] : []}
+>
+  <PageHero
+    eyebrow="Asistente comercial · DUALCOM INGENIEROS S.R.L."
+    title="Prepara tu solicitud de cotización de forma clara y directa."
+    description="Completa los cuatro bloques para generar un resumen ordenado y editable. No almacenamos tus datos en servidores externos: tú revisas el mensaje y completas el envío desde WhatsApp o tu correo."
+    breadcrumbs={breadcrumbs}
+  >
+    <aside
+      slot="aside"
+      class="flex flex-col gap-3 rounded-corporate border-t-4 border-brand-turquoise bg-ui-nav p-6 text-ui-on-nav shadow-sm"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <Badge tone="warning" icon="shield-check">Sin registro obligatorio</Badge>
+        <span class="text-xs font-semibold text-ui-on-nav/90">4 bloques</span>
+      </div>
+      <p class="m-0 text-base font-bold text-ui-on-nav">Cómo funciona este asistente</p>
+      <ol
+        class="m-0 flex flex-col gap-2 border-t border-ui-on-nav/20 p-0 pt-3 text-sm text-ui-on-nav/95"
+      >
+        <li>1. Completa los datos generales de tu organización y requerimiento.</li>
+        <li>2. Revisa y ajusta el resumen generado localmente en tu navegador.</li>
+        <li>3. Envíalo directamente por WhatsApp, correo electrónico o cópialo al portapapeles.</li>
+      </ol>
+      <p class="m-0 border-t border-ui-on-nav/20 pt-2 text-xs text-ui-on-nav/90">
+        No solicites ni adjuntes información confidencial en este paso. Ver{' '}
+        <a href="/privacidad" class="font-semibold text-ui-on-nav underline underline-offset-2">
+          aviso de privacidad
+        </a>
+        .
+      </p>
+    </aside>
+  </PageHero>
+
+  <section
+    id="asistente-cotizacion"
+    class="border-b border-ui-border bg-ui-background py-10 lg:py-14"
+    aria-labelledby="asistente-heading"
+  >
+    <div class="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 sm:px-6">
+      <h2 id="asistente-heading" class="sr-only">Formulario guiado de solicitud de cotización</h2>
+
+      <div id="quote-prefill-notice" hidden>
+        <StatusNotice variant="info" title="Servicio o programa precargado">
+          <p id="quote-prefill-text" class="m-0"></p>
+        </StatusNotice>
+      </div>
+
+      <div
+        id="quote-error-summary"
+        role="alert"
+        tabindex="-1"
+        hidden
+        class="rounded-corporate border border-l-4 border-ui-error bg-ui-surface p-5 text-ui-text shadow-xs"
+      >
+        <div class="flex items-start gap-3">
+          <Icon name="warning" size={20} class="mt-0.5 text-ui-error" />
+          <div class="space-y-2">
+            <p class="m-0 text-sm font-bold text-ui-text">
+              Revisa los siguientes campos antes de generar el resumen:
+            </p>
+            <ul id="quote-error-list" class="m-0 list-disc space-y-1 pl-5 text-sm text-ui-text">
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <form
+        id="quote-assistant-form"
+        novalidate
+        data-corporate-email={siteConfig.email}
+        data-corporate-whatsapp={siteConfig.whatsappNumber ?? ''}
+        class="flex flex-col gap-6"
+      >
+        <!-- Bloque 1 — Organización -->
+        <fieldset
+          class="m-0 flex flex-col gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-petroleum bg-ui-surface p-6 shadow-xs sm:p-8"
+        >
+          <legend class="sr-only">Bloque 1 — Organización</legend>
+          <div class="flex items-center gap-3 border-b border-ui-border pb-4">
+            <span
+              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ui-primary text-sm font-bold text-ui-on-primary"
+              aria-hidden="true"
+            >
+              1
+            </span>
+            <div>
+              <h3 class="m-0 text-xl font-bold text-ui-text">Bloque 1 — Organización</h3>
+              <p class="m-0 text-sm text-ui-muted">
+                Información general de tu empresa, entidad o institución educativa.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div class="flex flex-col gap-1.5">
+              <label for="companyName" class="text-sm font-semibold text-ui-text">
+                Nombre de empresa o institución <span class="text-ui-error" aria-hidden="true"
+                  >*</span
+                >
+              </label>
+              <input
+                id="companyName"
+                name="companyName"
+                type="text"
+                required
+                autocomplete="organization"
+                maxlength="140"
+                placeholder="Ej. Constructora Andina S.A.C. / I.E. San Marcos"
+                aria-describedby="companyName-error"
+                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+              />
+              <p id="companyName-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="organizationType" class="text-sm font-semibold text-ui-text">
+                Tipo de organización <span class="text-ui-error" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="organizationType"
+                name="organizationType"
+                required
+                aria-describedby="organizationType-error"
+                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+              >
+                <option value="">Selecciona una opción</option>
+                {ORGANIZATION_TYPES.map((orgType) => <option value={orgType}>{orgType}</option>)}
+              </select>
+              <p id="organizationType-error" class="m-0 text-xs font-semibold text-ui-error" hidden>
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="sector" class="text-sm font-semibold text-ui-text">
+                Sector económico <span class="text-ui-error" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="sector"
+                name="sector"
+                required
+                aria-describedby="sector-error"
+                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+              >
+                <option value="">Selecciona un sector</option>
+                {SECTOR_OPTIONS.map((sector) => <option value={sector}>{sector}</option>)}
+              </select>
+              <p id="sector-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="ruc" class="text-sm font-semibold text-ui-text">
+                RUC <span class="font-normal text-ui-muted">(opcional, 11 dígitos)</span>
+              </label>
+              <input
+                id="ruc"
+                name="ruc"
+                type="text"
+                inputmode="numeric"
+                maxlength="11"
+                placeholder="Ej. 20XXXXXXXXX"
+                aria-describedby="ruc-error"
+                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+              />
+              <p id="ruc-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="department" class="text-sm font-semibold text-ui-text">
+                Departamento o región <span class="text-ui-error" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="department"
+                name="department"
+                required
+                aria-describedby="department-error"
+                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+              >
+                <option value="">Selecciona un departamento</option>
+                {PERU_DEPARTMENTS.map((dept) => <option value={dept}>{dept}</option>)}
+              </select>
+              <p id="department-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="city" class="text-sm font-semibold text-ui-text">
+                Ciudad o ubicación del servicio <span class="text-ui-error" aria-hidden="true"
+                  >*</span
+                >
+              </label>
+              <input
+                id="city"
+                name="city"
+                type="text"
+                required
+                maxlength="80"
+                placeholder="Ej. Cajamarca / Baños del Inca / Trujillo"
+                aria-describedby="city-error"
+                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+              />
+              <p id="city-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Bloque 2 — Requerimiento -->
+        <fieldset
+          class="m-0 flex flex-col gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-turquoise bg-ui-surface p-6 shadow-xs sm:p-8"
+        >
+          <legend class="sr-only">Bloque 2 — Requerimiento</legend>
+          <div class="flex items-center gap-3 border-b border-ui-border pb-4">
+            <span
+              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ui-primary text-sm font-bold text-ui-on-primary"
+              aria-hidden="true"
+            >
+              2
+            </span>
+            <div>
+              <h3 class="m-0 text-xl font-bold text-ui-text">Bloque 2 — Requerimiento</h3>
+              <p class="m-0 text-sm text-ui-muted">
+                Selecciona la línea de servicio o programa y detalla brevemente el alcance.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div class="flex flex-col gap-1.5 md:col-span-2">
+              <label for="serviceKey" class="text-sm font-semibold text-ui-text">
+                Servicio o programa requerido <span class="text-ui-error" aria-hidden="true">*</span
+                >
+              </label>
+              <select
+                id="serviceKey"
+                name="serviceKey"
+                required
+                aria-describedby="serviceKey-error"
+                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+              >
+                <option value="">Selecciona el servicio o programa</option>
+                <optgroup label="Líneas de servicios corporativos">
+                  {serviceOptions.map((opt) => <option value={opt.value}>{opt.label}</option>)}
+                </optgroup>
+                <optgroup label="Programas especializados">
+                  {programOptions.map((opt) => <option value={opt.value}>{opt.label}</option>)}
+                </optgroup>
+                <optgroup label="Evaluación comercial">
+                  {otherOptions.map((opt) => <option value={opt.value}>{opt.label}</option>)}
+                </optgroup>
+              </select>
+              <p id="serviceKey-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="workersCount" class="text-sm font-semibold text-ui-text">
+                Cantidad aproximada de trabajadores{' '}
+                <span class="font-normal text-ui-muted">(opcional)</span>
+              </label>
+              <input
+                id="workersCount"
+                name="workersCount"
+                type="text"
+                maxlength="40"
+                placeholder="Ej. 25 trabajadores / 120 colaboradores"
+                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+              />
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="sitesCount" class="text-sm font-semibold text-ui-text">
+                Número de sedes <span class="font-normal text-ui-muted">(opcional)</span>
+              </label>
+              <input
+                id="sitesCount"
+                name="sitesCount"
+                type="text"
+                inputmode="numeric"
+                maxlength="4"
+                placeholder="Ej. 1"
+                aria-describedby="sitesCount-error"
+                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+              />
+              <p id="sitesCount-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
+            </div>
+
+            <div class="flex flex-col gap-1.5 md:col-span-2">
+              <label for="description" class="text-sm font-semibold text-ui-text">
+                Descripción del requerimiento <span class="text-ui-error" aria-hidden="true">*</span
+                >
+              </label>
+              <textarea
+                id="description"
+                name="description"
+                rows="4"
+                required
+                maxlength="900"
+                placeholder="Cuéntanos brevemente tu necesidad (por ejemplo: auditoría periódica del SG-SST, capacitación de brigadas, inspección preventiva en sede o asesoría SSOMA)."
+                aria-describedby="description-hint description-error"
+                class="rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2.5 text-base leading-relaxed text-ui-text transition-colors duration-150 focus:border-ui-primary"
+              ></textarea>
+              <p id="description-hint" class="m-0 text-xs text-ui-muted">
+                No incluyas contraseñas, datos médicos ni documentación confidencial.
+              </p>
+              <p id="description-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="estimatedDate" class="text-sm font-semibold text-ui-text">
+                Fecha estimada de atención <span class="font-normal text-ui-muted">(opcional)</span>
+              </label>
+              <input
+                id="estimatedDate"
+                name="estimatedDate"
+                type="date"
+                aria-describedby="estimatedDate-error"
+                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+              />
+              <p id="estimatedDate-error" class="m-0 text-xs font-semibold text-ui-error" hidden>
+              </p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Bloque 3 — Contacto -->
+        <fieldset
+          class="m-0 flex flex-col gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-petroleum bg-ui-surface p-6 shadow-xs sm:p-8"
+        >
+          <legend class="sr-only">Bloque 3 — Contacto</legend>
+          <div class="flex items-center gap-3 border-b border-ui-border pb-4">
+            <span
+              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ui-primary text-sm font-bold text-ui-on-primary"
+              aria-hidden="true"
+            >
+              3
+            </span>
+            <div>
+              <h3 class="m-0 text-xl font-bold text-ui-text">Bloque 3 — Persona de contacto</h3>
+              <p class="m-0 text-sm text-ui-muted">
+                Datos de quien recibirá la respuesta técnico-comercial.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div class="flex flex-col gap-1.5">
+              <label for="contactName" class="text-sm font-semibold text-ui-text">
+                Nombre del contacto <span class="text-ui-error" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="contactName"
+                name="contactName"
+                type="text"
+                required
+                autocomplete="name"
+                maxlength="120"
+                placeholder="Nombre y apellidos"
+                aria-describedby="contactName-error"
+                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+              />
+              <p id="contactName-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="contactRole" class="text-sm font-semibold text-ui-text">
+                Cargo <span class="font-normal text-ui-muted">(opcional)</span>
+              </label>
+              <input
+                id="contactRole"
+                name="contactRole"
+                type="text"
+                autocomplete="organization-title"
+                maxlength="100"
+                placeholder="Ej. Jefe de Operaciones / Administrador / Director"
+                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+              />
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="contactEmail" class="text-sm font-semibold text-ui-text">
+                Correo electrónico <span class="text-ui-error" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="contactEmail"
+                name="contactEmail"
+                type="email"
+                required
+                autocomplete="email"
+                maxlength="140"
+                placeholder="nombre@empresa.com"
+                aria-describedby="contactEmail-error"
+                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+              />
+              <p id="contactEmail-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="contactPhone" class="text-sm font-semibold text-ui-text">
+                Teléfono o WhatsApp <span class="font-normal text-ui-muted">(opcional)</span>
+              </label>
+              <input
+                id="contactPhone"
+                name="contactPhone"
+                type="tel"
+                autocomplete="tel"
+                maxlength="30"
+                placeholder="Ej. +51 9XX XXX XXX"
+                aria-describedby="contactPhone-error"
+                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+              />
+              <p id="contactPhone-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 border-t border-ui-border pt-4">
+            <button
+              id="generate-quote-summary-btn"
+              type="submit"
+              class="inline-flex min-h-control cursor-pointer items-center justify-center gap-2 rounded-corporate border-2 border-ui-cta bg-ui-cta px-6 py-2.5 text-base font-semibold text-ui-on-cta transition-colors duration-150 hover:border-ui-cta-hover hover:bg-ui-cta-hover"
+            >
+              <Icon name="clipboard-check" size={18} />
+              <span>Generar resumen de solicitud</span>
+            </button>
+            <button
+              id="reset-quote-form-btn"
+              type="reset"
+              class="inline-flex min-h-control cursor-pointer items-center justify-center gap-2 rounded-corporate border-2 border-ui-border bg-ui-surface px-4 py-2 text-sm font-semibold text-ui-text transition-colors duration-150 hover:border-ui-primary hover:text-ui-primary"
+            >
+              Limpiar formulario
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- Bloque 4 — Revisión y envío -->
+        <section
+          id="quote-review-section"
+          aria-labelledby="review-block-heading"
+          class="flex flex-col gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-yellow bg-ui-surface p-6 shadow-xs sm:p-8"
+        >
+          <div class="flex items-center gap-3 border-b border-ui-border pb-4">
+            <span
+              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ui-nav text-sm font-bold text-ui-on-nav"
+              aria-hidden="true"
+            >
+              4
+            </span>
+            <div>
+              <h3 id="review-block-heading" class="m-0 text-xl font-bold text-ui-text">
+                Bloque 4 — Revisión y envío directo
+              </h3>
+              <p class="m-0 text-sm text-ui-muted">
+                Revisa o edita el texto generado y elige si deseas enviarlo por WhatsApp, correo
+                electrónico o copiarlo al portapapeles.
+              </p>
+            </div>
+          </div>
+
+          <div
+            id="quote-review-placeholder"
+            class="rounded-corporate border border-ui-border bg-ui-background p-4 text-sm text-ui-text"
+          >
+            Completa los bloques 1 al 3 y pulsa <strong>“Generar resumen de solicitud”</strong> para preparar
+            tu mensaje listo para revisión.
+          </div>
+
+          <div id="quote-review-ready" hidden class="flex flex-col gap-4">
+            <StatusNotice variant="info" title="Resumen listo para revisar y enviar">
+              <p class="m-0">
+                Esta solicitud se preparó únicamente en tu navegador y todavía no ha sido enviada.
+                Para completarla, utiliza uno de los canales directos a continuación.
+              </p>
+            </StatusNotice>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="quote-summary-textarea" class="text-sm font-semibold text-ui-text">
+                Resumen editable de tu solicitud
+              </label>
+              <textarea
+                id="quote-summary-textarea"
+                rows="12"
+                class="rounded-corporate border border-ui-border bg-ui-background p-4 font-mono text-sm leading-relaxed text-ui-text focus:border-ui-primary"
+              ></textarea>
+            </div>
+
+            <div id="quote-length-warning" hidden>
+              <StatusNotice variant="warning" title="Mensaje extenso para enlaces directos">
+                <p class="m-0">
+                  El resumen supera la longitud segura recomendada para abrir enlaces automáticos en
+                  algunos navegadores. Te sugerimos usar el botón
+                  <strong>“Copiar solicitud al portapapeles”</strong> y pegarlo directamente en WhatsApp
+                  o en tu correo.
+                </p>
+              </StatusNotice>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                id="quote-whatsapp-link"
+                href={defaultWhatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-control items-center justify-center gap-2 rounded-corporate border-2 border-ui-cta bg-ui-cta px-5 py-2.5 text-sm font-semibold text-ui-on-cta no-underline transition-colors duration-150 hover:border-ui-cta-hover hover:bg-ui-cta-hover"
+              >
+                <Icon name="message-circle" size={18} />
+                <span>Preparar solicitud por WhatsApp</span>
+              </a>
+
+              <a
+                id="quote-email-link"
+                href={defaultMailtoHref}
+                class="inline-flex min-h-control items-center justify-center gap-2 rounded-corporate border-2 border-ui-primary bg-ui-primary px-5 py-2.5 text-sm font-semibold text-ui-on-primary no-underline transition-colors duration-150 hover:border-ui-primary-hover hover:bg-ui-primary-hover"
+              >
+                <Icon name="mail" size={18} />
+                <span>Preparar solicitud por correo electrónico</span>
+              </a>
+
+              <button
+                id="quote-copy-btn"
+                type="button"
+                class="inline-flex min-h-control cursor-pointer items-center justify-center gap-2 rounded-corporate border-2 border-ui-primary bg-ui-surface px-5 py-2.5 text-sm font-semibold text-ui-primary transition-colors duration-150 hover:bg-ui-background"
+              >
+                <Icon name="copy" size={18} />
+                <span>Copiar solicitud al portapapeles</span>
+              </button>
+            </div>
+
+            <p
+              id="quote-copy-feedback"
+              role="status"
+              aria-live="polite"
+              class="m-0 text-sm font-semibold text-ui-success"
+              hidden
+            >
+            </p>
+          </div>
+        </section>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import {
+    buildQuoteChannelLinks,
+    formatQuoteMessage,
+    getQuoteOptionLabel,
+    resolveQuoteContext,
+    validateQuoteInput,
+    type QuoteFieldErrors,
+    type QuoteFormInput,
+  } from '@/lib/quote';
+
+  const form = document.getElementById('quote-assistant-form');
+  if (form instanceof HTMLFormElement) {
+    const corporateEmail = form.dataset.corporateEmail ?? 'dualcomsrl@gmail.com';
+    const corporateWhatsapp = form.dataset.corporateWhatsapp || null;
+
+    const prefillNotice = document.getElementById('quote-prefill-notice');
+    const prefillText = document.getElementById('quote-prefill-text');
+    const errorSummary = document.getElementById('quote-error-summary');
+    const errorList = document.getElementById('quote-error-list');
+    const reviewPlaceholder = document.getElementById('quote-review-placeholder');
+    const reviewReady = document.getElementById('quote-review-ready');
+    const summaryTextarea = document.getElementById('quote-summary-textarea');
+    const lengthWarning = document.getElementById('quote-length-warning');
+    const whatsappLink = document.getElementById('quote-whatsapp-link');
+    const emailLink = document.getElementById('quote-email-link');
+    const copyButton = document.getElementById('quote-copy-btn');
+    const copyFeedback = document.getElementById('quote-copy-feedback');
+    const serviceSelect = document.getElementById('serviceKey');
+
+    const fieldIds: (keyof QuoteFormInput)[] = [
+      'companyName',
+      'organizationType',
+      'sector',
+      'ruc',
+      'department',
+      'city',
+      'serviceKey',
+      'workersCount',
+      'sitesCount',
+      'description',
+      'estimatedDate',
+      'contactName',
+      'contactRole',
+      'contactEmail',
+      'contactPhone',
+    ];
+
+    let currentServiceLabel = 'Servicio corporativo';
+
+    // Precarga contextual segura usando lista blanca estricta
+    const params = new URLSearchParams(window.location.search);
+    const preselectedKey = resolveQuoteContext(params);
+    if (preselectedKey && serviceSelect instanceof HTMLSelectElement) {
+      serviceSelect.value = preselectedKey;
+      currentServiceLabel = getQuoteOptionLabel(preselectedKey);
+      if (prefillNotice instanceof HTMLElement && prefillText instanceof HTMLElement) {
+        prefillText.textContent = `Se precargó automáticamente la opción “${currentServiceLabel}”. Puedes cambiarla si necesitas otro servicio o programa.`;
+        prefillNotice.hidden = false;
+      }
+    }
+
+    const clearErrors = () => {
+      if (errorSummary instanceof HTMLElement) {
+        errorSummary.hidden = true;
+      }
+      if (errorList instanceof HTMLElement) {
+        errorList.replaceChildren();
+      }
+      for (const fieldId of fieldIds) {
+        const input = document.getElementById(fieldId);
+        const errorEl = document.getElementById(`${fieldId}-error`);
+        if (input instanceof HTMLElement) {
+          input.removeAttribute('aria-invalid');
+        }
+        if (errorEl instanceof HTMLElement) {
+          errorEl.textContent = '';
+          errorEl.hidden = true;
+        }
+      }
+    };
+
+    const showErrors = (errors: QuoteFieldErrors) => {
+      if (errorList instanceof HTMLElement) {
+        errorList.replaceChildren();
+      }
+      let firstInvalid: HTMLElement | null = null;
+
+      for (const fieldId of fieldIds) {
+        const message = errors[fieldId];
+        if (!message) continue;
+        const input = document.getElementById(fieldId);
+        const errorEl = document.getElementById(`${fieldId}-error`);
+
+        if (input instanceof HTMLElement) {
+          input.setAttribute('aria-invalid', 'true');
+          if (!firstInvalid) {
+            firstInvalid = input;
+          }
+        }
+        if (errorEl instanceof HTMLElement) {
+          errorEl.textContent = message;
+          errorEl.hidden = false;
+        }
+        if (errorList instanceof HTMLElement) {
+          const li = document.createElement('li');
+          li.textContent = message;
+          errorList.appendChild(li);
+        }
+      }
+
+      if (errorSummary instanceof HTMLElement) {
+        errorSummary.hidden = false;
+        errorSummary.focus();
+      } else if (firstInvalid) {
+        firstInvalid.focus();
+      }
+    };
+
+    const syncChannelLinks = (messageText: string) => {
+      const links = buildQuoteChannelLinks({
+        message: messageText,
+        email: corporateEmail,
+        whatsappNumber: corporateWhatsapp,
+        serviceLabel: currentServiceLabel,
+      });
+
+      if (whatsappLink instanceof HTMLAnchorElement) {
+        if (links.whatsappHref) {
+          whatsappLink.href = links.whatsappHref;
+          whatsappLink.hidden = false;
+        } else {
+          whatsappLink.href = '#';
+          whatsappLink.hidden = true;
+        }
+      }
+
+      if (emailLink instanceof HTMLAnchorElement) {
+        emailLink.href = links.mailtoHref;
+      }
+
+      if (lengthWarning instanceof HTMLElement) {
+        lengthWarning.hidden = !(links.whatsappExceedsLimit || links.mailtoExceedsLimit);
+      }
+    };
+
+    const readFormValues = (): QuoteFormInput => {
+      const getVal = (id: string) => {
+        const el = document.getElementById(id);
+        if (
+          el instanceof HTMLInputElement ||
+          el instanceof HTMLSelectElement ||
+          el instanceof HTMLTextAreaElement
+        ) {
+          return el.value;
+        }
+        return '';
+      };
+
+      return {
+        companyName: getVal('companyName'),
+        organizationType: getVal('organizationType'),
+        sector: getVal('sector'),
+        ruc: getVal('ruc'),
+        department: getVal('department'),
+        city: getVal('city'),
+        serviceKey: getVal('serviceKey'),
+        workersCount: getVal('workersCount'),
+        sitesCount: getVal('sitesCount'),
+        description: getVal('description'),
+        estimatedDate: getVal('estimatedDate'),
+        contactName: getVal('contactName'),
+        contactRole: getVal('contactRole'),
+        contactEmail: getVal('contactEmail'),
+        contactPhone: getVal('contactPhone'),
+      };
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      clearErrors();
+      if (copyFeedback instanceof HTMLElement) {
+        copyFeedback.hidden = true;
+        copyFeedback.textContent = '';
+      }
+
+      const validation = validateQuoteInput(readFormValues());
+      if (!validation.valid) {
+        if (reviewReady instanceof HTMLElement) reviewReady.hidden = true;
+        if (reviewPlaceholder instanceof HTMLElement) reviewPlaceholder.hidden = false;
+        showErrors(validation.errors);
+        return;
+      }
+
+      currentServiceLabel = getQuoteOptionLabel(validation.sanitized.serviceKey);
+      const formattedMessage = formatQuoteMessage(validation.sanitized);
+
+      if (summaryTextarea instanceof HTMLTextAreaElement) {
+        summaryTextarea.value = formattedMessage;
+      }
+      syncChannelLinks(formattedMessage);
+
+      if (reviewPlaceholder instanceof HTMLElement) reviewPlaceholder.hidden = true;
+      if (reviewReady instanceof HTMLElement) {
+        reviewReady.hidden = false;
+        reviewReady.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+
+    if (summaryTextarea instanceof HTMLTextAreaElement) {
+      summaryTextarea.addEventListener('input', () => {
+        syncChannelLinks(summaryTextarea.value);
+      });
+    }
+
+    form.addEventListener('reset', () => {
+      clearErrors();
+      if (reviewReady instanceof HTMLElement) reviewReady.hidden = true;
+      if (reviewPlaceholder instanceof HTMLElement) reviewPlaceholder.hidden = false;
+      if (copyFeedback instanceof HTMLElement) {
+        copyFeedback.hidden = true;
+        copyFeedback.textContent = '';
+      }
+      if (prefillNotice instanceof HTMLElement) {
+        prefillNotice.hidden = true;
+      }
+    });
+
+    if (copyButton instanceof HTMLButtonElement && summaryTextarea instanceof HTMLTextAreaElement) {
+      copyButton.addEventListener('click', async () => {
+        const textToCopy = summaryTextarea.value.trim();
+        if (!textToCopy) return;
+
+        let copied = false;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(textToCopy);
+            copied = true;
+          }
+        } catch {
+          copied = false;
+        }
+
+        if (!copied) {
+          summaryTextarea.focus();
+          summaryTextarea.select();
+        }
+
+        if (copyFeedback instanceof HTMLElement) {
+          copyFeedback.textContent = copied
+            ? 'Solicitud copiada al portapapeles. Ya puedes pegarla directamente en WhatsApp o en tu correo.'
+            : 'Selecciona el texto del recuadro y cópialo manualmente (Ctrl+C) para pegarlo en WhatsApp o correo.';
+          copyFeedback.hidden = false;
+        }
+      });
+    }
+  }
+</script>

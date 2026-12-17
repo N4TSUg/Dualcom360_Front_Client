@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { siteConfig } from '@/config/site';
+import { resolveQuoteActionHref } from '@/config/navigation';
 import { buildMailtoUrl } from '@/lib/contact';
 import { buildBreadcrumbJsonLd, type BreadcrumbItem } from '@/lib/seo';
 import { protegePageData } from '@/data/programs';
@@ -18,17 +19,21 @@ const breadcrumbs: readonly BreadcrumbItem[] = [
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs, siteConfig.siteUrl);
 
-const protegeInquiryHref = buildMailtoUrl({
-  email: siteConfig.email,
-  subject: 'Solicitud de asesoría DUALCOM Protege — DUALCOM INGENIEROS S.R.L.',
-  body: 'Estimado equipo de DUALCOM INGENIEROS S.R.L.,\n\nDeseo solicitar orientación sobre el programa DUALCOM Protege.\n\nNombre del negocio o empresa:\nTipo de actividad (comercio, restaurante, hotel, oficina, taller, etc.):\nNúmero aproximado de colaboradores:\nCiudad:\nConsulta principal:',
-});
+const protegeInquiryHref = resolveQuoteActionHref(
+  buildMailtoUrl({
+    email: siteConfig.email,
+    subject: 'Solicitud de asesoría DUALCOM Protege — DUALCOM INGENIEROS S.R.L.',
+  }),
+  { program: 'protege' },
+);
 
-const escolarInquiryHref = buildMailtoUrl({
-  email: siteConfig.email,
-  subject: 'Solicitud de asesoría DUALCOM Protege Escolar — DUALCOM INGENIEROS S.R.L.',
-  body: 'Estimado equipo de DUALCOM INGENIEROS S.R.L.,\n\nSolicito información sobre DUALCOM Protege Escolar para nuestra institución educativa.\n\nNombre de la institución educativa:\nNivel(es) atendidos:\nNúmero aproximado de aulas o sedes:\nCiudad:\nConsulta principal:',
-});
+const escolarInquiryHref = resolveQuoteActionHref(
+  buildMailtoUrl({
+    email: siteConfig.email,
+    subject: 'Solicitud de asesoría DUALCOM Protege Escolar — DUALCOM INGENIEROS S.R.L.',
+  }),
+  { program: 'protege-escolar' },
+);
 ---
 
 <BaseLayout
@@ -37,7 +42,6 @@ const escolarInquiryHref = buildMailtoUrl({
   pathname="/protege"
   pageIndexable={true}
   structuredData={breadcrumbJsonLd ? [breadcrumbJsonLd] : []}
-  showDevLogoNote={true}
 >
   <PageHero
     eyebrow="DUALCOM Protege · Programa preventivo cercano"
@@ -237,5 +241,6 @@ const escolarInquiryHref = buildMailtoUrl({
     description="Escríbenos contándonos el rubro de tu negocio o institución educativa y te responderemos con una propuesta clara y proporcional."
     ctaLabel="Solicitar asesoría DUALCOM Protege"
     emailSubject="Solicitud de asesoría DUALCOM Protege — DUALCOM INGENIEROS S.R.L."
+    quoteContext={{ program: 'protege' }}
   />
 </BaseLayout>

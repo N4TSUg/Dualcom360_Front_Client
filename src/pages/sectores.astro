@@ -54,7 +54,6 @@ const quoteHref = resolveQuoteActionHref(
   pathname="/sectores"
   pageIndexable={true}
   structuredData={breadcrumbJsonLd ? [breadcrumbJsonLd] : []}
-  showDevLogoNote={true}
 >
   <PageHero
     eyebrow="DUALCOM INGENIEROS S.R.L. · Cobertura multisectorial"
@@ -112,10 +111,13 @@ const quoteHref = resolveQuoteActionHref(
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {
           sectorScaleComparison.map((segment, index) => {
-            const segmentMailto = buildMailtoUrl({
-              email: siteConfig.email,
-              subject: segment.ctaSubject,
-            });
+            const segmentQuoteHref = resolveQuoteActionHref(
+              buildMailtoUrl({
+                email: siteConfig.email,
+                subject: segment.ctaSubject,
+              }),
+              index === 0 ? { program: 'protege' } : undefined,
+            );
             const relatedProgramHref = index === 0 ? '/protege' : '/servicios';
             const relatedProgramLabel =
               index === 0 ? 'Explorar DUALCOM Protege' : 'Ver catálogo corporativo';
@@ -146,7 +148,7 @@ const quoteHref = resolveQuoteActionHref(
                   >
                     {relatedProgramLabel}
                   </Button>
-                  <Button href={segmentMailto} variant="secondary" size="md">
+                  <Button href={segmentQuoteHref} variant="secondary" size="md">
                     {segment.ctaLabel}
                   </Button>
                 </div>
@@ -177,10 +179,17 @@ const quoteHref = resolveQuoteActionHref(
             const applicableServiceLinks = sector.applicableServiceSlugs
               .map((slug) => serviceLinkBySlug.get(slug))
               .filter((item): item is { label: string; href: string } => Boolean(item));
-            const sectorMailto = buildMailtoUrl({
-              email: siteConfig.email,
-              subject: sector.ctaSubject,
-            });
+            const sectorQuoteHref = resolveQuoteActionHref(
+              buildMailtoUrl({
+                email: siteConfig.email,
+                subject: sector.ctaSubject,
+              }),
+              sector.slug === 'educacion'
+                ? { program: 'protege-escolar' }
+                : sector.applicableServiceSlugs[0]
+                  ? { serviceSlug: sector.applicableServiceSlugs[0] }
+                  : undefined,
+            );
             return (
               <div id={`sector-${sector.slug}`} class="scroll-mt-24">
                 <SectorCard
@@ -191,8 +200,8 @@ const quoteHref = resolveQuoteActionHref(
                   focusAreas={sector.needs.slice(0, 2)}
                   challenges={sector.challenges.slice(0, 2)}
                   applicableServices={applicableServiceLinks}
-                  ctaHref={sectorMailto}
-                  ctaLabel={`Solicitar información para ${sector.title}`}
+                  ctaHref={sectorQuoteHref}
+                  ctaLabel={`Solicitar cotización para ${sector.title}`}
                 />
               </div>
             );

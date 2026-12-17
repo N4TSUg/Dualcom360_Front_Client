@@ -2,60 +2,89 @@
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import { siteConfig } from '@/config/site';
+import officialLogo from '@/assets/brand/logo-dualcom.png';
 
 export interface Props {
-  /** Archivo oficial independiente del logotipo (cuando sea entregado y aprobado). */
+  /** Permite inyectar un recurso alternativo en pruebas; por defecto usa el logotipo oficial local. */
   logoAsset?: ImageMetadata;
   /** Contraste del contenedor padre: 'dark' (sobre petróleo) o 'light' (sobre blanco). */
   tone?: 'dark' | 'light';
   size?: 'sm' | 'md' | 'lg';
-  showDevNote?: boolean;
+  /** 'lockup' combina el emblema fiel con tipografía legible en cabecera; 'artwork' muestra el arte completo en mayor tamaño. */
+  variant?: 'lockup' | 'artwork';
 }
 
-const { logoAsset, tone = 'dark', size = 'md', showDevNote = false } = Astro.props;
+const { logoAsset = officialLogo, tone = 'dark', size = 'md', variant = 'lockup' } = Astro.props;
 
-const imageHeightClasses: Record<NonNullable<Props['size']>, string> = {
-  sm: 'h-10 w-auto',
-  md: 'h-12 w-auto',
-  lg: 'h-14 w-auto',
+const artworkWidthClasses: Record<NonNullable<Props['size']>, string> = {
+  sm: 'w-28 sm:w-32',
+  md: 'w-40 sm:w-44',
+  lg: 'w-48 sm:w-56',
 };
 
-const titleSizeClasses: Record<NonNullable<Props['size']>, string> = {
-  sm: 'text-lg',
-  md: 'text-xl',
-  lg: 'text-2xl',
+const lockupImageClasses: Record<NonNullable<Props['size']>, string> = {
+  sm: 'h-11 w-auto sm:h-12',
+  md: 'h-12 w-auto sm:h-14',
+  lg: 'h-14 w-auto sm:h-16',
 };
 
-const toneClasses: Record<NonNullable<Props['tone']>, string> = {
+const titleToneClasses: Record<NonNullable<Props['tone']>, string> = {
   dark: 'text-ui-on-nav',
   light: 'text-ui-text',
 };
 
 const subtitleToneClasses: Record<NonNullable<Props['tone']>, string> = {
   dark: 'text-ui-on-nav/90',
-  light: 'text-ui-muted',
+  light: 'text-ui-primary',
+};
+
+const frameClasses: Record<NonNullable<Props['tone']>, string> = {
+  dark: 'border border-ui-on-nav/25 bg-black',
+  light: 'border border-ui-border bg-black',
 };
 ---
 
 {
-  logoAsset ? (
-    <Image
-      src={logoAsset}
-      alt={`Logotipo oficial de ${siteConfig.legalName}`}
-      class={`${imageHeightClasses[size]} object-contain`}
-      loading="eager"
-      decoding="async"
-    />
-  ) : (
+  variant === 'artwork' ? (
     <span
-      data-logo-mode="dev-text-temporary"
-      class={`inline-flex min-w-0 flex-col leading-tight ${toneClasses[tone]}`}
+      data-logo-mode="official-asset"
+      class={`inline-flex items-center justify-center overflow-hidden rounded-corporate p-2 shadow-xs ${frameClasses[tone]}`}
     >
-      <span class={`font-extrabold tracking-wide ${titleSizeClasses[size]}`}>
-        {siteConfig.brandShortName}
+      <Image
+        src={logoAsset}
+        alt={`Logotipo oficial de ${siteConfig.legalName}`}
+        class={`${artworkWidthClasses[size]} h-auto object-contain`}
+        widths={[240, 400, 640]}
+        sizes="(max-width: 640px) 160px, 224px"
+        loading="eager"
+        decoding="async"
+      />
+    </span>
+  ) : (
+    <span data-logo-mode="official-asset" class="inline-flex min-w-0 items-center gap-2.5 sm:gap-3">
+      <span
+        class={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-corporate p-1 shadow-xs ${frameClasses[tone]}`}
+      >
+        <Image
+          src={logoAsset}
+          alt={`Logotipo oficial de ${siteConfig.legalName}`}
+          class={`${lockupImageClasses[size]} object-contain`}
+          widths={[120, 200]}
+          sizes="(max-width: 640px) 64px, 76px"
+          loading="eager"
+          decoding="async"
+        />
       </span>
-      <span class={`text-xs font-semibold break-words ${subtitleToneClasses[tone]}`}>
-        {showDevNote ? 'Texto temporal (dev)' : 'INGENIEROS S.R.L.'}
+      <span class="flex min-w-0 flex-col leading-tight">
+        <span
+          class={`truncate text-sm font-extrabold tracking-wide sm:text-base ${titleToneClasses[tone]}`}
+        >
+          <span class="sm:hidden">{siteConfig.brandShortName}</span>
+          <span class="hidden sm:inline">{siteConfig.brandName}</span>
+        </span>
+        <span class={`truncate text-xs font-semibold ${subtitleToneClasses[tone]}`}>
+          {siteConfig.ecosystemName}
+        </span>
       </span>
     </span>
   )

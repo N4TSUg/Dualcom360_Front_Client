@@ -15,6 +15,7 @@ import BrochureBanner from '@/components/sections/BrochureBanner.astro';
 import MethodologySteps from '@/components/sections/MethodologySteps.astro';
 import CtaBanner from '@/components/sections/CtaBanner.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
+import BrandLogo from '@/components/ui/BrandLogo.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Badge from '@/components/ui/Badge.astro';
 
@@ -39,7 +40,6 @@ const quoteHref = resolveQuoteActionHref(
   pathname="/nosotros"
   pageIndexable={true}
   structuredData={breadcrumbJsonLd ? [breadcrumbJsonLd] : []}
-  showDevLogoNote={true}
 >
   <PageHero
     eyebrow="DUALCOM INGENIEROS S.R.L. · Quiénes somos"
@@ -55,9 +55,9 @@ const quoteHref = resolveQuoteActionHref(
       slot="aside"
       class="flex flex-col gap-4 rounded-corporate border-t-4 border-brand-turquoise bg-ui-nav p-6 text-ui-on-nav shadow-sm"
     >
-      <div class="flex items-center justify-between gap-2">
-        <Badge tone="warning" icon="award">Respaldo técnico</Badge>
-        <span class="text-xs font-semibold text-ui-on-nav/90">DUALCOM 360</span>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <BrandLogo tone="dark" size="sm" variant="artwork" />
+        <Badge tone="warning" icon="award">RUC {siteConfig.ruc}</Badge>
       </div>
       <p class="m-0 text-lg leading-snug font-bold text-ui-on-nav">
         Transparencia entre experiencia profesional y alcance institucional.

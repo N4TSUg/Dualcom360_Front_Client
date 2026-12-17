@@ -70,7 +70,9 @@ const serviceQuoteMailto = buildMailtoUrl({
   body: `Estimado equipo de DUALCOM INGENIEROS S.R.L.,\n\nSolicito información y cotización para el servicio "${service.title}".\n\nEmpresa / Organización:\nSector económico:\nNúmero aproximado de colaboradores o sedes:\nCiudad:\nDetalle breve de la necesidad:`,
 });
 
-const primaryQuoteHref = resolveQuoteActionHref(serviceQuoteMailto);
+const primaryQuoteHref = resolveQuoteActionHref(serviceQuoteMailto, {
+  serviceSlug: service.slug,
+});
 ---
 
 <BaseLayout
@@ -79,7 +81,6 @@ const primaryQuoteHref = resolveQuoteActionHref(serviceQuoteMailto);
   pathname={pathname}
   pageIndexable={true}
   structuredData={structuredData}
-  showDevLogoNote={true}
 >
   <PageHero
     eyebrow={`Línea de servicio · ${service.category}`}
@@ -397,5 +398,6 @@ const primaryQuoteHref = resolveQuoteActionHref(serviceQuoteMailto);
     description="Escríbenos con el sector económico, ubicación y alcance estimado para enviarte una propuesta técnica adaptada a tu organización."
     ctaLabel="Solicitar cotización de este servicio"
     emailSubject={`Solicitud de cotización: ${service.title} — DUALCOM INGENIEROS S.R.L.`}
+    quoteContext={{ serviceSlug: service.slug }}
   />
 </BaseLayout>

@@ -9,6 +9,7 @@ interface ImportMetaEnv {
   readonly PUBLIC_BROCHURE_URL?: string;
   readonly PUBLIC_COMPANY_RUC?: string;
   readonly PUBLIC_LEGAL_ADDRESS?: string;
+  readonly PUBLIC_BUSINESS_HOURS?: string;
   readonly PUBLIC_SOCIAL_LINKEDIN?: string;
   readonly PUBLIC_SOCIAL_FACEBOOK?: string;
   readonly PUBLIC_SOCIAL_INSTAGRAM?: string;

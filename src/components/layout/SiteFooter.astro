@@ -1,15 +1,9 @@
 ---
 import { getFooterRoutes } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
-import { buildMailtoUrl, isApprovedBrochurePath } from '@/lib/contact';
+import { buildMailtoUrl, buildWhatsAppUrl, isApprovedBrochurePath } from '@/lib/contact';
 import BrandLogo from '@/components/ui/BrandLogo.astro';
 import Icon from '@/components/ui/Icon.astro';
-
-export interface Props {
-  showDevLogoNote?: boolean;
-}
-
-const { showDevLogoNote = false } = Astro.props;
 
 const quickLinks = getFooterRoutes('quickLinks');
 const serviceLinks = getFooterRoutes('servicesLines');
@@ -19,6 +13,11 @@ const mailtoHref = buildMailtoUrl({
   email: siteConfig.email,
   subject: 'Consulta corporativa — DUALCOM INGENIEROS S.R.L.',
 });
+
+const whatsappHref = buildWhatsAppUrl(
+  siteConfig.whatsappNumber,
+  'Hola, quisiera recibir información sobre los servicios de DUALCOM INGENIEROS.',
+);
 
 const brochureAvailable = isApprovedBrochurePath(siteConfig.brochureUrl);
 const brochureFallbackHref = buildMailtoUrl({
@@ -37,7 +36,7 @@ const currentYear = new Date().getFullYear();
 ---
 
 <footer class="border-t-4 border-brand-turquoise bg-ui-nav text-ui-on-nav">
-  <div class="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 py-12 sm:px-6">
+  <div class="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 pt-12 pb-20 sm:px-6 sm:pb-16">
     <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-12">
       <div class="flex flex-col gap-4 lg:col-span-4">
         <a
@@ -45,15 +44,24 @@ const currentYear = new Date().getFullYear();
           class="inline-flex min-h-control items-center self-start rounded-corporate no-underline"
           aria-label={`${siteConfig.legalName} — Inicio`}
         >
-          <BrandLogo tone="dark" size="md" showDevNote={showDevLogoNote} />
+          <BrandLogo tone="dark" size="md" variant="artwork" />
         </a>
-        <p class="max-w-prose text-sm leading-relaxed text-ui-on-nav/90">
+        <p class="m-0 max-w-prose text-sm leading-relaxed text-ui-on-nav/90">
           Empresa peruana de ingeniería, seguridad y salud en el trabajo, consultoría empresarial y
           capacitación especializada.
         </p>
-        <p class="text-sm font-semibold text-ui-on-nav">
-          Gestión que construye • Experiencia que respalda • Capacitación que transforma
-        </p>
+        <div class="space-y-1 text-xs text-ui-on-nav/90">
+          {
+            siteConfig.ruc && (
+              <p class="m-0 font-semibold text-ui-on-nav">
+                {siteConfig.legalName} · RUC {siteConfig.ruc}
+              </p>
+            )
+          }
+          <p class="m-0">
+            Base operativa: {siteConfig.operatingBase} · {siteConfig.coverage}
+          </p>
+        </div>
       </div>
 
       <div class="flex flex-col gap-3 lg:col-span-2">
@@ -113,6 +121,34 @@ const currentYear = new Date().getFullYear();
       <div class="flex flex-col gap-3 lg:col-span-3">
         <h2 class="text-base font-bold text-ui-on-nav">Contacto y recursos</h2>
         <ul class="flex flex-col gap-1 text-sm">
+          {
+            siteConfig.phoneHref && siteConfig.phoneDisplay && (
+              <li>
+                <a
+                  href={siteConfig.phoneHref}
+                  class="inline-flex min-h-control items-center gap-2 text-ui-on-nav underline-offset-4 hover:underline"
+                >
+                  <Icon name="phone" size={16} class="text-brand-turquoise" />
+                  <span>{siteConfig.phoneDisplay}</span>
+                </a>
+              </li>
+            )
+          }
+          {
+            whatsappHref && (
+              <li>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-control items-center gap-2 text-ui-on-nav underline-offset-4 hover:underline"
+                >
+                  <Icon name="message-circle" size={16} class="text-brand-turquoise" />
+                  <span>WhatsApp corporativo</span>
+                </a>
+              </li>
+            )
+          }
           <li>
             <a
               href={mailtoHref}
@@ -193,13 +229,13 @@ const currentYear = new Date().getFullYear();
     </div>
 
     <div
-      class="flex flex-wrap items-center justify-between gap-3 border-t border-ui-on-nav/20 pt-6 text-sm text-ui-on-nav/90"
+      class="flex flex-wrap items-center justify-between gap-3 border-t border-ui-on-nav/20 pt-6 text-sm text-ui-on-nav/90 sm:pr-36"
     >
       <p class="m-0">
         &copy; {currentYear}
-        {siteConfig.legalName}. Todos los derechos reservados.
+        {siteConfig.legalName} Todos los derechos reservados.
       </p>
-      <p class="m-0">Ecosistema {siteConfig.brandShortName} 360</p>
+      <p class="m-0">Ecosistema {siteConfig.ecosystemName}</p>
     </div>
   </div>
 </footer>
