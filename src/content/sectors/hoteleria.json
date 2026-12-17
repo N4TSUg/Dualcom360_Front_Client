@@ -1,0 +1,31 @@
+{
+  "slug": "hoteleria",
+  "title": "Hotelería",
+  "summary": "Prevención práctica para protección de huéspedes, comensales, personal e instalaciones en hoteles, hospedajes y restaurantes.",
+  "description": "Ofrecemos inspecciones preventivas, formación de brigadas y acompañamiento normativo adaptado a establecimientos hoteleros y gastronómicos que operan con atención permanente.",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "order": 6,
+  "icon": "building",
+  "segmentScale": "mype-pyme",
+  "needs": [
+    "Seguridad integral en habitaciones, cocinas, áreas comunes y zonas de servicio",
+    "Equipos entrenados en evacuación, primeros auxilios y respuesta rápida ante contingencias"
+  ],
+  "challenges": [
+    "Operación continua con alta rotación de turnos y flujo constante de visitantes",
+    "Prevención de riesgos térmicos, eléctricos y de evacuación sin afectar la experiencia del huésped"
+  ],
+  "applicableServiceSlugs": [
+    "auditoria-legal-sg-sst-mtpe",
+    "capacitacion-y-entrenamiento-especializado",
+    "inspecciones-preventivas"
+  ],
+  "ctaSubject": "Consulta sector Hotelería y Restaurantes — DUALCOM INGENIEROS S.R.L.",
+  "plannedAssetKey": "sector-hoteleria",
+  "seo": {
+    "title": "Sector Hotelería — Soluciones SST e Ingeniería | DUALCOM INGENIEROS S.R.L.",
+    "description": "Ofrecemos inspecciones preventivas, formación de brigadas y acompañamiento normativo adaptado a establecimientos hoteleros y gastronómicos que operan con atención permanente.",
+    "indexable": true
+  }
+}

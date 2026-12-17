@@ -1,0 +1,69 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  filterPublishedAndSort,
+  validateContentRelations,
+  type SectorRelationNode,
+  type ServiceRelationNode,
+} from '@/lib/content';
+
+function loadJsonDir<T>(relativeDir: string): T[] {
+  const dirPath = path.resolve(process.cwd(), relativeDir);
+  const files = fs.readdirSync(dirPath).filter((name) => name.endsWith('.json'));
+  return files.map((file) => JSON.parse(fs.readFileSync(path.join(dirPath, file), 'utf-8')) as T);
+}
+
+describe('typed content collections integrity', () => {
+  const services = loadJsonDir<ServiceRelationNode & Record<string, unknown>>(
+    'src/content/services',
+  );
+  const sectors = loadJsonDir<SectorRelationNode & Record<string, unknown>>('src/content/sectors');
+
+  it('contains the 6 approved published services and 8 approved published sectors', () => {
+    const publishedServices = filterPublishedAndSort(services);
+    const publishedSectors = filterPublishedAndSort(sectors);
+
+    expect(publishedServices).toHaveLength(6);
+    expect(publishedSectors).toHaveLength(8);
+  });
+
+  it('validates unique slugs and valid cross-collection relations', () => {
+    const result = validateContentRelations(services, sectors);
+    expect(result.errors).toEqual([]);
+    expect(result.valid).toBe(true);
+  });
+
+  it('excludes draft items from published queries', () => {
+    const filtered = filterPublishedAndSort([
+      { slug: 'draft-item', status: 'draft', order: 1 },
+      { slug: 'pub-2', status: 'published', order: 2 },
+      { slug: 'pub-1', status: 'published', order: 1 },
+    ]);
+    expect(filtered.map((item) => item.slug)).toEqual(['pub-1', 'pub-2']);
+  });
+
+  it('keeps blog collection free of fictional articles in Stage 3', () => {
+    const blogDir = path.resolve(process.cwd(), 'src/content/blog');
+    const mdFiles = fs.readdirSync(blogDir).filter((name) => name.endsWith('.md'));
+    expect(mdFiles).toEqual([]);
+  });
+
+  it('contains no unapproved services or prototype markers in content JSON files', () => {
+    const combinedText = JSON.stringify({ services, sectors });
+    const forbiddenPatterns = [
+      /monitoreos?\s+ocupacionales?/i,
+      /análisis\s+de\s+laboratorio/i,
+      /estudios?\s+de\s+agua/i,
+      /suministro\s+de\s+señalética/i,
+      /sprint\s*0/i,
+      /prototipo/i,
+      /fase\s*p0/i,
+      /lorem\s+ipsum/i,
+    ];
+
+    for (const pattern of forbiddenPatterns) {
+      expect(combinedText).not.toMatch(pattern);
+    }
+  });
+});

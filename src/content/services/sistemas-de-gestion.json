@@ -1,0 +1,42 @@
+{
+  "slug": "sistemas-de-gestion",
+  "title": "Implementación y evaluación de sistemas de gestión",
+  "summary": "Diseño, documentación, seguimiento y verificación de sistemas de gestión alineados a estándares técnicos y normativos aplicables a cada empresa.",
+  "description": "Estructuramos y evaluamos sistemas de gestión de seguridad, salud ocupacional y procesos operativos con documentación clara, controles aplicables y acompañamiento progresivo adaptado a la escala real de la organización.",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "order": 2,
+  "category": "Sistemas de gestión",
+  "icon": "scale",
+  "featured": true,
+  "routeStatus": "planned",
+  "highlights": [
+    "Diagnóstico inicial de brechas normativas",
+    "Documentación práctica sin burocracia innecesaria",
+    "Seguimiento de indicadores y mejora continua"
+  ],
+  "businessNeed": "Ordenar procesos, responsabilidades y registros preventivos para sostener el cumplimiento legal y responder con solvencia ante clientes corporativos y entidades supervisoras.",
+  "scope": [
+    "Diagnóstico de línea base del sistema de gestión",
+    "Elaboración o actualización de procedimientos, estándares y registros obligatorios",
+    "Verificación interna de cumplimiento y preparación para auditorías"
+  ],
+  "deliverables": [
+    "Informe de diagnóstico de línea base",
+    "Estructura documental del sistema de gestión adaptada a la empresa",
+    "Plan de implementación y verificación de avances"
+  ],
+  "relatedSectorSlugs": [
+    "industria",
+    "construccion",
+    "mineria",
+    "transporte",
+    "servicios",
+    "comercio"
+  ],
+  "seo": {
+    "title": "Implementación y evaluación de sistemas de gestión — DUALCOM INGENIEROS S.R.L.",
+    "description": "Diseño, documentación y evaluación de sistemas de gestión en SST y procesos empresariales adaptados al sector y tamaño de tu organización.",
+    "indexable": true
+  }
+}

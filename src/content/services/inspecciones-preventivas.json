@@ -1,0 +1,42 @@
+{
+  "slug": "inspecciones-preventivas",
+  "title": "Inspecciones preventivas empresariales",
+  "summary": "Verificación técnica de instalaciones, condiciones de seguridad y cumplimiento preventivo para mitigar observaciones y riesgos operativos.",
+  "description": "Realizamos inspecciones técnicas programadas en instalaciones comerciales, educativas, hoteleras, administrativas e industriales para identificar condiciones inseguras y priorizar medidas correctivas prácticas.",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "order": 6,
+  "category": "DUALCOM Protege",
+  "icon": "hard-hat",
+  "featured": true,
+  "routeStatus": "planned",
+  "highlights": [
+    "Recorrido técnico de condiciones de seguridad en sede",
+    "Recomendaciones claras y escalables para MYPE y PYME",
+    "Seguimiento de levantamiento de observaciones"
+  ],
+  "businessNeed": "Detectar oportunamente condiciones inseguras en establecimientos y sedes de atención al público para proteger personas y evitar interrupciones operativas.",
+  "scope": [
+    "Inspección física de rutas de evacuación, orden, limpieza y condiciones generales de seguridad",
+    "Verificación del estado documental básico y preparación ante emergencias",
+    "Acompañamiento técnico para priorizar correcciones según nivel de riesgo"
+  ],
+  "deliverables": [
+    "Informe técnico de inspección preventiva con registro fotográfico",
+    "Lista priorizada de observaciones y recomendaciones prácticas",
+    "Verificación de cierre de medidas implementadas"
+  ],
+  "relatedSectorSlugs": [
+    "comercio",
+    "hoteleria",
+    "educacion",
+    "servicios",
+    "industria",
+    "transporte"
+  ],
+  "seo": {
+    "title": "Inspecciones preventivas empresariales — DUALCOM INGENIEROS S.R.L.",
+    "description": "Inspecciones técnicas preventivas de instalaciones y condiciones de seguridad para empresas, comercios, hoteles y centros educativos.",
+    "indexable": true
+  }
+}

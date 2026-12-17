@@ -1,0 +1,35 @@
+{
+  "slug": "ingenieria-y-gestion-de-riesgos",
+  "title": "Ingeniería y gestión de riesgos",
+  "summary": "Identificación de peligros, evaluación de riesgos, controles operacionales y soporte de ingeniería orientado a la prevención sostenible.",
+  "description": "Aplicamos criterios de ingeniería y gestión estructurada de riesgos sobre actividades críticas, instalaciones y procesos productivos para reducir la exposición a incidentes y proteger la continuidad operativa.",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "order": 4,
+  "category": "Ingeniería",
+  "icon": "wrench",
+  "featured": true,
+  "routeStatus": "planned",
+  "highlights": [
+    "Análisis técnico de tareas y procesos críticos",
+    "Diseño de estándares y controles operacionales",
+    "Planes de respuesta y continuidad ante emergencias"
+  ],
+  "businessNeed": "Anticipar fallas operacionales y controlar riesgos críticos en campo y planta mediante ingeniería preventiva aplicable y trazable.",
+  "scope": [
+    "Evaluación técnica de riesgos operacionales y trabajos de alto riesgo",
+    "Definición de controles de ingeniería y estándares de seguridad operativa",
+    "Estructuración de planes de contingencia y respuesta ante emergencias"
+  ],
+  "deliverables": [
+    "Informe técnico de evaluación y priorización de riesgos",
+    "Estándares y procedimientos escritos de trabajo seguro",
+    "Plan de preparación y respuesta ante emergencias"
+  ],
+  "relatedSectorSlugs": ["mineria", "construccion", "industria", "transporte"],
+  "seo": {
+    "title": "Ingeniería y gestión de riesgos — DUALCOM INGENIEROS S.R.L.",
+    "description": "Evaluación de riesgos operacionales, controles preventivos y soporte de ingeniería para operaciones seguras y sostenibles.",
+    "indexable": true
+  }
+}

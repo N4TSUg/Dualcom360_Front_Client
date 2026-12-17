@@ -52,6 +52,13 @@ describe('navigation configuration', () => {
     );
   });
 
+  it('marks only /, /nosotros, and /sectores as implemented in Stage 3', () => {
+    const implemented = siteRoutes
+      .filter((route) => route.status === 'implemented')
+      .map((route) => route.href);
+    expect(implemented).toEqual(['/', '/nosotros', '/sectores']);
+  });
+
   it('marks empty blog and unapproved privacy as non-publishable by default', () => {
     expect(getRouteById('blog')?.publishable).toBe(false);
     expect(getRouteById('privacy')?.publishable).toBe(false);

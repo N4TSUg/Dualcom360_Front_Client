@@ -1,0 +1,35 @@
+{
+  "slug": "consultoria-ssoma",
+  "title": "Consultoría y asesoramiento SSOMA",
+  "summary": "Acompañamiento técnico continuo en seguridad, salud ocupacional y medio ambiente para operaciones, proyectos y sedes administrativas.",
+  "description": "Brindamos soporte técnico especializado en gestión SSOMA para fortalecer el control de riesgos, orientar al comité de SST y acompañar el cumplimiento de estándares en operaciones activas y proyectos empresariales.",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "order": 3,
+  "category": "SSOMA",
+  "icon": "shield-check",
+  "featured": true,
+  "routeStatus": "planned",
+  "highlights": [
+    "Actualización de matrices IPERC y controles operativos",
+    "Asesoría técnica al comité o supervisor de SST",
+    "Soporte para homologación y exigencias de clientes"
+  ],
+  "businessNeed": "Contar con criterio técnico especializado para prevenir incidentes, sostener la continuidad operativa y responder oportunamente a requisitos normativos y contractuales.",
+  "scope": [
+    "Elaboración y actualización de matrices IPERC y planes anuales de SST",
+    "Acompañamiento técnico en gestión preventiva de proyectos y contratistas",
+    "Asesoría en investigación de incidentes y seguimiento de acciones correctivas"
+  ],
+  "deliverables": [
+    "Matrices IPERC y programas anuales de seguridad y salud en el trabajo",
+    "Informes periódicos de seguimiento SSOMA",
+    "Planes de cierre de observaciones y acciones correctivas"
+  ],
+  "relatedSectorSlugs": ["mineria", "construccion", "industria", "transporte", "servicios"],
+  "seo": {
+    "title": "Consultoría y asesoramiento SSOMA — DUALCOM INGENIEROS S.R.L.",
+    "description": "Acompañamiento técnico en seguridad, salud ocupacional y medio ambiente para operaciones, proyectos y sedes empresariales.",
+    "indexable": true
+  }
+}

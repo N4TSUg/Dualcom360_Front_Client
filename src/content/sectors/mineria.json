@@ -1,0 +1,33 @@
+{
+  "slug": "mineria",
+  "title": "Minería",
+  "summary": "Asesoría SSOMA, gestión de riesgos críticos, entrenamiento especializado de brigadas y auditorías legales del SG-SST.",
+  "description": "Respaldamos a empresas mineras y contratistas técnicos con ingeniería preventiva, auditoría legal independiente y entrenamiento práctico orientado a operaciones de alta exigencia.",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "order": 8,
+  "icon": "wrench",
+  "segmentScale": "mediana-grande",
+  "needs": [
+    "Rigor técnico y trazabilidad documental para auditorías y estándares de operaciones mineras",
+    "Entrenamiento práctico de alto nivel para trabajos críticos y respuesta ante emergencias"
+  ],
+  "challenges": [
+    "Control riguroso de actividades de alto riesgo y cumplimiento sectorial estricto",
+    "Homologación y sostenimiento del desempeño SSOMA en empresas contratistas"
+  ],
+  "applicableServiceSlugs": [
+    "auditoria-legal-sg-sst-mtpe",
+    "sistemas-de-gestion",
+    "consultoria-ssoma",
+    "ingenieria-y-gestion-de-riesgos",
+    "capacitacion-y-entrenamiento-especializado"
+  ],
+  "ctaSubject": "Consulta sector Minería — DUALCOM INGENIEROS S.R.L.",
+  "plannedAssetKey": "sector-mineria",
+  "seo": {
+    "title": "Sector Minería — Soluciones SST e Ingeniería | DUALCOM INGENIEROS S.R.L.",
+    "description": "Respaldamos a empresas mineras y contratistas técnicos con ingeniería preventiva, auditoría legal independiente y entrenamiento práctico orientado a operaciones de alta exigencia.",
+    "indexable": true
+  }
+}

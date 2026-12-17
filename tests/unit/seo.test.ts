@@ -62,10 +62,19 @@ describe('seo and siteConfig helpers', () => {
     expect(crumbs?.['@type']).toBe('BreadcrumbList');
   });
 
-  it('excludes demo route in production builds', () => {
+  it('excludes demo route in production or deployment builds even when indexing is disabled', () => {
     expect(isDemoRouteEnabled({})).toBe(true);
     expect(isDemoRouteEnabled({ PUBLIC_ALLOW_INDEXING: 'false' })).toBe(true);
     expect(isDemoRouteEnabled({ PUBLIC_ALLOW_INDEXING: 'true' })).toBe(false);
     expect(isDemoRouteEnabled({ PUBLIC_DISABLE_DEMO: 'true' })).toBe(false);
+    expect(
+      isDemoRouteEnabled({ PUBLIC_ALLOW_INDEXING: 'false', PUBLIC_DEPLOY_TARGET: 'staging' }),
+    ).toBe(false);
+    expect(
+      isDemoRouteEnabled({ PUBLIC_ALLOW_INDEXING: 'false', PUBLIC_DEPLOY_TARGET: 'production' }),
+    ).toBe(false);
+    expect(
+      isDemoRouteEnabled({ PUBLIC_ALLOW_INDEXING: 'false', PUBLIC_DEPLOY_TARGET: 'release' }),
+    ).toBe(false);
   });
 });

@@ -1,0 +1,32 @@
+{
+  "slug": "comercio",
+  "title": "Comercio",
+  "summary": "Inspecciones preventivas, orden documental accesible y preparación ante emergencias para tiendas, locales y cadenas comerciales.",
+  "description": "Acompañamos a comercios, tiendas y empresas de distribución con planes preventivos prácticos y escalables mediante DUALCOM Protege, asegurando continuidad de atención al público.",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "order": 5,
+  "icon": "store",
+  "segmentScale": "mype-pyme",
+  "needs": [
+    "Cumplimiento normativo proporcional al tamaño del establecimiento comercial",
+    "Protección de colaboradores y público visitante en espacios de atención continua"
+  ],
+  "challenges": [
+    "Verificación de condiciones seguras en tiendas y almacenes con equipos reducidos",
+    "Mantener documentación preventiva y preparación ante emergencias sin detener ventas"
+  ],
+  "applicableServiceSlugs": [
+    "auditoria-legal-sg-sst-mtpe",
+    "sistemas-de-gestion",
+    "capacitacion-y-entrenamiento-especializado",
+    "inspecciones-preventivas"
+  ],
+  "ctaSubject": "Consulta sector Comercio — DUALCOM INGENIEROS S.R.L.",
+  "plannedAssetKey": "sector-comercio",
+  "seo": {
+    "title": "Sector Comercio — Soluciones SST e Ingeniería | DUALCOM INGENIEROS S.R.L.",
+    "description": "Acompañamos a comercios, tiendas y empresas de distribución con planes preventivos prácticos y escalables mediante DUALCOM Protege, asegurando continuidad de atención al público.",
+    "indexable": true
+  }
+}

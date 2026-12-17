@@ -1,0 +1,31 @@
+{
+  "slug": "educacion",
+  "title": "Educación",
+  "summary": "Prevención práctica, brigadas educativas, planes de contingencia e inspecciones de seguridad para colegios, institutos y campus.",
+  "description": "Protegemos comunidades educativas mediante inspecciones preventivas, organización de brigadas y preparación práctica ante emergencias a través de DUALCOM Protege Escolar.",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "order": 3,
+  "icon": "graduation",
+  "segmentScale": "mype-pyme",
+  "needs": [
+    "Entornos seguros y ordenados para estudiantes, docentes, administrativos y familias",
+    "Protocolos claros de evacuación, primeros auxilios y cumplimiento preventivo en sede"
+  ],
+  "challenges": [
+    "Organización de simulacros y respuesta oportuna ante sismos o emergencias con alta afluencia",
+    "Mantenimiento de registros preventivos y condiciones seguras sin sobrecarga administrativa"
+  ],
+  "applicableServiceSlugs": [
+    "auditoria-legal-sg-sst-mtpe",
+    "capacitacion-y-entrenamiento-especializado",
+    "inspecciones-preventivas"
+  ],
+  "ctaSubject": "Consulta sector Educación (Protege Escolar) — DUALCOM INGENIEROS S.R.L.",
+  "plannedAssetKey": "sector-educacion",
+  "seo": {
+    "title": "Sector Educación — Soluciones SST e Ingeniería | DUALCOM INGENIEROS S.R.L.",
+    "description": "Protegemos comunidades educativas mediante inspecciones preventivas, organización de brigadas y preparación práctica ante emergencias a través de DUALCOM Protege Escolar.",
+    "indexable": true
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "slug": "auditoria-legal-sg-sst-mtpe",
+  "title": "Auditorías legales del SG-SST con auditor autorizado MTPE",
+  "summary": "Evaluación independiente del Sistema de Gestión de Seguridad y Salud en el Trabajo conforme a la Ley N.° 29783, con informe técnico y plan de acción.",
+  "description": "Ejecutamos auditorías periódicas e independientes del Sistema de Gestión de Seguridad y Salud en el Trabajo con auditor autorizado ante el Ministerio de Trabajo y Promoción del Empleo, identificando brechas documentales y operativas con evidencia objetiva.",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "order": 1,
+  "category": "Normativa MTPE",
+  "icon": "clipboard-check",
+  "featured": true,
+  "routeStatus": "planned",
+  "highlights": [
+    "Evaluación documental y verificación en campo",
+    "Independencia técnica respecto a servicios de implementación",
+    "Informe final y plan de acción priorizado"
+  ],
+  "businessNeed": "Verificar de manera objetiva e imparcial el grado de cumplimiento legal y eficacia preventiva del SG-SST antes de fiscalizaciones o renovaciones contractuales.",
+  "scope": [
+    "Revisión de política, reglamento interno, comité o supervisor y registros obligatorios del SG-SST",
+    "Evaluación de matrices IPERC, mapas de riesgos, capacitaciones y organización preventiva",
+    "Inspección en campo de condiciones operativas y entrevistas muestrales"
+  ],
+  "deliverables": [
+    "Plan y lista de verificación de auditoría",
+    "Informe de Auditoría Legal del SG-SST suscrito por auditor autorizado",
+    "Matriz de hallazgos y recomendaciones de mejora"
+  ],
+  "relatedSectorSlugs": [
+    "mineria",
+    "construccion",
+    "industria",
+    "educacion",
+    "transporte",
+    "comercio",
+    "hoteleria",
+    "servicios"
+  ],
+  "seo": {
+    "title": "Auditorías legales del SG-SST (MTPE) — DUALCOM INGENIEROS S.R.L.",
+    "description": "Auditoría legal independiente del Sistema de Gestión de Seguridad y Salud en el Trabajo con auditor autorizado MTPE conforme a la Ley N.° 29783.",
+    "indexable": true
+  }
+}
