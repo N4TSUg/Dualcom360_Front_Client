@@ -1,6 +1,13 @@
 ---
+import { getImage } from 'astro:assets';
 import { siteConfig } from '@/config/site';
-import { buildOrganizationJsonLd, resolveSeoDirectives, serializeJsonLd } from '@/lib/seo';
+import officialLogo from '@/assets/brand/logo-dualcom.png';
+import {
+  buildOrganizationJsonLd,
+  resolveCanonicalUrl,
+  resolveSeoDirectives,
+  serializeJsonLd,
+} from '@/lib/seo';
 
 export interface Props {
   title: string;
@@ -27,6 +34,9 @@ const seo = resolveSeoDirectives({
   pageIndexable,
 });
 
+const optimizedOgLogo = await getImage({ src: officialLogo, width: 640, format: 'png' });
+const ogImageUrl = resolveCanonicalUrl(optimizedOgLogo.src, siteConfig.siteUrl);
+
 const jsonLdEntries: Record<string, unknown>[] = [
   buildOrganizationJsonLd(siteConfig),
   ...structuredData,
@@ -40,7 +50,7 @@ const jsonLdEntries: Record<string, unknown>[] = [
 <meta name="robots" content={seo.robotsContent} />
 {seo.canonicalUrl && <link rel="canonical" href={seo.canonicalUrl} />}
 <meta name="theme-color" content="#004E62" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" href="/favicon.png" />
 
 <meta property="og:locale" content="es_PE" />
 <meta property="og:type" content={ogType} />
@@ -48,10 +58,17 @@ const jsonLdEntries: Record<string, unknown>[] = [
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 {seo.canonicalUrl && <meta property="og:url" content={seo.canonicalUrl} />}
+{ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+{
+  ogImageUrl && (
+    <meta property="og:image:alt" content={`Logotipo oficial de ${siteConfig.legalName}`} />
+  )
+}
 
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
+{ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
 
 {
   jsonLdEntries.map((entry) => (

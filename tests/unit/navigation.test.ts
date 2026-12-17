@@ -44,15 +44,21 @@ describe('navigation configuration', () => {
     expect(isRouteActive('/sectores', '/servicios')).toBe(false);
   });
 
-  it('falls back to corporate mailto while /cotizacion is still planned', () => {
+  it('routes quote actions to /cotizacion with validated contextual query parameters', () => {
     const quoteRoute = getRouteById('quote');
-    expect(quoteRoute?.status).toBe('planned');
-    expect(resolveQuoteActionHref('mailto:dualcomsrl@gmail.com')).toBe(
-      'mailto:dualcomsrl@gmail.com',
+    expect(quoteRoute?.status).toBe('implemented');
+    expect(resolveQuoteActionHref('mailto:dualcomsrl@gmail.com')).toBe('/cotizacion');
+    expect(
+      resolveQuoteActionHref('mailto:dualcomsrl@gmail.com', {
+        serviceSlug: 'auditoria-legal-sg-sst-mtpe',
+      }),
+    ).toBe('/cotizacion?servicio=auditoria-legal-sg-sst-mtpe');
+    expect(resolveQuoteActionHref('mailto:dualcomsrl@gmail.com', { program: 'training' })).toBe(
+      '/cotizacion?programa=training',
     );
   });
 
-  it('marks all Stage 4 catalog, program, and blog routes as implemented while keeping Stage 5 routes planned', () => {
+  it('marks all 11 P0 routes as implemented in Stage 5', () => {
     const implemented = siteRoutes
       .filter((route) => route.status === 'implemented')
       .map((route) => route.href);
@@ -65,12 +71,10 @@ describe('navigation configuration', () => {
       '/training',
       '/protege',
       '/blog',
+      '/contacto',
+      '/cotizacion',
+      '/privacidad',
     ]);
-
-    const planned = siteRoutes
-      .filter((route) => route.status === 'planned')
-      .map((route) => route.href);
-    expect(planned).toEqual(['/contacto', '/cotizacion', '/privacidad']);
   });
 
   it('marks empty blog and unapproved privacy as non-publishable by default', () => {

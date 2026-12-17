@@ -66,9 +66,38 @@ describe('typed content collections integrity', () => {
     expect(String(auditService?.independenceNotice).length).toBeGreaterThan(40);
   });
 
-  it('keeps unapproved portfolio PDF excluded from public/docs until sanitized version is approved', () => {
+  it('physically excludes unapproved portfolio PDF from public/docs/ until management approval', () => {
     const pdfPath = path.resolve(process.cwd(), 'public/docs/portafolio-dualcom.pdf');
     expect(fs.existsSync(pdfPath)).toBe(false);
+  });
+
+  it('includes official corporate logo PNG and derived favicon and excludes secondary phone number across src/', () => {
+    const logoPath = path.resolve(process.cwd(), 'src/assets/brand/logo-dualcom.png');
+    const faviconPath = path.resolve(process.cwd(), 'public/favicon.png');
+    expect(fs.existsSync(logoPath)).toBe(true);
+    expect(fs.existsSync(faviconPath)).toBe(true);
+
+    const walk = (dir: string): string[] => {
+      const results: string[] = [];
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          results.push(...walk(full));
+        } else if (/\.(astro|ts|json|css|md)$/i.test(entry.name)) {
+          results.push(full);
+        }
+      }
+      return results;
+    };
+
+    const srcFiles = walk(path.resolve(process.cwd(), 'src'));
+    for (const file of srcFiles) {
+      const content = fs.readFileSync(file, 'utf-8');
+      expect(content, `Secondary phone found in ${file}`).not.toMatch(/928\s*876\s*259/);
+      expect(content, `Temporary dev logo text found in ${file}`).not.toContain(
+        'Texto temporal (dev)',
+      );
+    }
   });
 
   it('contains no unapproved services or prototype markers in content JSON files', () => {

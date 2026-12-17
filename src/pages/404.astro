@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+import BrandLogo from '@/components/ui/BrandLogo.astro';
+import Button from '@/components/ui/Button.astro';
+import Badge from '@/components/ui/Badge.astro';
+---
+
+<BaseLayout
+  title="Página no encontrada (404) — DUALCOM INGENIEROS S.R.L."
+  description="La ruta solicitada no se encuentra disponible en el portal corporativo de DUALCOM INGENIEROS S.R.L. Regresa al inicio, explora nuestros servicios o contáctanos directamente."
+  pathname="/404"
+  pageIndexable={false}
+>
+  <section aria-labelledby="error-404-heading" class="bg-ui-background py-14 lg:py-20">
+    <div class="mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-4 text-center sm:px-6">
+      <div
+        class="flex w-full flex-col items-center gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-petroleum bg-ui-surface p-8 shadow-sm sm:p-12"
+      >
+        <BrandLogo tone="light" size="sm" variant="artwork" />
+
+        <Badge tone="nav">Error 404 · Ruta no disponible</Badge>
+
+        <h1
+          id="error-404-heading"
+          class="m-0 text-3xl leading-tight font-bold tracking-tight text-balance text-ui-text sm:text-4xl"
+        >
+          No encontramos la página que estás buscando.
+        </h1>
+
+        <p class="m-0 max-w-prose text-base leading-relaxed text-pretty text-ui-text">
+          Es posible que el enlace haya cambiado o que la dirección contenga un error de escritura.
+          Puedes continuar navegando hacia nuestras secciones principales o comunicarte directamente
+          con el equipo de {siteConfig.legalName}
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <Button href="/" variant="cta" size="lg" iconRight="arrow-right">
+            Regresar a Inicio
+          </Button>
+          <Button href="/servicios" variant="primary" size="lg"> Explorar servicios </Button>
+          <Button href="/contacto" variant="secondary" size="lg"> Contactar con DUALCOM </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

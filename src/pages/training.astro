@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { siteConfig } from '@/config/site';
+import { resolveQuoteActionHref } from '@/config/navigation';
 import { buildMailtoUrl } from '@/lib/contact';
 import { filterPublishedAndSort } from '@/lib/content';
 import { buildBreadcrumbJsonLd, type BreadcrumbItem } from '@/lib/seo';
@@ -23,11 +24,13 @@ const breadcrumbs: readonly BreadcrumbItem[] = [
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs, siteConfig.siteUrl);
 
-const trainingProposalHref = buildMailtoUrl({
-  email: siteConfig.email,
-  subject: 'Solicitud de programa personalizado DUALCOM TRAINING — DUALCOM INGENIEROS S.R.L.',
-  body: 'Estimado equipo de DUALCOM INGENIEROS S.R.L.,\n\nSolicito una propuesta de capacitación a medida bajo DUALCOM TRAINING.\n\nEmpresa / Organización:\nSector económico:\nTemática o línea de entrenamiento de interés:\nNúmero estimado de participantes:\nModalidad preferida (in-house / taller focalizado / programa anual):',
-});
+const trainingProposalHref = resolveQuoteActionHref(
+  buildMailtoUrl({
+    email: siteConfig.email,
+    subject: 'Solicitud de programa personalizado DUALCOM TRAINING — DUALCOM INGENIEROS S.R.L.',
+  }),
+  { program: 'training' },
+);
 ---
 
 <BaseLayout
@@ -36,7 +39,6 @@ const trainingProposalHref = buildMailtoUrl({
   pathname="/training"
   pageIndexable={true}
   structuredData={breadcrumbJsonLd ? [breadcrumbJsonLd] : []}
-  showDevLogoNote={true}
 >
   <section class="border-b-4 border-brand-turquoise bg-ui-nav py-10 text-ui-on-nav lg:py-16">
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6">
@@ -310,5 +312,6 @@ const trainingProposalHref = buildMailtoUrl({
     description="Cuéntanos el rubro de tu organización, el perfil de los participantes y las temáticas prioritarias para preparar una propuesta personalizada."
     ctaLabel="Solicitar propuesta DUALCOM TRAINING"
     emailSubject="Solicitud de programa personalizado DUALCOM TRAINING — DUALCOM INGENIEROS S.R.L."
+    quoteContext={{ program: 'training' }}
   />
 </BaseLayout>

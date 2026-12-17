@@ -1,0 +1,261 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+import { buildMailtoUrl } from '@/lib/contact';
+import { buildBreadcrumbJsonLd, type BreadcrumbItem } from '@/lib/seo';
+import PageHero from '@/components/sections/PageHero.astro';
+import StatusNotice from '@/components/ui/StatusNotice.astro';
+
+const breadcrumbs: readonly BreadcrumbItem[] = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Aviso de privacidad' },
+];
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs, siteConfig.siteUrl);
+
+const privacyMailtoHref = buildMailtoUrl({
+  email: siteConfig.email,
+  subject:
+    'Consulta sobre protección de datos personales (Ley N.° 29733) — DUALCOM INGENIEROS S.R.L.',
+});
+
+const sections = [
+  { id: 'responsable', label: '1. Responsable del tratamiento' },
+  { id: 'funcionamiento', label: '2. Funcionamiento real del portal web' },
+  { id: 'datos-y-canales', label: '3. Datos recibidos por canales comerciales' },
+  { id: 'finalidades', label: '4. Finalidades del tratamiento' },
+  { id: 'proveedores', label: '5. Proveedores tecnológicos y registros técnicos' },
+  { id: 'derechos-arco', label: '6. Derechos del titular de datos personales' },
+  { id: 'canal-contacto', label: '7. Canal de atención y vigencia' },
+] as const;
+---
+
+<BaseLayout
+  title="Aviso de Privacidad — DUALCOM INGENIEROS S.R.L."
+  description="Información transparente sobre el tratamiento de datos personales de DUALCOM INGENIEROS S.R.L. (RUC 20604438901) conforme a la Ley N.° 29733 y su reglamento vigente (D.S. N.° 016-2024-JUS)."
+  pathname="/privacidad"
+  pageIndexable={false}
+  structuredData={breadcrumbJsonLd ? [breadcrumbJsonLd] : []}
+>
+  <PageHero
+    eyebrow="Protección de datos personales · Ley N.° 29733"
+    title="Aviso de privacidad"
+    description="Información clara sobre cómo funciona actualmente este portal web corporativo y cómo tratamos los datos que nos compartas voluntariamente a través de nuestros canales comerciales oficiales."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section
+    aria-label="Estado de revisión legal"
+    class="border-b border-ui-border bg-ui-background py-6"
+  >
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+      <StatusNotice
+        variant="warning"
+        title="Documento sujeto a revisión legal y aprobación final de Gerencia"
+      >
+        <p class="m-0">
+          Este aviso describe con precisión el funcionamiento actual del portal corporativo y se
+          mantiene excluido de indexación y del mapa de sitio hasta contar con la validación
+          jurídica definitiva y aprobación formal de Gerencia de {siteConfig.legalName}
+        </p>
+      </StatusNotice>
+    </div>
+  </section>
+
+  <section
+    id="contenido-privacidad"
+    class="border-b border-ui-border bg-ui-background py-10 lg:py-14"
+    aria-labelledby="privacidad-indice-heading"
+  >
+    <div
+      class="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-8 px-4 sm:px-6 lg:grid-cols-12"
+    >
+      <aside
+        class="rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs lg:sticky lg:top-24 lg:col-span-4"
+      >
+        <h2 id="privacidad-indice-heading" class="m-0 mb-3 text-lg font-bold text-ui-text">
+          Contenido del aviso
+        </h2>
+        <nav aria-label="Índice del aviso de privacidad">
+          <ul class="m-0 flex flex-col gap-1 p-0 text-sm">
+            {
+              sections.map((section) => (
+                <li>
+                  <a
+                    href={`#${section.id}`}
+                    class="inline-flex min-h-control items-center text-ui-primary no-underline transition-colors duration-150 hover:text-ui-primary-hover hover:underline"
+                  >
+                    {section.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="flex flex-col gap-6 lg:col-span-8">
+        <article
+          id="responsable"
+          class="scroll-mt-24 space-y-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs sm:p-8"
+        >
+          <h2 class="m-0 text-xl font-bold text-ui-text">1. Responsable del tratamiento</h2>
+          <p class="m-0 text-base leading-relaxed text-ui-text">
+            En el marco de la <strong>Ley N.° 29733 — Ley de Protección de Datos Personales</strong>
+            del Perú y su Reglamento vigente aprobado por{' '}
+            <strong>Decreto Supremo N.° 016-2024-JUS</strong>, el responsable del tratamiento de los
+            datos personales que efectivamente se reciban por los canales comerciales oficiales es:
+          </p>
+          <ul class="m-0 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ui-text">
+            <li><strong>Razón social:</strong> {siteConfig.legalName}</li>
+            {
+              siteConfig.ruc && (
+                <li>
+                  <strong>RUC:</strong> {siteConfig.ruc}
+                </li>
+              )
+            }
+            <li><strong>Base operativa:</strong> {siteConfig.operatingBase}</li>
+            {
+              siteConfig.legalAddress && (
+                <li>
+                  <strong>Domicilio legal:</strong> {siteConfig.legalAddress}
+                </li>
+              )
+            }
+            <li><strong>Correo electrónico oficial:</strong> {siteConfig.email}</li>
+            {
+              siteConfig.phoneDisplay && (
+                <li>
+                  <strong>Teléfono y WhatsApp oficial:</strong> {siteConfig.phoneDisplay}
+                </li>
+              )
+            }
+          </ul>
+        </article>
+
+        <article
+          id="funcionamiento"
+          class="scroll-mt-24 space-y-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs sm:p-8"
+        >
+          <h2 class="m-0 text-xl font-bold text-ui-text">2. Funcionamiento real del portal web</h2>
+          <p class="m-0 text-base leading-relaxed text-ui-text">
+            Este portal web es un sitio estático informativo y comercial. En su versión actual:
+          </p>
+          <ul class="m-0 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ui-text">
+            <li>
+              El asistente de solicitud de cotización prepara el resumen de tu mensaje únicamente de
+              manera local en tu navegador para facilitar el envío voluntario.
+            </li>
+            <li>
+              El portal <strong
+                >no almacena formularios en un servidor o base de datos propia</strong
+              >, no utiliza <code>localStorage</code> ni <code>sessionStorage</code> para guardar tus
+              datos personales y no ejecuta envíos automáticos en segundo plano.
+            </li>
+            <li>
+              No se utilizan cookies publicitarias ni herramientas comerciales de analítica o
+              seguimiento de terceros.
+            </li>
+          </ul>
+        </article>
+
+        <article
+          id="datos-y-canales"
+          class="scroll-mt-24 space-y-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs sm:p-8"
+        >
+          <h2 class="m-0 text-xl font-bold text-ui-text">
+            3. Datos recibidos por canales comerciales
+          </h2>
+          <p class="m-0 text-base leading-relaxed text-ui-text">
+            Únicamente cuando decides comunicarte voluntariamente con {siteConfig.legalName} por correo
+            electrónico ({siteConfig.email}), WhatsApp corporativo ({siteConfig.phoneDisplay}) o
+            llamada telefónica, recibiremos los datos de contacto y organización que decidas incluir
+            en tu mensaje (tales como nombre, cargo, empresa, sector, ciudad, correo electrónico,
+            teléfono y detalle de tu requerimiento).
+          </p>
+          <p class="m-0 text-sm leading-relaxed text-ui-text">
+            Recomendamos no compartir datos sensibles, información médica de trabajadores ni
+            documentación confidencial durante una consulta comercial inicial.
+          </p>
+        </article>
+
+        <article
+          id="finalidades"
+          class="scroll-mt-24 space-y-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs sm:p-8"
+        >
+          <h2 class="m-0 text-xl font-bold text-ui-text">4. Finalidades del tratamiento</h2>
+          <p class="m-0 text-base leading-relaxed text-ui-text">
+            La información proporcionada voluntariamente mediante nuestros canales comerciales se
+            utiliza exclusivamente para:
+          </p>
+          <ul class="m-0 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ui-text">
+            <li>Atender tus consultas técnicas y comerciales.</li>
+            <li>Elaborar y remitir cotizaciones o propuestas técnicas solicitadas.</li>
+            <li>Coordinar reuniones, visitas técnicas o la prestación de servicios acordados.</li>
+          </ul>
+        </article>
+
+        <article
+          id="proveedores"
+          class="scroll-mt-24 space-y-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs sm:p-8"
+        >
+          <h2 class="m-0 text-xl font-bold text-ui-text">
+            5. Proveedores tecnológicos externos y registros técnicos
+          </h2>
+          <p class="m-0 text-base leading-relaxed text-ui-text">
+            Cuando nos escribes mediante correo electrónico (Gmail / Google) o mensajería
+            instantánea (WhatsApp / Meta), la transmisión y soporte de dichas comunicaciones se rige
+            adicionalmente por los términos y políticas de privacidad de los respectivos proveedores
+            tecnológicos elegidos por ti para contactarnos.
+          </p>
+          <p class="m-0 text-sm leading-relaxed text-ui-text">
+            Asimismo, el proveedor de alojamiento web donde se publique el sitio puede generar
+            registros técnicos estándar de acceso y seguridad (como dirección IP, fecha/hora y ruta
+            solicitada) necesarios para la operación, disponibilidad y protección de la
+            infraestructura.
+          </p>
+        </article>
+
+        <article
+          id="derechos-arco"
+          class="scroll-mt-24 space-y-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs sm:p-8"
+        >
+          <h2 class="m-0 text-xl font-bold text-ui-text">
+            6. Derechos del titular de datos personales
+          </h2>
+          <p class="m-0 text-base leading-relaxed text-ui-text">
+            Conforme a la Ley N.° 29733 y el Decreto Supremo N.° 016-2024-JUS, si nos has remitido
+            datos personales por nuestros canales comerciales puedes ejercer los derechos de
+            <strong>información, acceso, rectificación, cancelación y oposición (ARCO)</strong>, así
+            como revocar tu consentimiento cuando corresponda, respecto de la información que obre
+            bajo control de {siteConfig.legalName}
+          </p>
+        </article>
+
+        <article
+          id="canal-contacto"
+          class="scroll-mt-24 space-y-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs sm:p-8"
+        >
+          <h2 class="m-0 text-xl font-bold text-ui-text">7. Canal de atención y vigencia</h2>
+          <p class="m-0 text-base leading-relaxed text-ui-text">
+            Para consultas relacionadas con la protección de datos personales o para solicitar el
+            ejercicio de tus derechos, puedes escribir a nuestro correo electrónico oficial:{' '}
+            <a
+              href={privacyMailtoHref}
+              class="font-semibold break-all text-ui-primary underline underline-offset-4 hover:text-ui-primary-hover"
+            >
+              {siteConfig.email}
+            </a>
+            .
+          </p>
+          <p class="m-0 text-sm leading-relaxed text-ui-text">
+            Este aviso se actualizará cuando {siteConfig.legalName} apruebe formalmente su texto jurídico
+            definitivo o incorpore funcionalidades digitales adicionales que impliquen tratamiento directo
+            de datos en sistemas propios.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

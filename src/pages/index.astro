@@ -36,10 +36,13 @@ const quoteMailtoHref = buildMailtoUrl({
 });
 const primaryQuoteHref = resolveQuoteActionHref(quoteMailtoHref);
 
-const trainingMailtoHref = buildMailtoUrl({
-  email: siteConfig.email,
-  subject: 'Solicitud de propuesta DUALCOM TRAINING — DUALCOM INGENIEROS S.R.L.',
-});
+const trainingQuoteHref = resolveQuoteActionHref(
+  buildMailtoUrl({
+    email: siteConfig.email,
+    subject: 'Solicitud de propuesta DUALCOM TRAINING — DUALCOM INGENIEROS S.R.L.',
+  }),
+  { program: 'training' },
+);
 ---
 
 <BaseLayout
@@ -47,7 +50,6 @@ const trainingMailtoHref = buildMailtoUrl({
   description="Ingeniería, seguridad y salud en el trabajo, auditorías legales SG-SST con auditor autorizado MTPE, consultoría SSOMA, DUALCOM TRAINING y DUALCOM Protege para empresas multisectoriales."
   pathname="/"
   pageIndexable={true}
-  showDevLogoNote={true}
 >
   <HomeHero
     eyebrow="DUALCOM INGENIEROS S.R.L. · Ecosistema DUALCOM 360"
@@ -195,8 +197,8 @@ const trainingMailtoHref = buildMailtoUrl({
           <Button href="/training" variant="primary" size="lg" iconRight="arrow-right">
             Explorar DUALCOM TRAINING
           </Button>
-          <Button href={trainingMailtoHref} variant="secondary" size="md" iconLeft="mail">
-            Solicitar propuesta
+          <Button href={trainingQuoteHref} variant="secondary" size="md" iconRight="arrow-right">
+            Solicitar cotización
           </Button>
         </div>
       </div>

@@ -9,24 +9,34 @@ import {
   resolveSeoDirectives,
   serializeJsonLd,
 } from '@/lib/seo';
-import { DEFAULT_BROCHURE_URL, createSiteConfig } from '@/config/site';
+import {
+  DEFAULT_BROCHURE_URL,
+  DEFAULT_COMPANY_RUC,
+  DEFAULT_WHATSAPP_NUMBER,
+  createSiteConfig,
+} from '@/config/site';
 
 describe('seo and siteConfig helpers', () => {
-  it('blocks indexing by default in dev/test environments', () => {
+  it('blocks indexing by default while exposing confirmed corporate channels and keeping unconfirmed fields null', () => {
     const config = createSiteConfig({});
     expect(config.email).toBe('dualcomsrl@gmail.com');
     expect(config.allowIndexing).toBe(false);
     expect(config.siteUrl).toBeNull();
-    expect(config.whatsappNumber).toBeNull();
+    expect(config.ruc).toBe(DEFAULT_COMPANY_RUC);
+    expect(config.whatsappNumber).toBe(DEFAULT_WHATSAPP_NUMBER);
+    expect(config.phoneDisplay).toBe('+51 944 326 402');
+    expect(config.phoneHref).toBe('tel:+51944326402');
+    expect(config.operatingBase).toBe('Cajamarca, Perú');
+    expect(config.legalAddress).toBeNull();
+    expect(config.businessHours).toBeNull();
     expect(config.brochureUrl).toBe(DEFAULT_BROCHURE_URL);
-
-    const configuredBrochureConfig = createSiteConfig({
-      PUBLIC_BROCHURE_URL: '/docs/portafolio-dualcom.pdf',
-    });
-    expect(configuredBrochureConfig.brochureUrl).toBe('/docs/portafolio-dualcom.pdf');
 
     const disabledBrochureConfig = createSiteConfig({ PUBLIC_BROCHURE_URL: 'none' });
     expect(disabledBrochureConfig.brochureUrl).toBeNull();
+
+    const disabledPhoneConfig = createSiteConfig({ PUBLIC_WHATSAPP_NUMBER: 'none' });
+    expect(disabledPhoneConfig.whatsappNumber).toBeNull();
+    expect(disabledPhoneConfig.phoneHref).toBeNull();
 
     const seo = resolveSeoDirectives({
       pathname: '/',
@@ -56,11 +66,13 @@ describe('seo and siteConfig helpers', () => {
     expect(raw).toContain('\\u0026');
   });
 
-  it('builds organization and breadcrumb JSON-LD without unconfirmed data', () => {
+  it('builds organization and breadcrumb JSON-LD with confirmed RUC and phone but without unconfirmed data', () => {
     const config = createSiteConfig({});
     const org = buildOrganizationJsonLd(config);
     expect(org.name).toBe('DUALCOM INGENIEROS S.R.L.');
     expect(org.email).toBe('dualcomsrl@gmail.com');
+    expect(org.taxID).toBe('20604438901');
+    expect(org.telephone).toBe('+51 944 326 402');
     expect(org.url).toBeUndefined();
     expect(org.sameAs).toBeUndefined();
 

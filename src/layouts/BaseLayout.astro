@@ -4,6 +4,7 @@ import SeoHead from '@/components/seo/SeoHead.astro';
 import SkipLink from '@/components/layout/SkipLink.astro';
 import SiteHeader from '@/components/layout/SiteHeader.astro';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
+import WhatsAppFloatingButton from '@/components/ui/WhatsAppFloatingButton.astro';
 
 export interface Props {
   title: string;
@@ -12,7 +13,7 @@ export interface Props {
   pageIndexable?: boolean;
   ogType?: 'website' | 'article';
   structuredData?: readonly Record<string, unknown>[];
-  showDevLogoNote?: boolean;
+  showWhatsAppFloating?: boolean;
 }
 
 const {
@@ -22,7 +23,7 @@ const {
   pageIndexable = true,
   ogType = 'website',
   structuredData = [],
-  showDevLogoNote = false,
+  showWhatsAppFloating = true,
 } = Astro.props;
 ---
 
@@ -40,10 +41,11 @@ const {
   </head>
   <body class="flex min-h-screen flex-col bg-ui-surface font-sans text-ui-text">
     <SkipLink />
-    <SiteHeader currentPath={pathname} showDevLogoNote={showDevLogoNote} />
+    <SiteHeader currentPath={pathname} />
     <main id="main-content" tabindex="-1" class="flex-1">
       <slot />
     </main>
-    <SiteFooter showDevLogoNote={showDevLogoNote} />
+    <SiteFooter />
+    {showWhatsAppFloating && <WhatsAppFloatingButton />}
   </body>
 </html>

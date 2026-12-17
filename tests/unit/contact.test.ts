@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { buildMailtoUrl, buildWhatsAppUrl, isApprovedBrochurePath } from '@/lib/contact';
+import {
+  buildMailtoUrl,
+  buildTelUrl,
+  buildWhatsAppUrl,
+  isApprovedBrochurePath,
+} from '@/lib/contact';
 
 describe('contact helpers', () => {
   it('builds a clean mailto URL with optional subject and body', () => {
@@ -26,6 +31,13 @@ describe('contact helpers', () => {
     expect(buildWhatsAppUrl('51999888777', 'Consulta técnica')).toBe(
       'https://wa.me/51999888777?text=Consulta%20t%C3%A9cnica',
     );
+  });
+
+  it('builds a valid tel URL and rejects invalid inputs', () => {
+    expect(buildTelUrl('51944326402')).toBe('tel:+51944326402');
+    expect(buildTelUrl('+51 944 326 402')).toBe('tel:+51944326402');
+    expect(buildTelUrl(null)).toBeNull();
+    expect(buildTelUrl('123')).toBeNull();
   });
 
   it('validates brochure PDF paths strictly inside /docs/', () => {
