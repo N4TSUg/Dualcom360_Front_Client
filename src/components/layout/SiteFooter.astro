@@ -127,11 +127,15 @@ const currentYear = new Date().getFullYear();
               brochureAvailable && siteConfig.brochureUrl ? (
                 <a
                   href={siteConfig.brochureUrl}
-                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
                   class="inline-flex min-h-control items-center gap-2 text-ui-on-nav underline-offset-4 hover:underline"
                 >
-                  <Icon name="download" size={16} class="text-brand-turquoise" />
-                  <span>Portafolio corporativo (PDF)</span>
+                  <Icon name="file-text" size={16} class="text-brand-turquoise" />
+                  <span>
+                    Portafolio corporativo ({siteConfig.brochureMeta.format},{' '}
+                    {siteConfig.brochureMeta.sizeLabel})
+                  </span>
                 </a>
               ) : (
                 <a

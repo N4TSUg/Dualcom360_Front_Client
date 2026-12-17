@@ -17,6 +17,17 @@ const seoSchema = z.object({
   indexable: z.boolean().default(true),
 });
 
+const methodologyStepSchema = z.object({
+  number: z.string().min(1),
+  title: z.string().min(3),
+  description: z.string().min(10),
+});
+
+const faqItemSchema = z.object({
+  question: z.string().min(10),
+  answer: z.string().min(20),
+});
+
 const baseContentFields = {
   slug: slugSchema,
   title: z.string().min(3),
@@ -38,9 +49,16 @@ const services = defineCollection({
     routeStatus: z.enum(['implemented', 'planned']).default('planned'),
     highlights: z.array(z.string().min(5)).min(2),
     businessNeed: z.string().min(20),
+    independenceNotice: z.string().min(20).optional(),
     scope: z.array(z.string().min(5)).min(2),
+    benefits: z.array(z.string().min(8)).min(3),
+    methodologySteps: z.array(methodologyStepSchema).length(4),
     deliverables: z.array(z.string().min(5)).min(2),
+    regulatoryFramework: z.array(z.string().min(5)).min(1),
+    verifiableSupport: z.string().min(20),
+    faqs: z.array(faqItemSchema).min(2),
     relatedSectorSlugs: z.array(slugSchema).min(1),
+    relatedServiceSlugs: z.array(slugSchema).min(1),
   }),
 });
 
@@ -65,6 +83,8 @@ const blog = defineCollection({
     category: z.string().min(2),
     tags: z.array(z.string().min(2)).default([]),
     readingTimeMinutes: z.number().int().positive().optional(),
+    authorRole: z.string().min(3).optional(),
+    relatedArticleSlugs: z.array(slugSchema).default([]),
   }),
 });
 

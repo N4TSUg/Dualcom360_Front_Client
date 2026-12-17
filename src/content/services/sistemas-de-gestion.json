@@ -2,29 +2,71 @@
   "slug": "sistemas-de-gestion",
   "title": "Implementación y evaluación de sistemas de gestión",
   "summary": "Diseño, documentación, seguimiento y verificación de sistemas de gestión alineados a estándares técnicos y normativos aplicables a cada empresa.",
-  "description": "Estructuramos y evaluamos sistemas de gestión de seguridad, salud ocupacional y procesos operativos con documentación clara, controles aplicables y acompañamiento progresivo adaptado a la escala real de la organización.",
+  "description": "Estructuramos, actualizamos y evaluamos sistemas de gestión de seguridad, salud ocupacional y procesos operativos con documentación práctica, controles aplicables y acompañamiento progresivo adaptado a la escala real de la organización.",
   "status": "published",
   "publishedAt": "2026-12-17",
   "order": 2,
   "category": "Sistemas de gestión",
   "icon": "scale",
   "featured": true,
-  "routeStatus": "planned",
+  "routeStatus": "implemented",
   "highlights": [
     "Diagnóstico inicial de brechas normativas",
     "Documentación práctica sin burocracia innecesaria",
     "Seguimiento de indicadores y mejora continua"
   ],
-  "businessNeed": "Ordenar procesos, responsabilidades y registros preventivos para sostener el cumplimiento legal y responder con solvencia ante clientes corporativos y entidades supervisoras.",
+  "businessNeed": "Muchas organizaciones cuentan con registros dispersos o plantillas genéricas que no reflejan sus procesos reales. Estructurar un sistema de gestión ordenado permite cumplir la normativa vigente y responder con solvencia ante clientes corporativos y revisiones internas.",
   "scope": [
-    "Diagnóstico de línea base del sistema de gestión",
-    "Elaboración o actualización de procedimientos, estándares y registros obligatorios",
-    "Verificación interna de cumplimiento y preparación para auditorías"
+    "Diagnóstico de línea base del sistema de gestión actual frente a requisitos aplicables",
+    "Diseño y actualización de políticas, procedimientos, matrices, registros obligatorios y responsabilidades",
+    "Evaluaciones internas de eficacia y seguimiento de planes de acción correctiva"
+  ],
+  "benefits": [
+    "Orden documental claro y adaptado a la operación real de cada sede",
+    "Mejor preparación ante homologaciones de proveedores y evaluaciones externas",
+    "Trazabilidad verificable de objetivos, controles y mejora continua"
+  ],
+  "methodologySteps": [
+    {
+      "number": "1",
+      "title": "Diagnóstico de línea base",
+      "description": "Evaluación inicial de brechas documentales y operativas según sector y escala."
+    },
+    {
+      "number": "2",
+      "title": "Diseño del sistema",
+      "description": "Elaboración de estructura documental, roles y controles proporcionales al riesgo."
+    },
+    {
+      "number": "3",
+      "title": "Despliegue operativo",
+      "description": "Acompañamiento en la adopción práctica con supervisores, comité y equipos."
+    },
+    {
+      "number": "4",
+      "title": "Evaluación interna",
+      "description": "Verificación de cumplimiento interno y hoja de ruta de mejora sostenida."
+    }
   ],
   "deliverables": [
-    "Informe de diagnóstico de línea base",
-    "Estructura documental del sistema de gestión adaptada a la empresa",
-    "Plan de implementación y verificación de avances"
+    "Informe de diagnóstico de línea base con brechas priorizadas",
+    "Estructura documental y registros obligatorios adaptados a la empresa",
+    "Plan de implementación y reporte de evaluación interna"
+  ],
+  "regulatoryFramework": [
+    "Ley N.° 29783 y D.S. N.° 005-2012-TR en materia de Seguridad y Salud en el Trabajo",
+    "Lineamientos técnicos de referencia ISO 45001, ISO 9001 e ISO 14001 (consultoría y auditoría interna; la certificación corresponde a organismos certificadores externos)"
+  ],
+  "verifiableSupport": "El equipo de DUALCOM INGENIEROS S.R.L. desarrolla consultoría e implementación con metodologías verificables y transparencia: las certificaciones ISO son emitidas exclusivamente por organismos certificadores acreditados independientes.",
+  "faqs": [
+    {
+      "question": "¿El servicio se adapta tanto a empresas pequeñas como a organizaciones multisede?",
+      "answer": "Sí. Dimensionamos la complejidad documental y el plan de despliegue al número de trabajadores, sedes y nivel de riesgo real de cada organización."
+    },
+    {
+      "question": "¿La implementación incluye la emisión de un certificado ISO?",
+      "answer": "No. DUALCOM brinda consultoría de implementación y evaluación interna; la auditoría de certificación oficial corresponde siempre a un organismo certificador externo independiente."
+    }
   ],
   "relatedSectorSlugs": [
     "industria",
@@ -34,9 +76,14 @@
     "servicios",
     "comercio"
   ],
+  "relatedServiceSlugs": [
+    "consultoria-ssoma",
+    "auditoria-legal-sg-sst-mtpe",
+    "ingenieria-y-gestion-de-riesgos"
+  ],
   "seo": {
     "title": "Implementación y evaluación de sistemas de gestión — DUALCOM INGENIEROS S.R.L.",
-    "description": "Diseño, documentación y evaluación de sistemas de gestión en SST y procesos empresariales adaptados al sector y tamaño de tu organización.",
+    "description": "Diseño, documentación y evaluación interna de sistemas de gestión en SST y procesos empresariales adaptados al sector y tamaño de tu organización.",
     "indexable": true
   }
 }

@@ -5,6 +5,13 @@ export interface SocialLinksConfig {
   readonly youtube: string | null;
 }
 
+export interface BrochureMeta {
+  readonly format: 'PDF';
+  readonly pages: number;
+  readonly sizeLabel: string;
+  readonly downloadFileName: string;
+}
+
 export interface SiteConfig {
   readonly brandShortName: string;
   readonly legalName: string;
@@ -13,10 +20,20 @@ export interface SiteConfig {
   readonly allowIndexing: boolean;
   readonly whatsappNumber: string | null;
   readonly brochureUrl: string | null;
+  readonly brochureMeta: BrochureMeta;
   readonly ruc: string | null;
   readonly legalAddress: string | null;
   readonly social: SocialLinksConfig;
 }
+
+export const DEFAULT_BROCHURE_URL: string | null = null;
+
+export const DEFAULT_BROCHURE_META: BrochureMeta = {
+  format: 'PDF',
+  pages: 6,
+  sizeLabel: '160 KB',
+  downloadFileName: 'DUALCOM-Portafolio-Corporativo.pdf',
+};
 
 function normalizeOptionalString(value: string | undefined): string | null {
   const trimmed = value?.trim();
@@ -31,12 +48,18 @@ function normalizeOptionalHttpUrl(value: string | undefined): string | null {
   return normalized.replace(/\/+$/, '');
 }
 
-function normalizeOptionalRelativePath(value: string | undefined): string | null {
-  const normalized = normalizeOptionalString(value);
-  if (!normalized || !normalized.startsWith('/')) {
+function resolveBrochureUrl(value: string | undefined): string | null {
+  if (value === undefined) {
+    return DEFAULT_BROCHURE_URL;
+  }
+  const trimmed = value.trim();
+  if (trimmed === '') {
+    return DEFAULT_BROCHURE_URL;
+  }
+  if (trimmed.toLowerCase() === 'none' || trimmed.toLowerCase() === 'disabled') {
     return null;
   }
-  return normalized;
+  return trimmed.startsWith('/') ? trimmed : null;
 }
 
 function normalizeOptionalDigits(value: string | undefined): string | null {
@@ -56,7 +79,8 @@ export function createSiteConfig(env: Record<string, string | undefined>): SiteC
     siteUrl: normalizeOptionalHttpUrl(env.PUBLIC_SITE_URL),
     allowIndexing: env.PUBLIC_ALLOW_INDEXING === 'true',
     whatsappNumber: normalizeOptionalDigits(env.PUBLIC_WHATSAPP_NUMBER),
-    brochureUrl: normalizeOptionalRelativePath(env.PUBLIC_BROCHURE_URL),
+    brochureUrl: resolveBrochureUrl(env.PUBLIC_BROCHURE_URL),
+    brochureMeta: DEFAULT_BROCHURE_META,
     ruc: normalizeOptionalDigits(env.PUBLIC_COMPANY_RUC),
     legalAddress: normalizeOptionalString(env.PUBLIC_LEGAL_ADDRESS),
     social: {

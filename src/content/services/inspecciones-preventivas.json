@@ -9,22 +9,64 @@
   "category": "DUALCOM Protege",
   "icon": "hard-hat",
   "featured": true,
-  "routeStatus": "planned",
+  "routeStatus": "implemented",
   "highlights": [
     "Recorrido técnico de condiciones de seguridad en sede",
     "Recomendaciones claras y escalables para MYPE y PYME",
     "Seguimiento de levantamiento de observaciones"
   ],
-  "businessNeed": "Detectar oportunamente condiciones inseguras en establecimientos y sedes de atención al público para proteger personas y evitar interrupciones operativas.",
+  "businessNeed": "Los locales con atención al público, talleres, colegios y sedes administrativas enfrentan riesgos locativos y observaciones de inspección que pueden interrumpir su operación. Una inspección preventiva detecta a tiempo qué corregir y en qué orden.",
   "scope": [
-    "Inspección física de rutas de evacuación, orden, limpieza y condiciones generales de seguridad",
-    "Verificación del estado documental básico y preparación ante emergencias",
-    "Acompañamiento técnico para priorizar correcciones según nivel de riesgo"
+    "Verificación física de rutas de evacuación, medios de emergencia, orden, limpieza y condiciones locativas",
+    "Revisión preventiva del estado de documentación básica de SST y preparación ante contingencias",
+    "Acompañamiento técnico para priorizar el levantamiento de observaciones según nivel de riesgo"
+  ],
+  "benefits": [
+    "Identificación temprana de condiciones inseguras antes de incidentes o inspecciones externas",
+    "Recomendaciones claras, proporcionales y viables para micro, pequeñas y medianas empresas",
+    "Protección efectiva de colaboradores, clientes, estudiantes e instalaciones"
+  ],
+  "methodologySteps": [
+    {
+      "number": "1",
+      "title": "Coordinación de visita",
+      "description": "Definición de áreas a inspeccionar, horarios y criterios preventivos aplicables."
+    },
+    {
+      "number": "2",
+      "title": "Inspección en sede",
+      "description": "Recorrido técnico estructurado con registro de condiciones y evidencias."
+    },
+    {
+      "number": "3",
+      "title": "Informe priorizado",
+      "description": "Entrega de observaciones clasificadas con recomendaciones prácticas de corrección."
+    },
+    {
+      "number": "4",
+      "title": "Verificación de cierre",
+      "description": "Revisión del levantamiento de hallazgos para sostener condiciones seguras."
+    }
   ],
   "deliverables": [
-    "Informe técnico de inspección preventiva con registro fotográfico",
-    "Lista priorizada de observaciones y recomendaciones prácticas",
-    "Verificación de cierre de medidas implementadas"
+    "Informe técnico de inspección preventiva con evidencias y hallazgos priorizados",
+    "Lista práctica de acciones recomendadas de subsanación",
+    "Reporte de seguimiento de cierre cuando se acuerde visita de verificación"
+  ],
+  "regulatoryFramework": [
+    "Principios preventivos de la Ley N.° 29783 y su reglamento D.S. N.° 005-2012-TR",
+    "Criterios técnicos preventivos de condiciones de seguridad en edificaciones y centros de trabajo"
+  ],
+  "verifiableSupport": "Inspecciones realizadas por especialistas en prevención de riesgos con enfoque objetivo y práctico. La evaluación preventiva orienta al cliente sobre brechas y mejoras sin sustituir inspecciones oficiales de la autoridad competente.",
+  "faqs": [
+    {
+      "question": "¿Esta inspección sirve para comercios, restaurantes, hoteles y colegios?",
+      "answer": "Sí. Forma parte central del enfoque DUALCOM Protege y se adapta a comercios, restaurantes, hoteles, oficinas, talleres e instituciones educativas."
+    },
+    {
+      "question": "¿La inspección incluye el suministro físico de equipos o señalética?",
+      "answer": "El servicio se centra en la evaluación técnica, diagnóstico preventivo y recomendaciones de mejora; no incluye el suministro directo de señalética ni equipamiento."
+    }
   ],
   "relatedSectorSlugs": [
     "comercio",
@@ -33,6 +75,11 @@
     "servicios",
     "industria",
     "transporte"
+  ],
+  "relatedServiceSlugs": [
+    "capacitacion-y-entrenamiento-especializado",
+    "sistemas-de-gestion",
+    "auditoria-legal-sg-sst-mtpe"
   ],
   "seo": {
     "title": "Inspecciones preventivas empresariales — DUALCOM INGENIEROS S.R.L.",

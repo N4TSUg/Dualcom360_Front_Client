@@ -9,22 +9,64 @@
   "category": "DUALCOM TRAINING",
   "icon": "graduation",
   "featured": true,
-  "routeStatus": "planned",
+  "routeStatus": "implemented",
   "highlights": [
     "Formación de brigadas y respuesta ante emergencias",
     "Manejo seguro de materiales peligrosos y trabajos críticos",
-    "Modalidades presenciales, in-house y adaptadas por sector"
+    "Modalidades presenciales e in-house adaptadas por sector"
   ],
-  "businessNeed": "Preparar equipos reales con entrenamiento práctico aplicable que reduzca errores humanos y fortalezca la capacidad de respuesta frente a emergencias.",
+  "businessNeed": "La formación meramente expositiva rara vez transforma hábitos en el puesto de trabajo. Las organizaciones requieren entrenamientos prácticos que preparen realmente a brigadistas, supervisores y trabajadores ante emergencias y tareas de alto riesgo.",
   "scope": [
-    "Talleres prácticos para brigadas de evacuación, primeros auxilios y lucha contra incendios",
-    "Capacitación en trabajos de alto riesgo y manejo seguro de materiales peligrosos",
-    "Formación preventiva obligatoria en SST para personal operativo y supervisores"
+    "Entrenamiento práctico de brigadas de evacuación, primeros auxilios y control inicial de amagos",
+    "Capacitación en trabajos de alto riesgo, bloqueo de energías y manejo seguro de materiales peligrosos",
+    "Formación preventiva obligatoria en SST, uso de IPERC y liderazgo preventivo para supervisores"
+  ],
+  "benefits": [
+    "Equipos operativos con criterio práctico y mayor capacidad de reacción ante emergencias",
+    "Cumplimiento ordenado de las capacitaciones obligatorias del SG-SST con evidencia de asistencia",
+    "Contenidos ajustados a los riesgos reales, turnos y lenguaje del sector del cliente"
+  ],
+  "methodologySteps": [
+    {
+      "number": "1",
+      "title": "Diagnóstico formativo",
+      "description": "Identificación de brechas, perfil de participantes y riesgos específicos del puesto."
+    },
+    {
+      "number": "2",
+      "title": "Diseño a medida",
+      "description": "Estructuración de temario, ejercicios prácticos y modalidad según turnos operativos."
+    },
+    {
+      "number": "3",
+      "title": "Ejecución práctica",
+      "description": "Sesiones participativas con demostraciones, simulación de escenarios y guía técnica."
+    },
+    {
+      "number": "4",
+      "title": "Evaluación e informe",
+      "description": "Verificación de aprendizaje, registro de asistencia e informe de cierre para el cliente."
+    }
   ],
   "deliverables": [
-    "Diseño curricular adaptado a los riesgos de la organización",
-    "Ejecución teórico-práctica con evaluación de aprendizaje",
-    "Informe de resultados y asistencia de la capacitación"
+    "Plan de sesión y material técnico adaptado a la organización",
+    "Ejecución teórico-práctica con evaluación de participantes",
+    "Lista de asistencia e informe técnico de resultados de la capacitación"
+  ],
+  "regulatoryFramework": [
+    "Obligaciones de formación preventiva en Seguridad y Salud en el Trabajo (Ley N.° 29783)",
+    "Buenas prácticas técnicas para formación de brigadas y entrenamiento en tareas críticas"
+  ],
+  "verifiableSupport": "Los talleres son conducidos por instructores con experiencia operativa y pedagógica en prevención de riesgos. Las condiciones de emisión de constancias o certificados se acuerdan según el alcance del programa contratado.",
+  "faqs": [
+    {
+      "question": "¿Las capacitaciones pueden dictarse en las instalaciones de nuestra empresa?",
+      "answer": "Sí. Coordinamos programas in-house directamente en la sede del cliente o en modalidad híbrida/virtual según la naturaleza práctica del módulo."
+    },
+    {
+      "question": "¿Cómo se coordina un programa personalizado para nuestro equipo?",
+      "answer": "Puedes escribir a dualcomsrl@gmail.com indicando el sector, cantidad aproximada de participantes, temática de interés y sede para preparar una propuesta a medida."
+    }
   ],
   "relatedSectorSlugs": [
     "mineria",
@@ -35,6 +77,11 @@
     "comercio",
     "hoteleria",
     "servicios"
+  ],
+  "relatedServiceSlugs": [
+    "inspecciones-preventivas",
+    "consultoria-ssoma",
+    "ingenieria-y-gestion-de-riesgos"
   ],
   "seo": {
     "title": "Capacitación y entrenamiento especializado — DUALCOM TRAINING",

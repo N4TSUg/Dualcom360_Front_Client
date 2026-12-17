@@ -91,6 +91,31 @@ export function buildBreadcrumbJsonLd(
   };
 }
 
+export function buildServiceJsonLd(input: {
+  readonly name: string;
+  readonly description: string;
+  readonly category: string;
+  readonly pathname: string;
+  readonly config: SiteConfig;
+}): Record<string, unknown> {
+  const serviceUrl = resolveCanonicalUrl(input.pathname, input.config.siteUrl);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: input.name,
+    description: input.description,
+    serviceType: input.category,
+    provider: {
+      '@type': 'Organization',
+      name: input.config.legalName,
+      email: input.config.email,
+      ...(input.config.siteUrl ? { url: input.config.siteUrl } : {}),
+    },
+    ...(serviceUrl ? { url: serviceUrl } : {}),
+  };
+}
+
 export function isDemoRouteEnabled(env: Record<string, string | undefined>): boolean {
   const deployTarget = env.PUBLIC_DEPLOY_TARGET?.trim().toLowerCase();
   if (

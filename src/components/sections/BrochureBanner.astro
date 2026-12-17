@@ -1,6 +1,7 @@
 ---
 import { siteConfig } from '@/config/site';
 import { buildMailtoUrl, isApprovedBrochurePath } from '@/lib/contact';
+import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import StatusNotice from '@/components/ui/StatusNotice.astro';
@@ -8,14 +9,20 @@ import StatusNotice from '@/components/ui/StatusNotice.astro';
 export interface Props {
   title?: string;
   description?: string;
+  brochureUrlOverride?: string | null;
 }
 
 const {
   title = 'Portafolio corporativo institucional',
-  description = 'Conoce el resumen ejecutivo de nuestras líneas de ingeniería, seguridad y salud en el trabajo, capacitación y prevención empresarial.',
+  description = 'Consulta el resumen ejecutivo de nuestras líneas de ingeniería, seguridad y salud en el trabajo, capacitación y prevención empresarial.',
+  brochureUrlOverride,
 } = Astro.props;
 
-const brochureAvailable = isApprovedBrochurePath(siteConfig.brochureUrl);
+const activeBrochureUrl =
+  brochureUrlOverride !== undefined ? brochureUrlOverride : siteConfig.brochureUrl;
+const brochureAvailable = isApprovedBrochurePath(activeBrochureUrl);
+const brochureMeta = siteConfig.brochureMeta;
+
 const brochureMailtoHref = buildMailtoUrl({
   email: siteConfig.email,
   subject: 'Solicitud de portafolio corporativo — DUALCOM INGENIEROS S.R.L.',
@@ -24,25 +31,52 @@ const brochureMailtoHref = buildMailtoUrl({
 ---
 
 <article
-  class="flex flex-col gap-5 rounded-corporate border border-ui-border bg-ui-surface p-6 sm:flex-row sm:items-start sm:p-8"
+  data-brochure-banner
+  class="flex flex-col gap-5 rounded-corporate border border-l-4 border-ui-border border-l-brand-petroleum bg-ui-surface p-6 shadow-xs sm:flex-row sm:items-start sm:p-7"
 >
   <div
-    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-corporate bg-ui-nav text-ui-on-nav"
+    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-corporate bg-ui-nav text-brand-turquoise"
   >
     <Icon name="file-text" size={28} />
   </div>
 
   <div class="flex min-w-0 flex-1 flex-col gap-4">
     <div class="space-y-2">
-      <h3 class="m-0 text-xl font-bold text-ui-text">{title}</h3>
+      <div class="flex flex-wrap items-center gap-2">
+        <h3 class="m-0 text-xl font-bold text-ui-text">{title}</h3>
+        {
+          brochureAvailable && (
+            <Badge tone="neutral">
+              {brochureMeta.format} · {brochureMeta.pages} páginas · {brochureMeta.sizeLabel}
+            </Badge>
+          )
+        }
+      </div>
       <p class="m-0 max-w-prose text-base leading-relaxed text-ui-text">{description}</p>
     </div>
 
     {
-      brochureAvailable && siteConfig.brochureUrl ? (
+      brochureAvailable && activeBrochureUrl ? (
         <div class="flex flex-wrap items-center gap-3">
-          <Button href={siteConfig.brochureUrl} variant="primary" size="md" iconLeft="download">
-            Descargar portafolio (PDF)
+          <Button
+            href={activeBrochureUrl}
+            variant="primary"
+            size="md"
+            iconLeft="external-link"
+            external
+            ariaLabel={`Ver portafolio corporativo en formato ${brochureMeta.format} (${brochureMeta.sizeLabel})`}
+          >
+            Ver portafolio
+          </Button>
+          <Button
+            href={activeBrochureUrl}
+            variant="secondary"
+            size="md"
+            iconLeft="download"
+            download={brochureMeta.downloadFileName}
+            ariaLabel={`Descargar portafolio corporativo en formato ${brochureMeta.format} (${brochureMeta.sizeLabel})`}
+          >
+            Descargar portafolio ({brochureMeta.format}, {brochureMeta.sizeLabel})
           </Button>
         </div>
       ) : (

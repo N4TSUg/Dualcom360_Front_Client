@@ -1,0 +1,401 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+import { resolveQuoteActionHref } from '@/config/navigation';
+import { buildMailtoUrl } from '@/lib/contact';
+import { filterPublishedAndSort } from '@/lib/content';
+import { buildBreadcrumbJsonLd, buildServiceJsonLd, type BreadcrumbItem } from '@/lib/seo';
+import PageHero from '@/components/sections/PageHero.astro';
+import MethodologySteps from '@/components/sections/MethodologySteps.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import ServiceCard from '@/components/ui/ServiceCard.astro';
+import AccordionFaq from '@/components/ui/AccordionFaq.astro';
+import StatusNotice from '@/components/ui/StatusNotice.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+export async function getStaticPaths() {
+  const services = filterPublishedAndSort(
+    (await getCollection('services')).map((entry) => entry.data),
+  );
+  const sectors = filterPublishedAndSort(
+    (await getCollection('sectors')).map((entry) => entry.data),
+  );
+
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: {
+      service,
+      allServices: services,
+      allSectors: sectors,
+    },
+  }));
+}
+
+const { service, allServices, allSectors } = Astro.props;
+
+const pathname = `/servicios/${service.slug}`;
+
+const breadcrumbs: readonly BreadcrumbItem[] = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Servicios', href: '/servicios' },
+  { label: service.title },
+];
+
+const relatedSectors = service.relatedSectorSlugs
+  .map((slug) => allSectors.find((sector) => sector.slug === slug))
+  .filter((sector): sector is (typeof allSectors)[number] => Boolean(sector));
+
+const relatedServices = service.relatedServiceSlugs
+  .map((slug) => allServices.find((candidate) => candidate.slug === slug))
+  .filter((candidate): candidate is (typeof allServices)[number] => Boolean(candidate));
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs, siteConfig.siteUrl);
+const serviceJsonLd = buildServiceJsonLd({
+  name: service.title,
+  description: service.seo.description,
+  category: service.category,
+  pathname,
+  config: siteConfig,
+});
+
+const structuredData = [...(breadcrumbJsonLd ? [breadcrumbJsonLd] : []), serviceJsonLd];
+
+const serviceQuoteMailto = buildMailtoUrl({
+  email: siteConfig.email,
+  subject: `Solicitud de cotización: ${service.title} — DUALCOM INGENIEROS S.R.L.`,
+  body: `Estimado equipo de DUALCOM INGENIEROS S.R.L.,\n\nSolicito información y cotización para el servicio "${service.title}".\n\nEmpresa / Organización:\nSector económico:\nNúmero aproximado de colaboradores o sedes:\nCiudad:\nDetalle breve de la necesidad:`,
+});
+
+const primaryQuoteHref = resolveQuoteActionHref(serviceQuoteMailto);
+---
+
+<BaseLayout
+  title={service.seo.title}
+  description={service.seo.description}
+  pathname={pathname}
+  pageIndexable={true}
+  structuredData={structuredData}
+  showDevLogoNote={true}
+>
+  <PageHero
+    eyebrow={`Línea de servicio · ${service.category}`}
+    title={service.title}
+    description={service.summary}
+    breadcrumbs={breadcrumbs}
+    primaryCtaLabel="Solicitar cotización de este servicio"
+    primaryCtaHref={primaryQuoteHref}
+    secondaryCtaLabel="Volver al catálogo"
+    secondaryCtaHref="/servicios"
+  >
+    <aside
+      slot="aside"
+      class="flex flex-col gap-4 rounded-corporate border-t-4 border-brand-turquoise bg-ui-nav p-6 text-ui-on-nav shadow-sm"
+    >
+      <div class="flex items-center gap-3">
+        <span
+          class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-corporate bg-ui-primary text-ui-on-primary"
+        >
+          <Icon name={service.icon} size={22} />
+        </span>
+        <div>
+          <p class="m-0 text-xs font-semibold tracking-wider text-ui-on-nav/90 uppercase">
+            Ficha técnica comercial
+          </p>
+          <p class="m-0 text-base font-bold text-ui-on-nav">{service.category}</p>
+        </div>
+      </div>
+
+      <div class="space-y-2 border-t border-ui-on-nav/20 pt-3">
+        <p class="m-0 text-xs font-semibold tracking-wide text-ui-on-nav/90 uppercase">
+          Puntos clave de atención
+        </p>
+        <ul class="m-0 flex flex-col gap-2 p-0 text-sm">
+          {
+            service.highlights.map((item) => (
+              <li class="flex items-start gap-2">
+                <Icon name="check-circle" size={16} class="mt-0.5 text-brand-turquoise" />
+                <span class="text-ui-on-nav/95">{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      {
+        service.slug === 'capacitacion-y-entrenamiento-especializado' && (
+          <div class="border-t border-ui-on-nav/20 pt-3">
+            <a
+              href="/training"
+              class="inline-flex min-h-control items-center gap-2 text-sm font-semibold text-ui-on-nav underline transition-colors duration-150 hover:text-ui-on-nav/80"
+            >
+              <span>Explorar programa especializado DUALCOM TRAINING</span>
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
+        )
+      }
+    </aside>
+  </PageHero>
+
+  {
+    service.independenceNotice && (
+      <section
+        aria-label="Independencia técnica del auditor"
+        class="border-b border-ui-border bg-ui-background py-6"
+      >
+        <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+          <StatusNotice
+            variant="info"
+            title="Principio de independencia técnica del auditor autorizado"
+          >
+            {service.independenceNotice}
+          </StatusNotice>
+        </div>
+      </section>
+    )
+  }
+
+  <section
+    id="necesidad-y-alcance"
+    class="border-b border-ui-border bg-ui-background py-10 lg:py-14"
+    aria-labelledby="alcance-heading"
+  >
+    <div class="mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12">
+      <div class="flex flex-col gap-5 lg:col-span-5">
+        <SectionHeader
+          headingId="alcance-heading"
+          eyebrow="Necesidad empresarial que resuelve"
+          title="Por qué las organizaciones requieren este servicio"
+        />
+        <p class="m-0 text-base leading-relaxed text-ui-text">{service.businessNeed}</p>
+        <p class="m-0 text-sm leading-relaxed text-ui-text">{service.description}</p>
+      </div>
+
+      <article
+        class="flex flex-col gap-4 rounded-corporate border border-t-4 border-ui-border border-t-brand-petroleum bg-ui-surface p-6 shadow-xs lg:col-span-7"
+      >
+        <h3 class="m-0 text-xl font-bold text-ui-text">Alcance técnico principal</h3>
+        <ul class="m-0 flex flex-col gap-3 p-0 text-sm leading-relaxed text-ui-text">
+          {
+            service.scope.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <Icon name="check-circle" size={18} class="mt-0.5 text-ui-primary" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section
+    id="beneficios-servicio"
+    class="border-b border-ui-border bg-ui-surface py-10 lg:py-14"
+    aria-labelledby="beneficios-servicio-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6">
+      <SectionHeader
+        headingId="beneficios-servicio-heading"
+        eyebrow="Beneficios para tu organización"
+        title="Valor concreto en gestión, cumplimiento y prevención"
+      />
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {
+          service.benefits.map((benefit) => (
+            <article class="flex items-start gap-3 rounded-corporate border border-ui-border bg-ui-background p-5">
+              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-corporate bg-ui-surface text-ui-primary">
+                <Icon name="shield-check" size={18} />
+              </span>
+              <p class="m-0 text-sm leading-relaxed font-medium text-ui-text">{benefit}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="metodologia-servicio"
+    class="border-b border-ui-border bg-ui-background py-10 lg:py-14"
+    aria-labelledby="metodologia-servicio-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 sm:px-6">
+      <SectionHeader
+        headingId="metodologia-servicio-heading"
+        eyebrow="Metodología aplicada"
+        title="Cómo desarrollamos esta línea de servicio"
+        description="Seguimos una secuencia estructurada de cuatro etapas para asegurar transparencia, trazabilidad y entregables aplicables."
+      />
+      <MethodologySteps steps={service.methodologySteps} />
+    </div>
+  </section>
+
+  <section
+    id="entregables-y-respaldo"
+    class="border-b border-ui-border bg-ui-surface py-10 lg:py-14"
+    aria-labelledby="entregables-heading"
+  >
+    <div class="mx-auto grid w-full max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 lg:grid-cols-12">
+      <article
+        class="flex flex-col gap-4 rounded-corporate border border-ui-border bg-ui-background p-6 lg:col-span-6"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-corporate bg-ui-nav text-brand-turquoise"
+          >
+            <Icon name="file-text" size={20} />
+          </span>
+          <h2 id="entregables-heading" class="m-0 text-xl font-bold text-ui-text">
+            Entregables técnicos principales
+          </h2>
+        </div>
+        <ul class="m-0 flex flex-col gap-2.5 p-0 text-sm leading-relaxed text-ui-text">
+          {
+            service.deliverables.map((deliverable) => (
+              <li class="flex items-start gap-2.5">
+                <Icon name="check-circle" size={16} class="mt-0.5 text-ui-primary" />
+                <span>{deliverable}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+
+      <div class="flex flex-col gap-6 lg:col-span-6">
+        <article
+          class="flex flex-col gap-3 rounded-corporate border border-ui-border bg-ui-background p-6"
+        >
+          <div class="flex items-center gap-3">
+            <span
+              class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-corporate bg-ui-nav text-brand-turquoise"
+            >
+              <Icon name="award" size={20} />
+            </span>
+            <h3 class="m-0 text-lg font-bold text-ui-text">Respaldo profesional verificable</h3>
+          </div>
+          <p class="m-0 text-sm leading-relaxed text-ui-text">{service.verifiableSupport}</p>
+        </article>
+
+        <article
+          class="flex flex-col gap-3 rounded-corporate border border-ui-border bg-ui-background p-6"
+        >
+          <div class="flex items-center gap-3">
+            <span
+              class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-corporate bg-ui-nav text-brand-turquoise"
+            >
+              <Icon name="scale" size={20} />
+            </span>
+            <h3 class="m-0 text-lg font-bold text-ui-text">
+              Marco normativo y técnico de referencia
+            </h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {service.regulatoryFramework.map((norm) => <Badge tone="neutral">{norm}</Badge>)}
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="sectores-aplicables"
+    class="border-b border-ui-border bg-ui-background py-10 lg:py-12"
+    aria-labelledby="sectores-servicio-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeader
+          headingId="sectores-servicio-heading"
+          eyebrow="Sectores relacionados"
+          title="Sectores donde aplicamos este servicio"
+          description="Explora el enfoque preventivo específico para cada actividad económica."
+        />
+        <Button href="/sectores" variant="secondary" size="md" iconRight="arrow-right">
+          Ver enfoque sectorial completo
+        </Button>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          relatedSectors.map((sector) => (
+            <a
+              href={`/sectores#sector-${sector.slug}`}
+              class="flex min-h-control items-center justify-between gap-3 rounded-corporate border border-ui-border bg-ui-surface px-4 py-3 text-sm font-semibold text-ui-text no-underline transition-all duration-150 hover:border-ui-primary hover:text-ui-primary"
+            >
+              <span class="inline-flex items-center gap-2.5">
+                <Icon name={sector.icon} size={18} class="text-ui-primary" />
+                <span>{sector.title}</span>
+              </span>
+              <Icon name="arrow-right" size={16} class="text-ui-primary" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="preguntas-frecuentes"
+    class="border-b border-ui-border bg-ui-surface py-10 lg:py-14"
+    aria-labelledby="faq-detalle-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6">
+      <SectionHeader
+        headingId="faq-detalle-heading"
+        eyebrow="Preguntas frecuentes"
+        title="Consultas habituales sobre este servicio"
+      />
+      <div class="max-w-4xl">
+        <AccordionFaq items={service.faqs} />
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="servicios-relacionados"
+    class="border-b border-ui-border bg-ui-background py-10 lg:py-14"
+    aria-labelledby="relacionados-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 sm:px-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeader
+          headingId="relacionados-heading"
+          eyebrow="Continuar explorando"
+          title="Servicios relacionados"
+          description="Líneas complementarias que fortalecen la gestión preventiva de tu organización."
+        />
+        <Button href="/servicios" variant="secondary" size="md" iconRight="arrow-right">
+          Ver las seis líneas
+        </Button>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {
+          relatedServices.map((related) => (
+            <ServiceCard
+              title={related.title}
+              summary={related.summary}
+              icon={related.icon}
+              category={related.category}
+              href={`/servicios/${related.slug}`}
+              actionLabel="Ver ficha del servicio"
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    tone="light"
+    title="¿Necesitas una propuesta técnica para este servicio?"
+    description="Escríbenos con el sector económico, ubicación y alcance estimado para enviarte una propuesta técnica adaptada a tu organización."
+    ctaLabel="Solicitar cotización de este servicio"
+    emailSubject={`Solicitud de cotización: ${service.title} — DUALCOM INGENIEROS S.R.L.`}
+  />
+</BaseLayout>

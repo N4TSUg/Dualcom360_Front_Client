@@ -9,24 +9,71 @@
   "category": "Ingeniería",
   "icon": "wrench",
   "featured": true,
-  "routeStatus": "planned",
+  "routeStatus": "implemented",
   "highlights": [
     "Análisis técnico de tareas y procesos críticos",
     "Diseño de estándares y controles operacionales",
     "Planes de respuesta y continuidad ante emergencias"
   ],
-  "businessNeed": "Anticipar fallas operacionales y controlar riesgos críticos en campo y planta mediante ingeniería preventiva aplicable y trazable.",
+  "businessNeed": "Las operaciones con tareas críticas o procesos complejos necesitan controles preventivos basados en análisis técnico real, evitando medidas improvisadas y reduciendo la probabilidad de eventos con alto impacto en personas e infraestructura.",
   "scope": [
-    "Evaluación técnica de riesgos operacionales y trabajos de alto riesgo",
-    "Definición de controles de ingeniería y estándares de seguridad operativa",
-    "Estructuración de planes de contingencia y respuesta ante emergencias"
+    "Evaluación técnica de riesgos operacionales en trabajos de alto riesgo y procesos críticos",
+    "Estructuración de controles operacionales, estándares y procedimientos escritos de trabajo seguro (PETS)",
+    "Diseño de planes de preparación y respuesta ante emergencias y contingencias operativas"
+  ],
+  "benefits": [
+    "Priorización objetiva de riesgos críticos para enfocar recursos preventivos",
+    "Estándares operativos claros que facilitan la supervisión en campo y planta",
+    "Mayor resiliencia operativa frente a emergencias y desviaciones de proceso"
+  ],
+  "methodologySteps": [
+    {
+      "number": "1",
+      "title": "Caracterización técnica",
+      "description": "Relevamiento de procesos críticos, entornos de trabajo e historial de desviaciones."
+    },
+    {
+      "number": "2",
+      "title": "Análisis y valoración",
+      "description": "Evaluación estructurada de peligros, escenarios de riesgo y controles existentes."
+    },
+    {
+      "number": "3",
+      "title": "Diseño de controles",
+      "description": "Elaboración de estándares operativos, PETS y planes de respuesta aplicables."
+    },
+    {
+      "number": "4",
+      "title": "Validación y seguimiento",
+      "description": "Revisión con supervisión operativa y verificación de implementación en campo."
+    }
   ],
   "deliverables": [
-    "Informe técnico de evaluación y priorización de riesgos",
-    "Estándares y procedimientos escritos de trabajo seguro",
+    "Informe técnico de identificación, evaluación y priorización de riesgos",
+    "Estándares operacionales y procedimientos escritos de trabajo seguro (PETS)",
     "Plan de preparación y respuesta ante emergencias"
   ],
+  "regulatoryFramework": [
+    "Marco peruano de Seguridad y Salud en el Trabajo (Ley N.° 29783 y reglamentos sectoriales aplicables)",
+    "Jerarquía de controles y buenas prácticas técnicas de gestión de riesgos operacionales"
+  ],
+  "verifiableSupport": "Cada estudio y estándar es desarrollado por profesionales de ingeniería con enfoque práctico en campo y planta, documentando supuestos, alcances y responsabilidades técnicas.",
+  "faqs": [
+    {
+      "question": "¿Qué tipo de actividades críticas aborda esta línea de servicio?",
+      "answer": "Trabajos en altura, espacios confinados, bloqueo y etiquetado de energías (LOTO), trabajo en caliente, excavaciones, izaje y manejo de sustancias peligrosas, según el sector del cliente."
+    },
+    {
+      "question": "¿Los entregables se ajustan a los procedimientos internos que ya tiene nuestra empresa?",
+      "answer": "Sí. Integramos los nuevos controles y estándares con la estructura documental y operativa existente para facilitar su adopción real."
+    }
+  ],
   "relatedSectorSlugs": ["mineria", "construccion", "industria", "transporte"],
+  "relatedServiceSlugs": [
+    "consultoria-ssoma",
+    "capacitacion-y-entrenamiento-especializado",
+    "sistemas-de-gestion"
+  ],
   "seo": {
     "title": "Ingeniería y gestión de riesgos — DUALCOM INGENIEROS S.R.L.",
     "description": "Evaluación de riesgos operacionales, controles preventivos y soporte de ingeniería para operaciones seguras y sostenibles.",

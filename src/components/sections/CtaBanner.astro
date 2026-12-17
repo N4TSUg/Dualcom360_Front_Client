@@ -11,6 +11,8 @@ export interface Props {
   description?: string;
   tone?: 'light' | 'dark';
   emailSubject?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
 }
 
 const {
@@ -19,6 +21,8 @@ const {
   description = 'Comunícate directamente con nuestro equipo técnico y comercial para recibir una cotización acorde al sector, sede y alcance de tu organización.',
   tone = 'light',
   emailSubject = 'Solicitud de cotización — DUALCOM INGENIEROS S.R.L.',
+  ctaLabel = 'Solicitar cotización',
+  ctaHref,
 } = Astro.props;
 
 const mailtoHref = buildMailtoUrl({
@@ -26,7 +30,7 @@ const mailtoHref = buildMailtoUrl({
   subject: emailSubject,
 });
 
-const quoteHref = resolveQuoteActionHref(mailtoHref);
+const quoteHref = ctaHref ?? resolveQuoteActionHref(mailtoHref);
 const whatsappHref = buildWhatsAppUrl(
   siteConfig.whatsappNumber,
   'Hola equipo de DUALCOM INGENIEROS S.R.L., deseo solicitar información y cotización.',
@@ -76,7 +80,7 @@ const whatsappHref = buildWhatsAppUrl(
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <Button href={quoteHref} variant="cta" size="lg" iconRight="arrow-right">
-            Solicitar cotización
+            {ctaLabel}
           </Button>
           {
             whatsappHref ? (

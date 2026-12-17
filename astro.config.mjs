@@ -12,7 +12,17 @@ const allowIndexing = process.env.PUBLIC_ALLOW_INDEXING === 'true';
 const hasValidSiteUrl = Boolean(rawSiteUrl && /^https?:\/\/[^/\s]+/i.test(rawSiteUrl));
 const normalizedSiteUrl = hasValidSiteUrl ? rawSiteUrl?.replace(/\/+$/, '') : undefined;
 
-const excludedSitemapPaths = new Set(['/404', '/404/', '/demo-componentes', '/demo-componentes/']);
+const excludedSitemapPaths = new Set([
+  '/404',
+  '/404/',
+  '/demo-componentes',
+  '/demo-componentes/',
+  // Excluir contenido editorial vacío y aviso legal sin aprobación final
+  '/blog',
+  '/blog/',
+  '/privacidad',
+  '/privacidad/',
+]);
 
 const integrations = [];
 if (allowIndexing && normalizedSiteUrl) {

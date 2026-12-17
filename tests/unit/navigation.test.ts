@@ -52,11 +52,25 @@ describe('navigation configuration', () => {
     );
   });
 
-  it('marks only /, /nosotros, and /sectores as implemented in Stage 3', () => {
+  it('marks all Stage 4 catalog, program, and blog routes as implemented while keeping Stage 5 routes planned', () => {
     const implemented = siteRoutes
       .filter((route) => route.status === 'implemented')
       .map((route) => route.href);
-    expect(implemented).toEqual(['/', '/nosotros', '/sectores']);
+    expect(implemented).toEqual([
+      '/',
+      '/nosotros',
+      '/servicios',
+      '/servicios/[slug]',
+      '/sectores',
+      '/training',
+      '/protege',
+      '/blog',
+    ]);
+
+    const planned = siteRoutes
+      .filter((route) => route.status === 'planned')
+      .map((route) => route.href);
+    expect(planned).toEqual(['/contacto', '/cotizacion', '/privacidad']);
   });
 
   it('marks empty blog and unapproved privacy as non-publishable by default', () => {

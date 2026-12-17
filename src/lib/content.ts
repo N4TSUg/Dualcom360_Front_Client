@@ -7,6 +7,7 @@ export interface OrderedPublishable {
 export interface ServiceRelationNode extends OrderedPublishable {
   readonly title: string;
   readonly relatedSectorSlugs: readonly string[];
+  readonly relatedServiceSlugs?: readonly string[];
 }
 
 export interface SectorRelationNode extends OrderedPublishable {
@@ -55,6 +56,16 @@ export function validateContentRelations(
       if (!sectorSlugs.has(sectorSlug)) {
         errors.push(
           `El servicio "${service.slug}" referencia un sector inexistente: "${sectorSlug}"`,
+        );
+      }
+    }
+
+    for (const relatedServiceSlug of service.relatedServiceSlugs ?? []) {
+      if (relatedServiceSlug === service.slug) {
+        errors.push(`El servicio "${service.slug}" no puede autorreferenciarse como relacionado`);
+      } else if (!serviceSlugs.has(relatedServiceSlug)) {
+        errors.push(
+          `El servicio "${service.slug}" referencia un servicio inexistente: "${relatedServiceSlug}"`,
         );
       }
     }
