@@ -1,25 +1,28 @@
-export type IconName =
-  | 'arrow-right'
-  | 'award'
-  | 'building'
-  | 'check-circle'
-  | 'chevron-down'
-  | 'clipboard-check'
-  | 'close'
-  | 'download'
-  | 'external-link'
-  | 'factory'
-  | 'file-text'
-  | 'graduation'
-  | 'hard-hat'
-  | 'info'
-  | 'mail'
-  | 'menu'
-  | 'message-circle'
-  | 'scale'
-  | 'shield-check'
-  | 'store'
-  | 'truck'
-  | 'users'
-  | 'warning'
-  | 'wrench';
+export const ICON_NAMES = [
+  'arrow-right',
+  'award',
+  'building',
+  'check-circle',
+  'chevron-down',
+  'clipboard-check',
+  'close',
+  'download',
+  'external-link',
+  'factory',
+  'file-text',
+  'graduation',
+  'hard-hat',
+  'info',
+  'mail',
+  'menu',
+  'message-circle',
+  'scale',
+  'shield-check',
+  'store',
+  'truck',
+  'users',
+  'warning',
+  'wrench',
+] as const;
+
+export type IconName = (typeof ICON_NAMES)[number];

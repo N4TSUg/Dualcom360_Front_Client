@@ -92,7 +92,14 @@ export function buildBreadcrumbJsonLd(
 }
 
 export function isDemoRouteEnabled(env: Record<string, string | undefined>): boolean {
-  if (env.PUBLIC_ALLOW_INDEXING === 'true' || env.PUBLIC_DISABLE_DEMO === 'true') {
+  const deployTarget = env.PUBLIC_DEPLOY_TARGET?.trim().toLowerCase();
+  if (
+    env.PUBLIC_ALLOW_INDEXING === 'true' ||
+    env.PUBLIC_DISABLE_DEMO === 'true' ||
+    deployTarget === 'staging' ||
+    deployTarget === 'production' ||
+    deployTarget === 'release'
+  ) {
     return false;
   }
   return true;

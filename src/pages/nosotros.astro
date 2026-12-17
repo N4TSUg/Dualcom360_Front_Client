@@ -1,0 +1,302 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+import { resolveQuoteActionHref } from '@/config/navigation';
+import { buildMailtoUrl } from '@/lib/contact';
+import { buildBreadcrumbJsonLd, type BreadcrumbItem } from '@/lib/seo';
+import {
+  CORPORATE_SLOGAN,
+  aboutInstitutionalData,
+  corporateMethodology,
+  homeHeroPillars,
+} from '@/data/institutional';
+import PageHero from '@/components/sections/PageHero.astro';
+import MethodologySteps from '@/components/sections/MethodologySteps.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Badge from '@/components/ui/Badge.astro';
+
+const breadcrumbs: readonly BreadcrumbItem[] = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Nosotros' },
+];
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs, siteConfig.siteUrl);
+
+const quoteHref = resolveQuoteActionHref(
+  buildMailtoUrl({
+    email: siteConfig.email,
+    subject: 'Consulta institucional y cotización — DUALCOM INGENIEROS S.R.L.',
+  }),
+);
+---
+
+<BaseLayout
+  title="Nosotros — DUALCOM INGENIEROS S.R.L."
+  description="Conoce el propósito, misión, visión, valores corporativos, respaldo técnico y metodología de trabajo de DUALCOM INGENIEROS S.R.L. dentro del ecosistema DUALCOM 360."
+  pathname="/nosotros"
+  pageIndexable={true}
+  structuredData={breadcrumbJsonLd ? [breadcrumbJsonLd] : []}
+  showDevLogoNote={true}
+>
+  <PageHero
+    eyebrow="DUALCOM INGENIEROS S.R.L. · Quiénes somos"
+    title="Ingeniería, prevención y formación técnica con solvencia real."
+    description={aboutInstitutionalData.presentation}
+    breadcrumbs={breadcrumbs}
+    primaryCtaLabel="Solicitar cotización"
+    primaryCtaHref={quoteHref}
+    secondaryCtaLabel="Ver respaldo técnico"
+    secondaryCtaHref="#respaldo-tecnico"
+  />
+
+  <section
+    aria-label="Lema institucional"
+    class="border-b border-ui-border bg-ui-nav py-5 text-ui-on-nav"
+  >
+    <div
+      class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6"
+    >
+      <p class="m-0 text-base font-bold tracking-tight text-ui-on-nav sm:text-lg">
+        “{CORPORATE_SLOGAN}”
+      </p>
+      <Badge tone="warning">Ecosistema DUALCOM 360</Badge>
+    </div>
+  </section>
+
+  <section
+    id="proposito-mision-vision"
+    class="border-b border-ui-border bg-ui-background py-10 lg:py-14"
+    aria-labelledby="identidad-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 sm:px-6">
+      <SectionHeader
+        headingId="identidad-heading"
+        eyebrow="Identidad institucional"
+        title="Propósito, misión, visión y ecosistema"
+        description="Orientamos cada intervención técnica hacia resultados concretos, prevención efectiva y trato directo con cada organización."
+      />
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <article
+          class="flex h-full flex-col gap-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs"
+        >
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-corporate border border-ui-border bg-ui-background text-ui-primary"
+          >
+            <Icon name="shield-check" size={22} />
+          </div>
+          <h3 class="m-0 text-lg font-bold text-ui-text">Propósito empresarial</h3>
+          <p class="m-0 text-sm leading-relaxed text-ui-text">
+            {aboutInstitutionalData.purpose}
+          </p>
+        </article>
+
+        <article
+          class="flex h-full flex-col gap-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs"
+        >
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-corporate border border-ui-border bg-ui-background text-ui-primary"
+          >
+            <Icon name="clipboard-check" size={22} />
+          </div>
+          <h3 class="m-0 text-lg font-bold text-ui-text">Misión</h3>
+          <p class="m-0 text-sm leading-relaxed text-ui-text">
+            {aboutInstitutionalData.mission.statement}
+          </p>
+        </article>
+
+        <article
+          class="flex h-full flex-col gap-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs"
+        >
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-corporate border border-ui-border bg-ui-background text-ui-primary"
+          >
+            <Icon name="award" size={22} />
+          </div>
+          <h3 class="m-0 text-lg font-bold text-ui-text">Visión</h3>
+          <p class="m-0 text-sm leading-relaxed text-ui-text">
+            {aboutInstitutionalData.vision.statement}
+          </p>
+        </article>
+      </div>
+
+      <article
+        class="rounded-corporate border-t-4 border-brand-turquoise bg-ui-nav p-6 text-ui-on-nav sm:p-8"
+      >
+        <div class="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+          <div class="space-y-2 lg:col-span-5">
+            <div class="flex items-center gap-2">
+              <span
+                class="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-brand-yellow"
+                aria-hidden="true"></span>
+              <p class="m-0 text-xs font-semibold tracking-wider text-ui-on-nav uppercase">
+                Integración de capacidades
+              </p>
+            </div>
+            <h3 class="m-0 text-2xl font-bold text-ui-on-nav">Ecosistema DUALCOM 360</h3>
+            <p class="m-0 text-sm leading-relaxed text-ui-on-nav/90">
+              {aboutInstitutionalData.ecosystem}
+            </p>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-7">
+            {
+              homeHeroPillars.map((pillar) => (
+                <div class="rounded-corporate border border-ui-on-nav/20 bg-ui-on-nav/5 p-4">
+                  <Icon name={pillar.icon} size={20} class="text-brand-turquoise" />
+                  <h4 class="mt-2 mb-1 text-sm font-bold text-ui-on-nav">{pillar.title}</h4>
+                  <p class="m-0 text-xs leading-relaxed text-ui-on-nav/90">{pillar.description}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section
+    id="valores-corporativos"
+    class="border-b border-ui-border bg-ui-surface py-10 lg:py-14"
+    aria-labelledby="valores-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 sm:px-6">
+      <SectionHeader
+        headingId="valores-heading"
+        eyebrow="Principios operativos"
+        title="Valores corporativos que guían nuestro trabajo"
+        description="Cada auditoría, consultoría, inspección y capacitación se sostiene en cuatro compromisos concretos."
+      />
+
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          aboutInstitutionalData.values.map((value) => (
+            <article class="flex h-full flex-col gap-3 rounded-corporate border border-t-4 border-ui-border border-t-brand-turquoise bg-ui-background p-5">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-corporate border border-ui-border bg-ui-surface text-ui-primary">
+                <Icon name={value.icon} size={20} />
+              </span>
+              <h3 class="m-0 text-lg font-bold text-ui-text">{value.title}</h3>
+              <p class="m-0 text-sm leading-relaxed text-ui-text">{value.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="respaldo-tecnico"
+    class="border-b border-ui-border bg-ui-background py-10 lg:py-14"
+    aria-labelledby="equipo-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 sm:px-6">
+      <SectionHeader
+        headingId="equipo-heading"
+        eyebrow="Equipo profesional y respaldo verificable"
+        title="Transparencia técnica y acreditaciones verificables"
+        description="Diferenciamos con claridad la trayectoria profesional de nuestros especialistas del alcance contractual de DUALCOM INGENIEROS S.R.L., respaldando cada servicio con documentación verificable."
+      />
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <article
+          class="flex h-full flex-col gap-4 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs"
+        >
+          <div class="flex items-center gap-3">
+            <span
+              class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-corporate bg-ui-nav text-brand-turquoise"
+            >
+              <Icon name="users" size={22} />
+            </span>
+            <h3 class="m-0 text-lg font-bold text-ui-text">
+              {aboutInstitutionalData.teamAndExperience.teamTrajectoryTitle}
+            </h3>
+          </div>
+          <p class="m-0 text-sm leading-relaxed text-ui-text">
+            {aboutInstitutionalData.teamAndExperience.teamTrajectoryDescription}
+          </p>
+          <ul
+            class="m-0 flex flex-col gap-2 border-t border-ui-border p-0 pt-3 text-sm text-ui-text"
+          >
+            {
+              aboutInstitutionalData.teamAndExperience.rolesSummary.map((role) => (
+                <li class="flex items-start gap-2">
+                  <Icon name="check-circle" size={16} class="mt-0.5 text-ui-primary" />
+                  <span>{role}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+
+        <div class="flex flex-col gap-6">
+          <article
+            class="flex flex-col gap-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs"
+          >
+            <div class="flex items-center gap-3">
+              <span
+                class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-corporate bg-ui-nav text-brand-turquoise"
+              >
+                <Icon name="building" size={22} />
+              </span>
+              <h3 class="m-0 text-lg font-bold text-ui-text">
+                {aboutInstitutionalData.teamAndExperience.companyTrackRecordTitle}
+              </h3>
+            </div>
+            <p class="m-0 text-sm leading-relaxed text-ui-text">
+              {aboutInstitutionalData.teamAndExperience.companyTrackRecordDescription}
+            </p>
+          </article>
+
+          <article
+            class="flex flex-col gap-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs"
+          >
+            <div class="flex items-center gap-3">
+              <span
+                class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-corporate bg-ui-nav text-brand-turquoise"
+              >
+                <Icon name="award" size={22} />
+              </span>
+              <h3 class="m-0 text-lg font-bold text-ui-text">
+                {aboutInstitutionalData.verifiableAccreditations.title}
+              </h3>
+            </div>
+            <p class="m-0 text-sm leading-relaxed text-ui-text">
+              {aboutInstitutionalData.verifiableAccreditations.description}
+            </p>
+            <ul
+              class="m-0 flex flex-col gap-2 border-t border-ui-border p-0 pt-3 text-sm text-ui-text"
+            >
+              {
+                aboutInstitutionalData.verifiableAccreditations.items.map((item) => (
+                  <li class="flex items-start gap-2">
+                    <Icon name="check-circle" size={16} class="mt-0.5 text-ui-primary" />
+                    <span>{item}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="metodologia-nosotros"
+    class="border-b border-ui-border bg-ui-surface py-10 lg:py-14"
+    aria-labelledby="metodologia-nosotros-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 sm:px-6">
+      <SectionHeader
+        headingId="metodologia-nosotros-heading"
+        eyebrow="Cómo trabajamos"
+        title="Metodología de trabajo"
+        description="Aplicamos una secuencia técnica ordenada en cuatro etapas que garantiza claridad en el alcance y trazabilidad de resultados."
+      />
+      <MethodologySteps steps={corporateMethodology} />
+    </div>
+  </section>
+
+  <CtaBanner tone="light" emailSubject="Consulta institucional — DUALCOM INGENIEROS S.R.L." />
+</BaseLayout>

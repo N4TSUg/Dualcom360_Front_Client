@@ -1,0 +1,33 @@
+{
+  "slug": "servicios",
+  "title": "Servicios",
+  "summary": "Sistemas de gestión, auditorías SG-SST, inspecciones preventivas y capacitación para oficinas corporativas y empresas de servicios.",
+  "description": "Asesoramos a organizaciones de servicios, sedes administrativas y empresas multisectoriales en la organización de su gestión preventiva y entrenamiento de sus equipos.",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "order": 7,
+  "icon": "users",
+  "segmentScale": "multisegmento",
+  "needs": [
+    "Cumplimiento ordenado del SG-SST en oficinas, sedes administrativas y servicios generales",
+    "Fortalecimiento de la cultura preventiva y brigadas internas de respuesta"
+  ],
+  "challenges": [
+    "Alinear obligaciones legales de SST a estructuras administrativas ágiles o multisede",
+    "Mantener evidencias preventivas actualizadas y listas ante auditorías periódicas"
+  ],
+  "applicableServiceSlugs": [
+    "auditoria-legal-sg-sst-mtpe",
+    "sistemas-de-gestion",
+    "consultoria-ssoma",
+    "capacitacion-y-entrenamiento-especializado",
+    "inspecciones-preventivas"
+  ],
+  "ctaSubject": "Consulta sector Servicios — DUALCOM INGENIEROS S.R.L.",
+  "plannedAssetKey": "sector-servicios",
+  "seo": {
+    "title": "Sector Servicios — Soluciones SST e Ingeniería | DUALCOM INGENIEROS S.R.L.",
+    "description": "Asesoramos a organizaciones de servicios, sedes administrativas y empresas multisectoriales en la organización de su gestión preventiva y entrenamiento de sus equipos.",
+    "indexable": true
+  }
+}

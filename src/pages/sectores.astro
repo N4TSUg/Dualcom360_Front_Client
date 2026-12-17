@@ -1,0 +1,165 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+import { resolveQuoteActionHref } from '@/config/navigation';
+import { buildMailtoUrl } from '@/lib/contact';
+import { filterPublishedAndSort } from '@/lib/content';
+import { buildBreadcrumbJsonLd, type BreadcrumbItem } from '@/lib/seo';
+import { sectorScaleComparison } from '@/data/institutional';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import SectorCard from '@/components/ui/SectorCard.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+const sectors = filterPublishedAndSort((await getCollection('sectors')).map((entry) => entry.data));
+const services = filterPublishedAndSort(
+  (await getCollection('services')).map((entry) => entry.data),
+);
+
+const serviceLabelBySlug = new Map(services.map((service) => [service.slug, service.category]));
+
+const segmentLabelMap = {
+  'mype-pyme': 'MYPE y PYME',
+  'mediana-grande': 'Mediana y gran empresa',
+  multisegmento: 'Multisegmento',
+} as const;
+
+const breadcrumbs: readonly BreadcrumbItem[] = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Sectores' },
+];
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs, siteConfig.siteUrl);
+
+const quoteHref = resolveQuoteActionHref(
+  buildMailtoUrl({
+    email: siteConfig.email,
+    subject: 'Solicitud de cotización por sector — DUALCOM INGENIEROS S.R.L.',
+  }),
+);
+---
+
+<BaseLayout
+  title="Sectores Económicos — DUALCOM INGENIEROS S.R.L."
+  description="Soluciones técnicas en ingeniería, SST, auditorías MTPE, DUALCOM Protege y capacitación adaptadas a construcción, industria, educación, transporte, comercio, hotelería, servicios y minería."
+  pathname="/sectores"
+  pageIndexable={true}
+  structuredData={breadcrumbJsonLd ? [breadcrumbJsonLd] : []}
+  showDevLogoNote={true}
+>
+  <PageHero
+    eyebrow="DUALCOM INGENIEROS S.R.L. · Cobertura multisectorial"
+    title="Soluciones técnicas adaptadas a cada sector económico."
+    description="Acompañamos a MYPE, PYME, medianas y grandes organizaciones en construcción, industria, educación, transporte, comercio, hotelería, servicios y minería, ajustando cada intervención a sus riesgos operativos y marco normativo."
+    breadcrumbs={breadcrumbs}
+    primaryCtaLabel="Solicitar cotización"
+    primaryCtaHref={quoteHref}
+    secondaryCtaLabel="Explorar los ocho sectores"
+    secondaryCtaHref="#grilla-sectores"
+  />
+
+  <section
+    id="escala-empresarial"
+    class="border-b border-ui-border bg-ui-background py-10 lg:py-14"
+    aria-labelledby="escala-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 sm:px-6">
+      <SectionHeader
+        headingId="escala-heading"
+        eyebrow="Soluciones según escala de organización"
+        title="Enfoque diferenciado para MYPE, PYME y grandes organizaciones"
+        description="Ajustamos el alcance técnico, la estructura documental y la modalidad de acompañamiento a la complejidad operativa de cada empresa."
+      />
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {
+          sectorScaleComparison.map((segment) => {
+            const segmentMailto = buildMailtoUrl({
+              email: siteConfig.email,
+              subject: segment.ctaSubject,
+            });
+            return (
+              <article class="flex h-full flex-col justify-between gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-petroleum bg-ui-surface p-6 shadow-xs sm:p-8">
+                <div class="flex flex-col gap-4">
+                  <p class="m-0 text-xs font-bold tracking-wide text-ui-primary uppercase">
+                    {segment.eyebrow}
+                  </p>
+                  <h3 class="m-0 text-2xl font-bold text-ui-text">{segment.title}</h3>
+                  <p class="m-0 text-base leading-relaxed text-ui-text">{segment.description}</p>
+                  <ul class="m-0 flex flex-col gap-2.5 border-t border-ui-border p-0 pt-4 text-sm text-ui-text">
+                    {segment.highlights.map((item) => (
+                      <li class="flex items-start gap-2.5">
+                        <Icon name="check-circle" size={16} class="mt-0.5 text-ui-primary" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="pt-1">
+                  <Button href={segmentMailto} variant="primary" size="md" iconRight="arrow-right">
+                    {segment.ctaLabel}
+                  </Button>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="grilla-sectores"
+    class="border-b border-ui-border bg-ui-surface py-10 lg:py-14"
+    aria-labelledby="sectores-grid-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 sm:px-6">
+      <SectionHeader
+        headingId="sectores-grid-heading"
+        eyebrow="Ocho sectores económicos"
+        title="Necesidades, desafíos y servicios aplicables por sector"
+        description="Cada actividad presenta exigencias propias de seguridad laboral, operación y cumplimiento normativo. Selecciona tu rubro para solicitar información directa."
+      />
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {
+          sectors.map((sector) => {
+            const applicableLabels = sector.applicableServiceSlugs
+              .map((slug) => serviceLabelBySlug.get(slug))
+              .filter((label): label is string => Boolean(label));
+            const sectorMailto = buildMailtoUrl({
+              email: siteConfig.email,
+              subject: sector.ctaSubject,
+            });
+            return (
+              <div id={`sector-${sector.slug}`} class="scroll-mt-24">
+                <SectorCard
+                  name={sector.title}
+                  description={sector.description}
+                  icon={sector.icon}
+                  segmentLabel={segmentLabelMap[sector.segmentScale]}
+                  focusAreas={sector.needs}
+                  challenges={sector.challenges}
+                  applicableServices={applicableLabels}
+                  ctaHref={sectorMailto}
+                  ctaLabel={`Solicitar información para ${sector.title}`}
+                />
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    tone="light"
+    title="¿Tu empresa opera en uno o más sectores económicos?"
+    description="Coordinamos un diagnóstico técnico-comercial ajustado a tus sedes, tamaño de equipo y normativa aplicable."
+    emailSubject="Solicitud de cotización multisectorial — DUALCOM INGENIEROS S.R.L."
+  />
+</BaseLayout>

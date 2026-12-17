@@ -16,11 +16,13 @@ export interface Props {
   description: string;
   primaryCtaLabel: string;
   primaryCtaHref: string;
+  primaryCtaClass?: string;
   secondaryCtaLabel?: string;
   secondaryCtaHref?: string;
   image?: ImageMetadata;
   imageAlt?: string;
   pillarsTitle?: string;
+  pillarsSubtitle?: string;
   pillars?: readonly HeroPillar[];
 }
 
@@ -30,20 +32,22 @@ const {
   description,
   primaryCtaLabel,
   primaryCtaHref,
+  primaryCtaClass = '',
   secondaryCtaLabel,
   secondaryCtaHref,
   image,
   imageAlt = 'Equipo técnico de DUALCOM INGENIEROS S.R.L.',
   pillarsTitle = 'Propuesta de valor',
+  pillarsSubtitle = 'Enfoque técnico, prevención práctica y formación aplicada',
   pillars = [],
 } = Astro.props;
 ---
 
-<section class="bg-ui-surface py-12 lg:py-16">
+<section class="border-b border-ui-border bg-ui-surface py-10 lg:py-14">
   <div
-    class="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12"
+    class="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10"
   >
-    <div class="flex flex-col gap-5 lg:col-span-6">
+    <div class="flex flex-col gap-4 lg:col-span-6">
       <div class="flex items-center gap-2">
         <span
           class="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-brand-yellow"
@@ -52,7 +56,7 @@ const {
       </div>
 
       <h1
-        class="m-0 text-3xl font-extrabold tracking-tight text-balance text-ui-text sm:text-4xl lg:text-5xl lg:leading-tight"
+        class="m-0 text-3xl leading-tight font-bold tracking-tight text-balance text-ui-text sm:text-4xl lg:text-[2.625rem] lg:leading-[1.15]"
       >
         {title}
       </h1>
@@ -61,8 +65,14 @@ const {
         {description}
       </p>
 
-      <div class="flex flex-wrap items-center gap-3 pt-1">
-        <Button href={primaryCtaHref} variant="cta" size="lg" iconRight="arrow-right">
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <Button
+          href={primaryCtaHref}
+          variant="cta"
+          size="lg"
+          iconRight="arrow-right"
+          class={primaryCtaClass}
+        >
           {primaryCtaLabel}
         </Button>
         {
@@ -78,7 +88,7 @@ const {
     <div class="lg:col-span-6">
       {
         image ? (
-          <div class="overflow-hidden rounded-corporate border border-ui-border bg-ui-background">
+          <div class="overflow-hidden rounded-corporate border border-ui-border bg-ui-background shadow-sm">
             <Image
               src={image}
               alt={imageAlt}
@@ -90,24 +100,29 @@ const {
         ) : (
           <aside
             aria-label={pillarsTitle}
-            class="rounded-corporate border border-t-4 border-ui-border border-t-brand-petroleum bg-ui-background p-6 sm:p-8"
+            class="overflow-hidden rounded-corporate border border-ui-border bg-ui-surface shadow-sm"
           >
-            <h2 class="mb-5 text-lg font-bold text-ui-text">{pillarsTitle}</h2>
-            <ul class="m-0 flex flex-col gap-4 p-0">
-              {pillars.map((pillar) => (
-                <li class="flex items-start gap-3">
-                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-corporate border border-ui-border bg-ui-surface text-ui-primary">
-                    <Icon name={pillar.icon} size={20} />
-                  </span>
-                  <div class="min-w-0">
-                    <h3 class="m-0 text-base font-bold text-ui-text">{pillar.title}</h3>
-                    <p class="mt-1 mb-0 text-sm leading-relaxed text-ui-text">
-                      {pillar.description}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <div class="border-b-4 border-brand-turquoise bg-ui-nav px-6 py-4 text-ui-on-nav">
+              <h2 class="m-0 text-lg font-bold text-ui-on-nav">{pillarsTitle}</h2>
+              <p class="mt-1 mb-0 text-sm text-ui-on-nav/90">{pillarsSubtitle}</p>
+            </div>
+            <div class="bg-ui-background p-6">
+              <ul class="m-0 flex flex-col gap-4 p-0">
+                {pillars.map((pillar) => (
+                  <li class="flex items-start gap-3 rounded-corporate border border-ui-border bg-ui-surface p-4">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-corporate bg-ui-nav text-brand-turquoise">
+                      <Icon name={pillar.icon} size={20} />
+                    </span>
+                    <div class="min-w-0">
+                      <h3 class="m-0 text-base font-bold text-ui-text">{pillar.title}</h3>
+                      <p class="mt-1 mb-0 text-sm leading-relaxed text-ui-text">
+                        {pillar.description}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </aside>
         )
       }

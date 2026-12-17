@@ -1,0 +1,44 @@
+{
+  "slug": "capacitacion-y-entrenamiento-especializado",
+  "title": "Capacitación y entrenamiento especializado",
+  "summary": "Programas teórico-prácticos para brigadistas, supervisores y trabajadores en prevención, respuesta ante emergencias y trabajos críticos.",
+  "description": "A través de DUALCOM TRAINING diseñamos y ejecutamos programas formativos orientados a la acción real en campo, planta y oficina, fortaleciendo competencias preventivas y respuesta organizada ante emergencias.",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "order": 5,
+  "category": "DUALCOM TRAINING",
+  "icon": "graduation",
+  "featured": true,
+  "routeStatus": "planned",
+  "highlights": [
+    "Formación de brigadas y respuesta ante emergencias",
+    "Manejo seguro de materiales peligrosos y trabajos críticos",
+    "Modalidades presenciales, in-house y adaptadas por sector"
+  ],
+  "businessNeed": "Preparar equipos reales con entrenamiento práctico aplicable que reduzca errores humanos y fortalezca la capacidad de respuesta frente a emergencias.",
+  "scope": [
+    "Talleres prácticos para brigadas de evacuación, primeros auxilios y lucha contra incendios",
+    "Capacitación en trabajos de alto riesgo y manejo seguro de materiales peligrosos",
+    "Formación preventiva obligatoria en SST para personal operativo y supervisores"
+  ],
+  "deliverables": [
+    "Diseño curricular adaptado a los riesgos de la organización",
+    "Ejecución teórico-práctica con evaluación de aprendizaje",
+    "Informe de resultados y asistencia de la capacitación"
+  ],
+  "relatedSectorSlugs": [
+    "mineria",
+    "construccion",
+    "industria",
+    "educacion",
+    "transporte",
+    "comercio",
+    "hoteleria",
+    "servicios"
+  ],
+  "seo": {
+    "title": "Capacitación y entrenamiento especializado — DUALCOM TRAINING",
+    "description": "Entrenamiento práctico para brigadistas, supervisores y trabajadores en emergencias, trabajos de alto riesgo y seguridad laboral.",
+    "indexable": true
+  }
+}

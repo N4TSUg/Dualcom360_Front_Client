@@ -1,0 +1,33 @@
+{
+  "slug": "construccion",
+  "title": "Construcción",
+  "summary": "Control de trabajos de alto riesgo, supervisión SSOMA en obra, IPERC y auditorías SG-SST para proyectos e infraestructura.",
+  "description": "Acompañamos a constructoras, contratistas y subcontratistas en la gestión preventiva de obras civiles y proyectos de infraestructura con controles claros en campo.",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "order": 1,
+  "icon": "hard-hat",
+  "segmentScale": "multisegmento",
+  "needs": [
+    "Cumplimiento preventivo en frentes de obra con rotación de personal y subcontratistas",
+    "Documentación técnica ordenada para auditorías y requisitos de clientes principales"
+  ],
+  "challenges": [
+    "Control efectivo de trabajos en altura, excavaciones, izaje y riesgo eléctrico",
+    "Coordinación SSOMA simultánea entre múltiples cuadrillas y frentes activos"
+  ],
+  "applicableServiceSlugs": [
+    "auditoria-legal-sg-sst-mtpe",
+    "sistemas-de-gestion",
+    "consultoria-ssoma",
+    "ingenieria-y-gestion-de-riesgos",
+    "capacitacion-y-entrenamiento-especializado"
+  ],
+  "ctaSubject": "Consulta sector Construcción — DUALCOM INGENIEROS S.R.L.",
+  "plannedAssetKey": "sector-construccion",
+  "seo": {
+    "title": "Sector Construcción — Soluciones SST e Ingeniería | DUALCOM INGENIEROS S.R.L.",
+    "description": "Acompañamos a constructoras, contratistas y subcontratistas en la gestión preventiva de obras civiles y proyectos de infraestructura con controles claros en campo.",
+    "indexable": true
+  }
+}

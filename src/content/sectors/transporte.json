@@ -1,0 +1,34 @@
+{
+  "slug": "transporte",
+  "title": "Transporte",
+  "summary": "Seguridad operacional en almacenes, carga y descarga, respuesta ante emergencias y cumplimiento SG-SST para empresas logísticas.",
+  "description": "Apoyamos a operadores de transporte, distribución y almacenamiento en el control de riesgos críticos en patios de maniobra, carga, descarga y operaciones en ruta.",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "order": 4,
+  "icon": "truck",
+  "segmentScale": "multisegmento",
+  "needs": [
+    "Estándares claros para maniobras de carga, descarga, despacho y seguridad vial preventiva",
+    "Preparación del personal operativo ante incidentes en almacén o durante el traslado"
+  ],
+  "challenges": [
+    "Operaciones distribuidas en múltiples puntos con supervisión descentralizada",
+    "Prevención de incidentes en zonas de tránsito de vehículos y manipulación de carga"
+  ],
+  "applicableServiceSlugs": [
+    "auditoria-legal-sg-sst-mtpe",
+    "sistemas-de-gestion",
+    "consultoria-ssoma",
+    "ingenieria-y-gestion-de-riesgos",
+    "capacitacion-y-entrenamiento-especializado",
+    "inspecciones-preventivas"
+  ],
+  "ctaSubject": "Consulta sector Transporte — DUALCOM INGENIEROS S.R.L.",
+  "plannedAssetKey": "sector-transporte",
+  "seo": {
+    "title": "Sector Transporte — Soluciones SST e Ingeniería | DUALCOM INGENIEROS S.R.L.",
+    "description": "Apoyamos a operadores de transporte, distribución y almacenamiento en el control de riesgos críticos en patios de maniobra, carga, descarga y operaciones en ruta.",
+    "indexable": true
+  }
+}
