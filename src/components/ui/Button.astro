@@ -13,6 +13,7 @@ export interface Props {
   iconLeft?: IconName;
   iconRight?: IconName;
   external?: boolean;
+  download?: boolean | string;
   ariaLabel?: string;
   class?: string;
 }
@@ -26,6 +27,7 @@ const {
   iconLeft,
   iconRight,
   external = false,
+  download,
   ariaLabel,
   class: className = '',
 } = Astro.props;
@@ -55,7 +57,14 @@ const target = external ? '_blank' : undefined;
 
 {
   href ? (
-    <a href={href} class={classes} target={target} rel={rel} aria-label={ariaLabel}>
+    <a
+      href={href}
+      class={classes}
+      target={target}
+      rel={rel}
+      download={download}
+      aria-label={ariaLabel}
+    >
       {iconLeft && <Icon name={iconLeft} size={18} />}
       <slot />
       {iconRight && <Icon name={iconRight} size={18} />}

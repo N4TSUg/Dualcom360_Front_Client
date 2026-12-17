@@ -40,11 +40,6 @@ const trainingMailtoHref = buildMailtoUrl({
   email: siteConfig.email,
   subject: 'Solicitud de propuesta DUALCOM TRAINING — DUALCOM INGENIEROS S.R.L.',
 });
-
-const protegeMailtoHref = buildMailtoUrl({
-  email: siteConfig.email,
-  subject: 'Solicitud de asesoría DUALCOM Protege — DUALCOM INGENIEROS S.R.L.',
-});
 ---
 
 <BaseLayout
@@ -108,32 +103,31 @@ const protegeMailtoHref = buildMailtoUrl({
     aria-labelledby="servicios-heading"
   >
     <div class="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 sm:px-6">
-      <SectionHeader
-        headingId="servicios-heading"
-        eyebrow="Catálogo corporativo"
-        title="Seis líneas de servicios estratégicos"
-        description="Soluciones técnicas integrales diseñadas para cumplir la normativa vigente, reducir riesgos operativos y acompañar el crecimiento de tu organización."
-      />
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeader
+          headingId="servicios-heading"
+          eyebrow="Catálogo corporativo"
+          title="Seis líneas de servicios estratégicos"
+          description="Soluciones técnicas integrales diseñadas para cumplir la normativa vigente, reducir riesgos operativos y acompañar el crecimiento de tu organización."
+        />
+        <Button href="/servicios" variant="secondary" size="md" iconRight="arrow-right">
+          Ver catálogo completo
+        </Button>
+      </div>
 
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {
-          serviceEntries.map((service) => {
-            const serviceInquiryHref = buildMailtoUrl({
-              email: siteConfig.email,
-              subject: `Solicitud de información: ${service.title} — DUALCOM INGENIEROS S.R.L.`,
-            });
-            return (
-              <ServiceCard
-                title={service.title}
-                summary={service.summary}
-                icon={service.icon}
-                category={service.category}
-                highlights={service.highlights}
-                href={serviceInquiryHref}
-                actionLabel="Solicitar información por correo"
-              />
-            );
-          })
+          serviceEntries.map((service) => (
+            <ServiceCard
+              title={service.title}
+              summary={service.summary}
+              icon={service.icon}
+              category={service.category}
+              highlights={service.highlights.slice(0, 2)}
+              href={`/servicios/${service.slug}`}
+              actionLabel="Ver ficha del servicio"
+            />
+          ))
         }
       </div>
     </div>
@@ -197,9 +191,12 @@ const protegeMailtoHref = buildMailtoUrl({
           }
         </ul>
 
-        <div class="pt-2">
-          <Button href={trainingMailtoHref} variant="primary" size="lg" iconLeft="graduation">
-            Solicitar propuesta de capacitación
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <Button href="/training" variant="primary" size="lg" iconRight="arrow-right">
+            Explorar DUALCOM TRAINING
+          </Button>
+          <Button href={trainingMailtoHref} variant="secondary" size="md" iconLeft="mail">
+            Solicitar propuesta
           </Button>
         </div>
       </div>
@@ -223,11 +220,11 @@ const protegeMailtoHref = buildMailtoUrl({
         />
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
-          <Button href={protegeMailtoHref} variant="cta" size="lg" iconRight="arrow-right">
-            Solicitar asesoría Protege
+          <Button href="/protege" variant="cta" size="lg" iconRight="arrow-right">
+            Conocer DUALCOM Protege
           </Button>
-          <Button href="/sectores#escala-empresarial" variant="secondary" size="md">
-            Ver alcance MYPE y PYME
+          <Button href="/protege#protege-escolar" variant="secondary" size="md">
+            DUALCOM Protege Escolar
           </Button>
         </div>
       </div>

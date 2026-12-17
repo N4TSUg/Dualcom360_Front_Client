@@ -1,0 +1,299 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+import { resolveQuoteActionHref } from '@/config/navigation';
+import { buildMailtoUrl } from '@/lib/contact';
+import { filterPublishedAndSort } from '@/lib/content';
+import { buildBreadcrumbJsonLd, type BreadcrumbItem } from '@/lib/seo';
+import { servicesPageData } from '@/data/programs';
+import PageHero from '@/components/sections/PageHero.astro';
+import BrochureBanner from '@/components/sections/BrochureBanner.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import ServiceCard from '@/components/ui/ServiceCard.astro';
+import AccordionFaq from '@/components/ui/AccordionFaq.astro';
+import Button from '@/components/ui/Button.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+const services = filterPublishedAndSort(
+  (await getCollection('services')).map((entry) => entry.data),
+);
+const sectors = filterPublishedAndSort((await getCollection('sectors')).map((entry) => entry.data));
+
+const breadcrumbs: readonly BreadcrumbItem[] = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Servicios' },
+];
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs, siteConfig.siteUrl);
+
+const quoteHref = resolveQuoteActionHref(
+  buildMailtoUrl({
+    email: siteConfig.email,
+    subject: 'Solicitud de cotización de servicios — DUALCOM INGENIEROS S.R.L.',
+  }),
+);
+---
+
+<BaseLayout
+  title="Catálogo de Servicios — DUALCOM INGENIEROS S.R.L."
+  description="Seis líneas estratégicas en auditorías legales del SG-SST con auditor autorizado MTPE, sistemas de gestión, consultoría SSOMA, ingeniería y gestión de riesgos, capacitación e inspecciones preventivas."
+  pathname="/servicios"
+  pageIndexable={true}
+  structuredData={breadcrumbJsonLd ? [breadcrumbJsonLd] : []}
+  showDevLogoNote={true}
+>
+  <PageHero
+    eyebrow="Catálogo corporativo · Seis líneas estratégicas"
+    title="Soluciones técnicas en ingeniería, SST, consultoría y formación."
+    description="Acompañamos a empresas pequeñas, medianas y grandes con servicios diseñados para cumplir la normativa vigente, prevenir riesgos operativos y consolidar una gestión técnica verificable."
+    breadcrumbs={breadcrumbs}
+    primaryCtaLabel="Solicitar cotización"
+    primaryCtaHref={quoteHref}
+    secondaryCtaLabel="Ver las seis líneas"
+    secondaryCtaHref="#catalogo-servicios"
+  >
+    <aside
+      slot="aside"
+      class="flex flex-col gap-4 rounded-corporate border-t-4 border-brand-turquoise bg-ui-nav p-6 text-ui-on-nav shadow-sm"
+    >
+      <div class="flex items-center justify-between gap-3">
+        <Badge tone="warning" icon="shield-check">Atención multisectorial</Badge>
+        <span class="text-xs font-semibold text-ui-on-nav/90">6 líneas activas</span>
+      </div>
+      <p class="m-0 text-lg leading-snug font-bold text-ui-on-nav">
+        Cobertura integral desde el diagnóstico inicial hasta el seguimiento preventivo.
+      </p>
+      <ul class="m-0 flex flex-col gap-2 border-t border-ui-on-nav/20 p-0 pt-3 text-sm">
+        <li class="flex items-start gap-2">
+          <Icon name="check-circle" size={16} class="mt-0.5 text-brand-turquoise" />
+          <span class="text-ui-on-nav/95">
+            Auditorías legales del SG-SST con independencia técnica del auditor autorizado MTPE.
+          </span>
+        </li>
+        <li class="flex items-start gap-2">
+          <Icon name="check-circle" size={16} class="mt-0.5 text-brand-turquoise" />
+          <span class="text-ui-on-nav/95">
+            Programas especializados: DUALCOM TRAINING y DUALCOM Protege.
+          </span>
+        </li>
+      </ul>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <a
+          href="/training"
+          class="inline-flex min-h-control items-center gap-1.5 rounded-corporate border border-ui-on-nav/30 px-3 text-xs font-semibold text-ui-on-nav no-underline transition-colors duration-150 hover:bg-ui-primary-hover"
+        >
+          <span>DUALCOM TRAINING</span>
+          <Icon name="arrow-right" size={14} />
+        </a>
+        <a
+          href="/protege"
+          class="inline-flex min-h-control items-center gap-1.5 rounded-corporate border border-ui-on-nav/30 px-3 text-xs font-semibold text-ui-on-nav no-underline transition-colors duration-150 hover:bg-ui-primary-hover"
+        >
+          <span>DUALCOM Protege</span>
+          <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
+    </aside>
+  </PageHero>
+
+  <section
+    id="propuesta-valor-servicios"
+    class="border-b border-ui-border bg-ui-background py-8 lg:py-12"
+    aria-labelledby="propuesta-servicios-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6">
+      <SectionHeader
+        headingId="propuesta-servicios-heading"
+        eyebrow="Propuesta de valor"
+        title="Rigor técnico y alcance proporcional a tu operación"
+        description="Cada línea de servicio responde a objetivos claros de cumplimiento, prevención de riesgos y sostenibilidad operativa."
+      />
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        {
+          servicesPageData.valueHighlights.map((item) => (
+            <article class="flex h-full flex-col gap-3 rounded-corporate border border-ui-border bg-ui-surface p-5 shadow-xs">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-corporate bg-ui-nav text-brand-turquoise">
+                <Icon name={item.icon} size={22} />
+              </span>
+              <h3 class="m-0 text-lg font-bold text-ui-text">{item.title}</h3>
+              <p class="m-0 text-sm leading-relaxed text-ui-text">{item.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="catalogo-servicios"
+    class="border-b border-ui-border bg-ui-surface py-10 lg:py-14"
+    aria-labelledby="catalogo-servicios-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 sm:px-6">
+      <SectionHeader
+        headingId="catalogo-servicios-heading"
+        eyebrow="Líneas estratégicas"
+        title="Seis líneas de servicios corporativos"
+        description="Explora la ficha técnica de cada servicio para conocer el alcance, metodología, entregables y sectores relacionados."
+      />
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          services.map((service) => (
+            <ServiceCard
+              title={service.title}
+              summary={service.summary}
+              icon={service.icon}
+              category={service.category}
+              highlights={service.highlights.slice(0, 2)}
+              href={`/servicios/${service.slug}`}
+              actionLabel="Ver ficha del servicio"
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="modalidades-y-beneficios"
+    class="border-b border-ui-border bg-ui-background py-10 lg:py-14"
+    aria-labelledby="modalidades-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6">
+      <SectionHeader
+        headingId="modalidades-heading"
+        eyebrow="Modalidades de atención y beneficios"
+        title="Cómo estructuramos cada intervención empresarial"
+        description="Adaptamos el formato de trabajo al tamaño de tu equipo, número de sedes y nivel de exigencia normativa."
+      />
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {
+          servicesPageData.modalities.map((modality) => (
+            <article class="flex h-full flex-col gap-4 rounded-corporate border border-t-4 border-ui-border border-t-brand-petroleum bg-ui-surface p-6 shadow-xs">
+              <p class="m-0 text-xs font-bold tracking-wide text-ui-primary uppercase">
+                {modality.eyebrow}
+              </p>
+              <h3 class="m-0 text-xl font-bold text-ui-text">{modality.title}</h3>
+              <p class="m-0 text-sm leading-relaxed text-ui-text">{modality.description}</p>
+              <ul class="m-0 flex flex-col gap-2 border-t border-ui-border p-0 pt-3 text-sm text-ui-text">
+                {modality.bullets.map((bullet) => (
+                  <li class="flex items-start gap-2">
+                    <Icon name="check-circle" size={16} class="mt-0.5 text-ui-primary" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+
+      <article
+        class="grid grid-cols-1 items-center gap-6 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs lg:grid-cols-12 lg:p-8"
+      >
+        <div class="space-y-2 lg:col-span-5">
+          <p class="m-0 text-xs font-bold tracking-wide text-ui-primary uppercase">
+            Beneficios empresariales
+          </p>
+          <h3 class="m-0 text-2xl font-bold text-ui-text">
+            Resultados claros para gerencia, comités y operación
+          </h3>
+          <p class="m-0 text-sm leading-relaxed text-ui-text">
+            Nuestros servicios buscan fortalecer la continuidad operativa con respaldo documental
+            ordenado y acompañamiento técnico verificable.
+          </p>
+        </div>
+
+        <ul class="m-0 grid grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:col-span-7">
+          {
+            servicesPageData.benefits.map((benefit) => (
+              <li class="flex items-start gap-2.5 rounded-corporate border border-ui-border bg-ui-background p-4 text-sm text-ui-text">
+                <Icon name="shield-check" size={18} class="mt-0.5 text-ui-primary" />
+                <span>{benefit}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section
+    id="sectores-relacionados"
+    class="border-b border-ui-border bg-ui-surface py-10 lg:py-12"
+    aria-labelledby="sectores-servicios-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeader
+          headingId="sectores-servicios-heading"
+          eyebrow="Sectores relacionados"
+          title="Aplicamos estas líneas en ocho sectores económicos"
+          description="Consulta cómo combinamos auditorías, consultoría, inspecciones y capacitación según tu rubro."
+        />
+        <Button href="/sectores" variant="secondary" size="md" iconRight="arrow-right">
+          Ver todos los sectores
+        </Button>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          sectors.map((sector) => (
+            <a
+              href={`/sectores#sector-${sector.slug}`}
+              class="flex min-h-control items-center justify-between gap-3 rounded-corporate border border-ui-border bg-ui-background px-4 py-3 text-sm font-semibold text-ui-text no-underline transition-all duration-150 hover:border-ui-primary hover:bg-ui-surface hover:text-ui-primary"
+            >
+              <span class="inline-flex items-center gap-2.5">
+                <Icon name={sector.icon} size={18} class="text-ui-primary" />
+                <span>{sector.title}</span>
+              </span>
+              <Icon name="arrow-right" size={16} class="text-ui-primary" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="portafolio-servicios"
+    class="border-b border-ui-border bg-ui-background py-10 lg:py-12"
+    aria-labelledby="portafolio-servicios-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 sm:px-6">
+      <h2 id="portafolio-servicios-heading" class="sr-only">Portafolio corporativo de servicios</h2>
+      <BrochureBanner />
+    </div>
+  </section>
+
+  <section
+    id="preguntas-frecuentes-servicios"
+    class="border-b border-ui-border bg-ui-surface py-10 lg:py-14"
+    aria-labelledby="faq-servicios-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6">
+      <SectionHeader
+        headingId="faq-servicios-heading"
+        eyebrow="Preguntas frecuentes"
+        title="Dudas comunes sobre nuestras líneas de servicio"
+        description="Aclaramos el alcance, la modalidad de trabajo y la separación de roles en auditorías."
+      />
+      <div class="max-w-4xl">
+        <AccordionFaq items={servicesPageData.faqs} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    tone="light"
+    title="¿Necesitas una propuesta técnica a la medida de tu empresa?"
+    description="Indícanos tu sector económico, número de sedes y el servicio requerido para prepararte una cotización clara y proporcional."
+    emailSubject="Solicitud de cotización desde Catálogo de Servicios — DUALCOM INGENIEROS S.R.L."
+  />
+</BaseLayout>

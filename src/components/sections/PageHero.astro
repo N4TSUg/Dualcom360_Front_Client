@@ -32,18 +32,21 @@ const {
   imageAlt = title,
   headingLevel = 'h1',
 } = Astro.props;
+
+const hasAside = Astro.slots.has('aside');
+const hasVisualColumn = Boolean(image || hasAside);
 ---
 
-<section class="border-b border-ui-border bg-ui-surface py-10 lg:py-14">
+<section class="border-b border-ui-border bg-ui-surface py-8 lg:py-12">
   <div class="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 sm:px-6">
     {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
 
     <div
-      class={image
-        ? 'grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12'
+      class={hasVisualColumn
+        ? 'grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10'
         : 'flex max-w-3xl flex-col gap-5'}
     >
-      <div class={image ? 'flex flex-col gap-5 lg:col-span-7' : 'flex flex-col gap-5'}>
+      <div class={hasVisualColumn ? 'flex flex-col gap-5 lg:col-span-7' : 'flex flex-col gap-5'}>
         {
           eyebrow && (
             <div class="flex items-center gap-2">
@@ -91,7 +94,7 @@ const {
       </div>
 
       {
-        image && (
+        image ? (
           <div class="lg:col-span-5">
             <div class="overflow-hidden rounded-corporate border border-ui-border bg-ui-background">
               <Image
@@ -103,6 +106,12 @@ const {
               />
             </div>
           </div>
+        ) : (
+          hasAside && (
+            <div class="lg:col-span-5">
+              <slot name="aside" />
+            </div>
+          )
         )
       }
     </div>

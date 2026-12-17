@@ -43,10 +43,32 @@ describe('typed content collections integrity', () => {
     expect(filtered.map((item) => item.slug)).toEqual(['pub-1', 'pub-2']);
   });
 
-  it('keeps blog collection free of fictional articles in Stage 3', () => {
+  it('keeps blog collection free of fictional articles while no approved posts exist', () => {
     const blogDir = path.resolve(process.cwd(), 'src/content/blog');
     const mdFiles = fs.readdirSync(blogDir).filter((name) => name.endsWith('.md'));
     expect(mdFiles).toEqual([]);
+  });
+
+  it('marks all 6 services as implemented with rich metadata, FAQs, methodology, and auditor independence', () => {
+    for (const service of services) {
+      expect(service.routeStatus).toBe('implemented');
+      expect(Array.isArray(service.methodologySteps)).toBe(true);
+      expect((service.methodologySteps as unknown[]).length).toBe(4);
+      expect(Array.isArray(service.faqs)).toBe(true);
+      expect((service.faqs as unknown[]).length).toBeGreaterThanOrEqual(2);
+      expect(Array.isArray(service.relatedServiceSlugs)).toBe(true);
+      expect((service.relatedServiceSlugs as unknown[]).length).toBeGreaterThanOrEqual(2);
+    }
+
+    const auditService = services.find((item) => item.slug === 'auditoria-legal-sg-sst-mtpe');
+    expect(auditService).toBeDefined();
+    expect(typeof auditService?.independenceNotice).toBe('string');
+    expect(String(auditService?.independenceNotice).length).toBeGreaterThan(40);
+  });
+
+  it('keeps unapproved portfolio PDF excluded from public/docs until sanitized version is approved', () => {
+    const pdfPath = path.resolve(process.cwd(), 'public/docs/portafolio-dualcom.pdf');
+    expect(fs.existsSync(pdfPath)).toBe(false);
   });
 
   it('contains no unapproved services or prototype markers in content JSON files', () => {

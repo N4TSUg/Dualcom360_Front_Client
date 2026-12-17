@@ -2,29 +2,77 @@
   "slug": "auditoria-legal-sg-sst-mtpe",
   "title": "Auditorías legales del SG-SST con auditor autorizado MTPE",
   "summary": "Evaluación independiente del Sistema de Gestión de Seguridad y Salud en el Trabajo conforme a la Ley N.° 29783, con informe técnico y plan de acción.",
-  "description": "Ejecutamos auditorías periódicas e independientes del Sistema de Gestión de Seguridad y Salud en el Trabajo con auditor autorizado ante el Ministerio de Trabajo y Promoción del Empleo, identificando brechas documentales y operativas con evidencia objetiva.",
+  "description": "Evaluación independiente, imparcial y documentada del Sistema de Gestión de Seguridad y Salud en el Trabajo de tu empresa, ejecutada por un auditor autorizado por el Ministerio de Trabajo y Promoción del Empleo (MTPE).",
   "status": "published",
   "publishedAt": "2026-12-17",
   "order": 1,
   "category": "Normativa MTPE",
   "icon": "clipboard-check",
   "featured": true,
-  "routeStatus": "planned",
+  "routeStatus": "implemented",
   "highlights": [
     "Evaluación documental y verificación en campo",
     "Independencia técnica respecto a servicios de implementación",
     "Informe final y plan de acción priorizado"
   ],
-  "businessNeed": "Verificar de manera objetiva e imparcial el grado de cumplimiento legal y eficacia preventiva del SG-SST antes de fiscalizaciones o renovaciones contractuales.",
+  "businessNeed": "Las organizaciones deben verificar periódicamente si su Sistema de Gestión de Seguridad y Salud en el Trabajo cumple con la legislación peruana vigente y responde de forma efectiva a los riesgos reales de su operación. Esta auditoría detecta brechas documentales y operativas con evidencia objetiva antes de una fiscalización.",
+  "independenceNotice": "Las auditorías legales del SG-SST se ejecutan con independencia técnica respecto a los servicios de implementación o asesoramiento SSOMA, preservando la imparcialidad del auditor autorizado y la validez del informe emitido ante la empresa y la autoridad competente.",
   "scope": [
-    "Revisión de política, reglamento interno, comité o supervisor y registros obligatorios del SG-SST",
-    "Evaluación de matrices IPERC, mapas de riesgos, capacitaciones y organización preventiva",
-    "Inspección en campo de condiciones operativas y entrevistas muestrales"
+    "Revisión integral de política, objetivos, reglamento interno, comité o supervisor y registros obligatorios del SG-SST",
+    "Evaluación de matrices IPERC, mapas de riesgos, capacitaciones y organización preventiva aplicable",
+    "Inspección en campo de condiciones operativas, medios de emergencia y entrevistas muestrales al personal"
+  ],
+  "benefits": [
+    "Cumplimiento objetivo de la obligación legal de auditoría periódica exigida por el marco normativo peruano",
+    "Visibilidad imparcial del nivel real de madurez y cumplimiento del SG-SST por sede o proceso",
+    "Hoja de ruta priorizada para el cierre ordenado de no conformidades y observaciones preventivas"
+  ],
+  "methodologySteps": [
+    {
+      "number": "1",
+      "title": "Planificación y alcance",
+      "description": "Definición de sedes, procesos, criterios legales y cronograma de auditoría."
+    },
+    {
+      "number": "2",
+      "title": "Revisión documental",
+      "description": "Verificación de evidencias, registros obligatorios y trazabilidad del SG-SST."
+    },
+    {
+      "number": "3",
+      "title": "Evaluación en campo",
+      "description": "Recorrido técnico de instalaciones y entrevistas muestrales al personal y comité."
+    },
+    {
+      "number": "4",
+      "title": "Informe y cierre",
+      "description": "Presentación de hallazgos, informe final suscrito y recomendaciones priorizadas."
+    }
   ],
   "deliverables": [
-    "Plan y lista de verificación de auditoría",
-    "Informe de Auditoría Legal del SG-SST suscrito por auditor autorizado",
-    "Matriz de hallazgos y recomendaciones de mejora"
+    "Plan y lista de verificación de auditoría del SG-SST",
+    "Informe final de Auditoría Legal del SG-SST suscrito por auditor autorizado MTPE",
+    "Matriz de hallazgos, observaciones y recomendaciones técnicas de mejora"
+  ],
+  "regulatoryFramework": [
+    "Ley N.° 29783 — Ley de Seguridad y Salud en el Trabajo y sus modificatorias",
+    "D.S. N.° 005-2012-TR — Reglamento de la Ley de Seguridad y Salud en el Trabajo",
+    "D.S. N.° 014-2013-TR — Reglamento del Registro de Auditores autorizados para la evaluación periódica del SG-SST"
+  ],
+  "verifiableSupport": "El servicio se ejecuta con auditor registrado y autorizado ante el MTPE, manteniendo separación funcional frente a proyectos de implementación o consultoría SSOMA. Las credenciales vigentes se ponen a disposición de la empresa durante la evaluación comercial.",
+  "faqs": [
+    {
+      "question": "¿Con qué frecuencia legal debe realizarse la auditoría del SG-SST?",
+      "answer": "Conforme a la normativa peruana vigente, las organizaciones que realizan actividades de alto riesgo deben auditar su SG-SST cada dos años y las demás empresas cada tres años, sin perjuicio de exigencias sectoriales o contractuales adicionales."
+    },
+    {
+      "question": "¿Puede el mismo consultor que implementó el SG-SST realizar la auditoría legal MTPE?",
+      "answer": "No. Para preservar la objetividad e imparcialidad exigida por la norma, la auditoría legal del SG-SST se gestiona de forma independiente respecto a la implementación o asesoramiento continuo."
+    },
+    {
+      "question": "¿Qué información conviene compartir para cotizar esta auditoría?",
+      "answer": "Actividad económica principal, número de sedes a evaluar, cantidad aproximada de trabajadores y si la empresa realiza actividades de alto riesgo."
+    }
   ],
   "relatedSectorSlugs": [
     "mineria",
@@ -36,6 +84,7 @@
     "hoteleria",
     "servicios"
   ],
+  "relatedServiceSlugs": ["sistemas-de-gestion", "inspecciones-preventivas", "consultoria-ssoma"],
   "seo": {
     "title": "Auditorías legales del SG-SST (MTPE) — DUALCOM INGENIEROS S.R.L.",
     "description": "Auditoría legal independiente del Sistema de Gestión de Seguridad y Salud en el Trabajo con auditor autorizado MTPE conforme a la Ley N.° 29783.",

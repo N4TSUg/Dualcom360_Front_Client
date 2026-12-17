@@ -11,6 +11,7 @@ import {
   homeHeroPillars,
 } from '@/data/institutional';
 import PageHero from '@/components/sections/PageHero.astro';
+import BrochureBanner from '@/components/sections/BrochureBanner.astro';
 import MethodologySteps from '@/components/sections/MethodologySteps.astro';
 import CtaBanner from '@/components/sections/CtaBanner.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
@@ -47,9 +48,43 @@ const quoteHref = resolveQuoteActionHref(
     breadcrumbs={breadcrumbs}
     primaryCtaLabel="Solicitar cotización"
     primaryCtaHref={quoteHref}
-    secondaryCtaLabel="Ver respaldo técnico"
-    secondaryCtaHref="#respaldo-tecnico"
-  />
+    secondaryCtaLabel="Ver catálogo de servicios"
+    secondaryCtaHref="/servicios"
+  >
+    <aside
+      slot="aside"
+      class="flex flex-col gap-4 rounded-corporate border-t-4 border-brand-turquoise bg-ui-nav p-6 text-ui-on-nav shadow-sm"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <Badge tone="warning" icon="award">Respaldo técnico</Badge>
+        <span class="text-xs font-semibold text-ui-on-nav/90">DUALCOM 360</span>
+      </div>
+      <p class="m-0 text-lg leading-snug font-bold text-ui-on-nav">
+        Transparencia entre experiencia profesional y alcance institucional.
+      </p>
+      <ul class="m-0 flex flex-col gap-2 border-t border-ui-on-nav/20 p-0 pt-3 text-sm">
+        <li class="flex items-start gap-2">
+          <Icon name="check-circle" size={16} class="mt-0.5 text-brand-turquoise" />
+          <span class="text-ui-on-nav/95">
+            Auditorías legales SG-SST con auditor autorizado ante el MTPE.
+          </span>
+        </li>
+        <li class="flex items-start gap-2">
+          <Icon name="check-circle" size={16} class="mt-0.5 text-brand-turquoise" />
+          <span class="text-ui-on-nav/95">
+            Atención proporcional para MYPE, PYME, colegios y grandes operaciones.
+          </span>
+        </li>
+      </ul>
+      <a
+        href="#portafolio-nosotros"
+        class="inline-flex min-h-control items-center gap-1.5 text-sm font-semibold text-ui-on-nav underline transition-colors duration-150 hover:text-ui-on-nav/80"
+      >
+        <span>Ver o descargar portafolio corporativo</span>
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </aside>
+  </PageHero>
 
   <section
     aria-label="Lema institucional"
@@ -295,6 +330,17 @@ const quoteHref = resolveQuoteActionHref(
         description="Aplicamos una secuencia técnica ordenada en cuatro etapas que garantiza claridad en el alcance y trazabilidad de resultados."
       />
       <MethodologySteps steps={corporateMethodology} />
+    </div>
+  </section>
+
+  <section
+    id="portafolio-nosotros"
+    class="scroll-mt-24 border-b border-ui-border bg-ui-background py-10 lg:py-12"
+    aria-labelledby="portafolio-nosotros-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 sm:px-6">
+      <h2 id="portafolio-nosotros-heading" class="sr-only">Portafolio corporativo institucional</h2>
+      <BrochureBanner />
     </div>
   </section>
 

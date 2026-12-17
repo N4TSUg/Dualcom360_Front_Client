@@ -1,0 +1,206 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+import { buildMailtoUrl } from '@/lib/contact';
+import { filterPublishedAndSort } from '@/lib/content';
+import { buildBreadcrumbJsonLd, type BreadcrumbItem } from '@/lib/seo';
+import PageHero from '@/components/sections/PageHero.astro';
+import BrochureBanner from '@/components/sections/BrochureBanner.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
+import StatusNotice from '@/components/ui/StatusNotice.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+const rawPosts = await getCollection('blog');
+const publishedPosts = filterPublishedAndSort(rawPosts.map((entry) => entry.data));
+const hasPublishedPosts = publishedPosts.length > 0;
+
+const categories = Array.from(new Set(publishedPosts.map((post) => post.category)));
+
+const breadcrumbs: readonly BreadcrumbItem[] = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Blog y recursos técnicos' },
+];
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs, siteConfig.siteUrl);
+
+const dateFormatter = new Intl.DateTimeFormat('es-PE', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const technicalInquiryHref = buildMailtoUrl({
+  email: siteConfig.email,
+  subject: 'Consulta técnica — DUALCOM INGENIEROS S.R.L.',
+});
+---
+
+<BaseLayout
+  title="Blog y Recursos Técnicos — DUALCOM INGENIEROS S.R.L."
+  description="Espacio editorial de DUALCOM INGENIEROS S.R.L. destinado a guías técnicas, criterios de Seguridad y Salud en el Trabajo y novedades corporativas verificadas."
+  pathname="/blog"
+  pageIndexable={hasPublishedPosts}
+  structuredData={breadcrumbJsonLd ? [breadcrumbJsonLd] : []}
+  showDevLogoNote={true}
+>
+  <PageHero
+    eyebrow="DUALCOM INGENIEROS S.R.L. · Recursos técnicos"
+    title="Blog y recursos técnicos"
+    description="Publicaremos guías prácticas de Seguridad y Salud en el Trabajo, criterios de prevención y actualizaciones corporativas revisadas por nuestro equipo técnico."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section
+    id="contenido-editorial"
+    class="border-b border-ui-border bg-ui-background py-10 lg:py-14"
+    aria-labelledby="editorial-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 sm:px-6">
+      {
+        hasPublishedPosts ? (
+          <>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <h2 id="editorial-heading" class="m-0 text-2xl font-bold text-ui-text">
+                Publicaciones técnicas aprobadas
+              </h2>
+              {categories.length > 0 && (
+                <div class="flex flex-wrap items-center gap-2" aria-label="Categorías disponibles">
+                  {categories.map((category) => (
+                    <Badge tone="neutral">{category}</Badge>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {publishedPosts.map((post) => (
+                <article class="flex h-full flex-col justify-between gap-4 rounded-corporate border border-t-4 border-ui-border border-t-brand-turquoise bg-ui-surface p-6 shadow-xs transition-all duration-150 hover:border-ui-primary hover:shadow-md">
+                  <div class="flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-ui-muted">
+                      <Badge tone="primary">{post.category}</Badge>
+                      {post.readingTimeMinutes && (
+                        <span>{post.readingTimeMinutes} min de lectura</span>
+                      )}
+                    </div>
+                    <h3 class="m-0 text-xl leading-snug font-bold text-ui-text">
+                      <a
+                        href={`/blog/${post.slug}`}
+                        class="text-ui-text no-underline transition-colors duration-150 hover:text-ui-primary hover:underline"
+                      >
+                        {post.title}
+                      </a>
+                    </h3>
+                    <p class="m-0 text-sm leading-relaxed text-ui-text">{post.summary}</p>
+                  </div>
+
+                  <footer class="flex items-center justify-between gap-3 border-t border-ui-border pt-3 text-xs text-ui-muted">
+                    {post.publishedAt && (
+                      <time datetime={post.publishedAt}>
+                        {dateFormatter.format(new Date(`${post.publishedAt}T12:00:00Z`))}
+                      </time>
+                    )}
+                    <a
+                      href={`/blog/${post.slug}`}
+                      class="inline-flex min-h-control items-center gap-1.5 text-sm font-semibold text-ui-primary no-underline hover:underline"
+                    >
+                      <span>Leer artículo</span>
+                      <Icon name="arrow-right" size={16} />
+                    </a>
+                  </footer>
+                </article>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div class="flex flex-col gap-6">
+            <h2 id="editorial-heading" class="sr-only">
+              Estado de publicaciones técnicas
+            </h2>
+
+            <StatusNotice
+              variant="info"
+              title="Próximas publicaciones técnicas en revisión editorial"
+            >
+              Actualmente no hay artículos publicados en esta sección. En DUALCOM INGENIEROS S.R.L.
+              incorporaremos únicamente guías y notas técnicas revisadas y aprobadas para difusión
+              pública. Mientras tanto, puedes consultar nuestro portafolio corporativo o explorar
+              nuestras líneas activas de servicio.
+            </StatusNotice>
+
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+              <article class="flex flex-col justify-between gap-4 rounded-corporate border border-ui-border bg-ui-surface p-5 shadow-xs">
+                <div class="space-y-2">
+                  <h3 class="m-0 text-lg font-bold text-ui-text">Catálogo de servicios</h3>
+                  <p class="m-0 text-sm leading-relaxed text-ui-text">
+                    Revisa el alcance, metodología y entregables de nuestras seis líneas técnicas.
+                  </p>
+                </div>
+                <a
+                  href="/servicios"
+                  class="inline-flex min-h-control items-center gap-1.5 text-sm font-semibold text-ui-primary no-underline hover:underline"
+                >
+                  <span>Ir a Servicios</span>
+                  <Icon name="arrow-right" size={16} />
+                </a>
+              </article>
+
+              <article class="flex flex-col justify-between gap-4 rounded-corporate border border-ui-border bg-ui-surface p-5 shadow-xs">
+                <div class="space-y-2">
+                  <h3 class="m-0 text-lg font-bold text-ui-text">DUALCOM TRAINING</h3>
+                  <p class="m-0 text-sm leading-relaxed text-ui-text">
+                    Conoce nuestras cinco líneas de capacitación práctica y entrenamiento in-house.
+                  </p>
+                </div>
+                <a
+                  href="/training"
+                  class="inline-flex min-h-control items-center gap-1.5 text-sm font-semibold text-ui-primary no-underline hover:underline"
+                >
+                  <span>Ir a DUALCOM TRAINING</span>
+                  <Icon name="arrow-right" size={16} />
+                </a>
+              </article>
+
+              <article class="flex flex-col justify-between gap-4 rounded-corporate border border-ui-border bg-ui-surface p-5 shadow-xs">
+                <div class="space-y-2">
+                  <h3 class="m-0 text-lg font-bold text-ui-text">DUALCOM Protege</h3>
+                  <p class="m-0 text-sm leading-relaxed text-ui-text">
+                    Soluciones preventivas claras para MYPE, PYME, comercios e instituciones
+                    educativas.
+                  </p>
+                </div>
+                <a
+                  href="/protege"
+                  class="inline-flex min-h-control items-center gap-1.5 text-sm font-semibold text-ui-primary no-underline hover:underline"
+                >
+                  <span>Ir a DUALCOM Protege</span>
+                  <Icon name="arrow-right" size={16} />
+                </a>
+              </article>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section
+    id="portafolio-recursos"
+    class="border-b border-ui-border bg-ui-surface py-10 lg:py-12"
+    aria-labelledby="portafolio-blog-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 sm:px-6">
+      <h2 id="portafolio-blog-heading" class="sr-only">Portafolio corporativo</h2>
+      <BrochureBanner />
+    </div>
+  </section>
+
+  <CtaBanner
+    tone="light"
+    title="¿Tienes una consulta técnica puntual sobre SST o gestión preventiva?"
+    description="Comunícate directamente con nuestro equipo a través del correo corporativo para recibir orientación."
+    ctaLabel="Enviar consulta técnica"
+    ctaHref={technicalInquiryHref}
+  />
+</BaseLayout>

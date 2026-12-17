@@ -2,13 +2,14 @@ import { describe, expect, it } from 'vitest';
 import {
   buildBreadcrumbJsonLd,
   buildOrganizationJsonLd,
+  buildServiceJsonLd,
   isDemoRouteEnabled,
   resolveCanonicalUrl,
   resolveRobotsDirective,
   resolveSeoDirectives,
   serializeJsonLd,
 } from '@/lib/seo';
-import { createSiteConfig } from '@/config/site';
+import { DEFAULT_BROCHURE_URL, createSiteConfig } from '@/config/site';
 
 describe('seo and siteConfig helpers', () => {
   it('blocks indexing by default in dev/test environments', () => {
@@ -17,6 +18,15 @@ describe('seo and siteConfig helpers', () => {
     expect(config.allowIndexing).toBe(false);
     expect(config.siteUrl).toBeNull();
     expect(config.whatsappNumber).toBeNull();
+    expect(config.brochureUrl).toBe(DEFAULT_BROCHURE_URL);
+
+    const configuredBrochureConfig = createSiteConfig({
+      PUBLIC_BROCHURE_URL: '/docs/portafolio-dualcom.pdf',
+    });
+    expect(configuredBrochureConfig.brochureUrl).toBe('/docs/portafolio-dualcom.pdf');
+
+    const disabledBrochureConfig = createSiteConfig({ PUBLIC_BROCHURE_URL: 'none' });
+    expect(disabledBrochureConfig.brochureUrl).toBeNull();
 
     const seo = resolveSeoDirectives({
       pathname: '/',
@@ -60,6 +70,16 @@ describe('seo and siteConfig helpers', () => {
       'https://www.dualcom.pe',
     );
     expect(crumbs?.['@type']).toBe('BreadcrumbList');
+
+    const serviceLd = buildServiceJsonLd({
+      name: 'Auditorías legales del SG-SST',
+      description: 'Evaluación independiente con auditor autorizado MTPE.',
+      category: 'Auditoría legal MTPE',
+      pathname: '/servicios/auditoria-legal-sg-sst-mtpe',
+      config,
+    });
+    expect(serviceLd['@type']).toBe('Service');
+    expect(serviceLd.url).toBeUndefined();
   });
 
   it('excludes demo route in production or deployment builds even when indexing is disabled', () => {

@@ -1,0 +1,241 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+import { buildMailtoUrl } from '@/lib/contact';
+import { buildBreadcrumbJsonLd, type BreadcrumbItem } from '@/lib/seo';
+import { protegePageData } from '@/data/programs';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+const breadcrumbs: readonly BreadcrumbItem[] = [
+  { label: 'Inicio', href: '/' },
+  { label: 'DUALCOM Protege' },
+];
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs, siteConfig.siteUrl);
+
+const protegeInquiryHref = buildMailtoUrl({
+  email: siteConfig.email,
+  subject: 'Solicitud de asesoría DUALCOM Protege — DUALCOM INGENIEROS S.R.L.',
+  body: 'Estimado equipo de DUALCOM INGENIEROS S.R.L.,\n\nDeseo solicitar orientación sobre el programa DUALCOM Protege.\n\nNombre del negocio o empresa:\nTipo de actividad (comercio, restaurante, hotel, oficina, taller, etc.):\nNúmero aproximado de colaboradores:\nCiudad:\nConsulta principal:',
+});
+
+const escolarInquiryHref = buildMailtoUrl({
+  email: siteConfig.email,
+  subject: 'Solicitud de asesoría DUALCOM Protege Escolar — DUALCOM INGENIEROS S.R.L.',
+  body: 'Estimado equipo de DUALCOM INGENIEROS S.R.L.,\n\nSolicito información sobre DUALCOM Protege Escolar para nuestra institución educativa.\n\nNombre de la institución educativa:\nNivel(es) atendidos:\nNúmero aproximado de aulas o sedes:\nCiudad:\nConsulta principal:',
+});
+---
+
+<BaseLayout
+  title="DUALCOM Protege — Seguridad Práctica para MYPE, PYME y Colegios"
+  description="Programa preventivo claro, cercano y accesible para microempresas, pequeñas y medianas empresas, comercios, restaurantes, hoteles, oficinas, talleres e instituciones educativas con DUALCOM Protege Escolar."
+  pathname="/protege"
+  pageIndexable={true}
+  structuredData={breadcrumbJsonLd ? [breadcrumbJsonLd] : []}
+  showDevLogoNote={true}
+>
+  <PageHero
+    eyebrow="DUALCOM Protege · Programa preventivo cercano"
+    title="Seguridad laboral y prevención a la medida de tu negocio o institución."
+    description="Acompañamos a microempresas, PYMEs, comercios, restaurantes, hoteles, oficinas, talleres y centros educativos con soluciones claras, ordenadas y proporcionadas a su realidad diaria."
+    breadcrumbs={breadcrumbs}
+    primaryCtaLabel="Solicitar asesoría Protege"
+    primaryCtaHref={protegeInquiryHref}
+    secondaryCtaLabel="Conocer Protege Escolar"
+    secondaryCtaHref="#protege-escolar"
+  >
+    <aside
+      slot="aside"
+      class="flex flex-col gap-4 rounded-corporate border border-t-4 border-ui-border border-t-brand-petroleum bg-ui-background p-6 shadow-xs"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <Badge tone="primary" icon="shield-check">Sin burocracia innecesaria</Badge>
+      </div>
+      <h2 class="m-0 text-xl font-bold text-ui-text">
+        Prevención práctica para trabajar con tranquilidad
+      </h2>
+      <p class="m-0 text-sm leading-relaxed text-ui-text">
+        Traducimos las exigencias de Seguridad y Salud en el Trabajo en pasos claros, aplicables y
+        sostenibles para proteger a tu equipo, tus clientes y la continuidad de tu negocio.
+      </p>
+      <div class="grid grid-cols-1 gap-2.5 border-t border-ui-border pt-3 sm:grid-cols-2">
+        <div class="flex items-center gap-2 text-xs font-semibold text-ui-text">
+          <Icon name="check-circle" size={16} class="text-ui-primary" />
+          <span>Diagnóstico claro en sede</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold text-ui-text">
+          <Icon name="check-circle" size={16} class="text-ui-primary" />
+          <span>Acompañamiento directo</span>
+        </div>
+      </div>
+    </aside>
+  </PageHero>
+
+  <section
+    id="pilares-protege"
+    class="border-b border-ui-border bg-ui-background py-10 lg:py-14"
+    aria-labelledby="pilares-protege-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 sm:px-6">
+      <SectionHeader
+        headingId="pilares-protege-heading"
+        eyebrow="Por qué elegir DUALCOM Protege"
+        title="Tres pilares pensados para la realidad de las MYPE y PYME"
+      />
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {
+          protegePageData.pillars.map((pillar) => (
+            <article class="flex h-full flex-col gap-3 rounded-corporate border border-t-4 border-ui-border border-t-brand-turquoise bg-ui-surface p-6 shadow-xs">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-corporate bg-ui-nav text-brand-turquoise">
+                <Icon name={pillar.icon} size={22} />
+              </span>
+              <h3 class="m-0 text-lg font-bold text-ui-text">{pillar.title}</h3>
+              <p class="m-0 text-sm leading-relaxed text-ui-text">{pillar.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="a-quien-esta-dirigido"
+    class="border-b border-ui-border bg-ui-surface py-10 lg:py-14"
+    aria-labelledby="negocios-protege-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 sm:px-6">
+      <SectionHeader
+        headingId="negocios-protege-heading"
+        eyebrow="Negocios y organizaciones atendidas"
+        title="Soluciones adaptadas a cada tipo de establecimiento"
+        description="Adecuamos las inspecciones, documentos y capacitaciones al ritmo real de tu actividad."
+      />
+
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          protegePageData.businessTypes.map((business) => (
+            <article class="flex h-full flex-col gap-3 rounded-corporate border border-ui-border bg-ui-background p-5 shadow-xs transition-all duration-150 hover:border-ui-primary hover:shadow-md">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-corporate border border-ui-border bg-ui-surface text-ui-primary">
+                <Icon name={business.icon} size={20} />
+              </span>
+              <h3 class="m-0 text-base font-bold text-ui-text">{business.title}</h3>
+              <p class="m-0 text-sm leading-relaxed text-ui-text">{business.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="que-incluye-protege"
+    class="border-b border-ui-border bg-ui-background py-10 lg:py-14"
+    aria-labelledby="soluciones-protege-heading"
+  >
+    <div
+      class="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12"
+    >
+      <div class="flex flex-col gap-4 lg:col-span-5">
+        <SectionHeader
+          headingId="soluciones-protege-heading"
+          eyebrow="Acompañamiento práctico"
+          title="Cómo ayudamos a proteger tu negocio paso a paso"
+          description="Evaluamos lo que realmente requiere tu establecimiento para evitar gastos innecesarios y priorizar lo importante."
+        />
+        <div class="flex flex-wrap gap-3 pt-1">
+          <Button href={protegeInquiryHref} variant="primary" size="md" iconRight="arrow-right">
+            Solicitar orientación inicial
+          </Button>
+          <Button href="/servicios" variant="secondary" size="md"> Ver catálogo completo </Button>
+        </div>
+      </div>
+
+      <ul class="m-0 grid grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:col-span-7">
+        {
+          protegePageData.solutions.map((solution, index) => (
+            <li class="flex flex-col gap-2.5 rounded-corporate border border-ui-border bg-ui-surface p-5 shadow-xs">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ui-primary text-xs font-bold text-ui-on-primary">
+                {index + 1}
+              </span>
+              <p class="m-0 text-sm leading-relaxed text-ui-text">{solution}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section
+    id="protege-escolar"
+    class="scroll-mt-24 border-b border-ui-border bg-ui-surface py-10 lg:py-16"
+    aria-labelledby="protege-escolar-heading"
+  >
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+      <div
+        class="grid grid-cols-1 items-center gap-8 rounded-corporate border-t-4 border-brand-yellow bg-ui-nav p-6 text-ui-on-nav shadow-sm sm:p-8 lg:grid-cols-12 lg:p-10"
+      >
+        <div class="flex flex-col gap-4 lg:col-span-6">
+          <div class="flex items-center gap-2">
+            <Badge tone="warning" icon="graduation">{protegePageData.escolar.eyebrow}</Badge>
+          </div>
+
+          <h2
+            id="protege-escolar-heading"
+            class="m-0 text-2xl font-bold text-ui-on-nav sm:text-3xl"
+          >
+            {protegePageData.escolar.title}
+          </h2>
+
+          <p class="m-0 text-base leading-relaxed text-ui-on-nav/90">
+            {protegePageData.escolar.description}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <Button href={escolarInquiryHref} variant="cta" size="lg" iconRight="arrow-right">
+              Solicitar asesoría para colegios
+            </Button>
+            <a
+              href="/sectores#sector-educacion"
+              class="inline-flex min-h-control items-center gap-1.5 rounded-corporate border border-ui-on-nav/35 px-4 text-sm font-semibold text-ui-on-nav no-underline transition-colors duration-150 hover:bg-ui-primary-hover"
+            >
+              <span>Ver enfoque en Educación</span>
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-corporate border border-ui-on-nav/20 bg-ui-on-nav/5 p-5 sm:p-6">
+            <p class="m-0 mb-4 text-sm font-bold text-ui-on-nav">
+              Enfoque integral para la comunidad educativa
+            </p>
+            <ul class="m-0 flex flex-col gap-3 p-0 text-sm leading-relaxed text-ui-on-nav/95">
+              {
+                protegePageData.escolar.highlights.map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <Icon name="check-circle" size={18} class="mt-0.5 text-brand-turquoise" />
+                    <span>{item}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    tone="light"
+    title="Protege a tu equipo y a tus clientes con asesoría a tu medida"
+    description="Escríbenos contándonos el rubro de tu negocio o institución educativa y te responderemos con una propuesta clara y proporcional."
+    ctaLabel="Solicitar asesoría DUALCOM Protege"
+    emailSubject="Solicitud de asesoría DUALCOM Protege — DUALCOM INGENIEROS S.R.L."
+  />
+</BaseLayout>
