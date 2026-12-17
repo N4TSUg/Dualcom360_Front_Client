@@ -7,6 +7,7 @@ dist/
 .output/
 
 # Reportes de pruebas, cobertura y evidencias locales
+.vitest/
 test-results/
 playwright-report/
 blob-report/
