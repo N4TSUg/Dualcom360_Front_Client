@@ -1,0 +1,60 @@
+---
+import { siteConfig } from '@/config/site';
+import { buildOrganizationJsonLd, resolveSeoDirectives, serializeJsonLd } from '@/lib/seo';
+
+export interface Props {
+  title: string;
+  description: string;
+  pathname: string;
+  pageIndexable?: boolean;
+  ogType?: 'website' | 'article';
+  structuredData?: readonly Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  pathname,
+  pageIndexable = true,
+  ogType = 'website',
+  structuredData = [],
+} = Astro.props;
+
+const seo = resolveSeoDirectives({
+  pathname,
+  siteUrl: siteConfig.siteUrl,
+  allowIndexing: siteConfig.allowIndexing,
+  pageIndexable,
+});
+
+const jsonLdEntries: Record<string, unknown>[] = [
+  buildOrganizationJsonLd(siteConfig),
+  ...structuredData,
+];
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={seo.robotsContent} />
+{seo.canonicalUrl && <link rel="canonical" href={seo.canonicalUrl} />}
+<meta name="theme-color" content="#004E62" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+<meta property="og:locale" content="es_PE" />
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={siteConfig.legalName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{seo.canonicalUrl && <meta property="og:url" content={seo.canonicalUrl} />}
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+
+{
+  jsonLdEntries.map((entry) => (
+    <script is:inline type="application/ld+json" set:html={serializeJsonLd(entry)} />
+  ))
+}

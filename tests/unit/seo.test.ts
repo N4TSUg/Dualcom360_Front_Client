@@ -1,0 +1,71 @@
+import { describe, expect, it } from 'vitest';
+import {
+  buildBreadcrumbJsonLd,
+  buildOrganizationJsonLd,
+  isDemoRouteEnabled,
+  resolveCanonicalUrl,
+  resolveRobotsDirective,
+  resolveSeoDirectives,
+  serializeJsonLd,
+} from '@/lib/seo';
+import { createSiteConfig } from '@/config/site';
+
+describe('seo and siteConfig helpers', () => {
+  it('blocks indexing by default in dev/test environments', () => {
+    const config = createSiteConfig({});
+    expect(config.email).toBe('dualcomsrl@gmail.com');
+    expect(config.allowIndexing).toBe(false);
+    expect(config.siteUrl).toBeNull();
+    expect(config.whatsappNumber).toBeNull();
+
+    const seo = resolveSeoDirectives({
+      pathname: '/',
+      siteUrl: config.siteUrl,
+      allowIndexing: config.allowIndexing,
+    });
+    expect(seo.canonicalUrl).toBeNull();
+    expect(seo.robotsContent).toBe('noindex, nofollow');
+  });
+
+  it('enables canonical and index, follow only when both siteUrl and allowIndexing are enabled and page is indexable', () => {
+    expect(resolveCanonicalUrl('/servicios', 'https://www.dualcom.pe')).toBe(
+      'https://www.dualcom.pe/servicios',
+    );
+    expect(resolveRobotsDirective(true, true)).toBe('index, follow');
+    expect(resolveRobotsDirective(true, false)).toBe('noindex, nofollow');
+    expect(resolveRobotsDirective(false, true)).toBe('noindex, nofollow');
+  });
+
+  it('serializes JSON-LD safely by escaping script-breaking characters', () => {
+    const raw = serializeJsonLd({
+      name: 'DUALCOM </script><script>alert(1)</script> & Co',
+    });
+    expect(raw).not.toContain('</script>');
+    expect(raw).not.toContain('<script>');
+    expect(raw).toContain('\\u003c/script\\u003e');
+    expect(raw).toContain('\\u0026');
+  });
+
+  it('builds organization and breadcrumb JSON-LD without unconfirmed data', () => {
+    const config = createSiteConfig({});
+    const org = buildOrganizationJsonLd(config);
+    expect(org.name).toBe('DUALCOM INGENIEROS S.R.L.');
+    expect(org.email).toBe('dualcomsrl@gmail.com');
+    expect(org.url).toBeUndefined();
+    expect(org.sameAs).toBeUndefined();
+
+    expect(buildBreadcrumbJsonLd([{ label: 'Inicio', href: '/' }], null)).toBeNull();
+    const crumbs = buildBreadcrumbJsonLd(
+      [{ label: 'Inicio', href: '/' }, { label: 'Servicios' }],
+      'https://www.dualcom.pe',
+    );
+    expect(crumbs?.['@type']).toBe('BreadcrumbList');
+  });
+
+  it('excludes demo route in production builds', () => {
+    expect(isDemoRouteEnabled({})).toBe(true);
+    expect(isDemoRouteEnabled({ PUBLIC_ALLOW_INDEXING: 'false' })).toBe(true);
+    expect(isDemoRouteEnabled({ PUBLIC_ALLOW_INDEXING: 'true' })).toBe(false);
+    expect(isDemoRouteEnabled({ PUBLIC_DISABLE_DEMO: 'true' })).toBe(false);
+  });
+});

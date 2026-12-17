@@ -1,0 +1,54 @@
+---
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  headingId?: string;
+  align?: 'left' | 'center';
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  headingId,
+  align = 'left',
+  tone = 'light',
+  class: className = '',
+} = Astro.props;
+
+const alignClasses =
+  align === 'center' ? 'mx-auto text-center items-center' : 'items-start text-left';
+const titleColor = tone === 'dark' ? 'text-ui-on-nav' : 'text-ui-text';
+const eyebrowColor = tone === 'dark' ? 'text-ui-on-nav' : 'text-ui-primary';
+const descriptionColor = tone === 'dark' ? 'text-ui-on-nav/90' : 'text-ui-text';
+---
+
+<header class={`flex max-w-3xl flex-col gap-3 ${alignClasses} ${className}`.trim()}>
+  {
+    eyebrow && (
+      <div class="flex items-center gap-2">
+        <span
+          class="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-brand-yellow"
+          aria-hidden="true"
+        />
+        <p class={`m-0 text-sm font-semibold ${eyebrowColor}`}>{eyebrow}</p>
+      </div>
+    )
+  }
+  <h2
+    id={headingId}
+    class={`m-0 text-2xl font-bold tracking-tight text-balance sm:text-3xl ${titleColor}`}
+  >
+    {title}
+  </h2>
+  {
+    description && (
+      <p class={`m-0 max-w-prose text-base leading-relaxed text-pretty ${descriptionColor}`}>
+        {description}
+      </p>
+    )
+  }
+</header>

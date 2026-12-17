@@ -1,0 +1,144 @@
+---
+import { resolveQuoteActionHref } from '@/config/navigation';
+import { siteConfig } from '@/config/site';
+import { buildMailtoUrl, buildWhatsAppUrl } from '@/lib/contact';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+export interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  tone?: 'light' | 'dark';
+  emailSubject?: string;
+}
+
+const {
+  eyebrow = 'Atención comercial directa',
+  title = 'Fortalece la seguridad y la gestión de tu empresa.',
+  description = 'Comunícate directamente con nuestro equipo técnico y comercial para recibir una cotización acorde al sector, sede y alcance de tu organización.',
+  tone = 'light',
+  emailSubject = 'Solicitud de cotización — DUALCOM INGENIEROS S.R.L.',
+} = Astro.props;
+
+const mailtoHref = buildMailtoUrl({
+  email: siteConfig.email,
+  subject: emailSubject,
+});
+
+const quoteHref = resolveQuoteActionHref(mailtoHref);
+const whatsappHref = buildWhatsAppUrl(
+  siteConfig.whatsappNumber,
+  'Hola equipo de DUALCOM INGENIEROS S.R.L., deseo solicitar información y cotización.',
+);
+---
+
+<section
+  class={tone === 'dark'
+    ? 'bg-ui-nav py-12 text-ui-on-nav lg:py-16'
+    : 'border-t border-ui-border bg-ui-surface py-12 lg:py-16'}
+>
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+    <div
+      class={tone === 'dark'
+        ? 'grid grid-cols-1 items-center gap-8 lg:grid-cols-12'
+        : 'grid grid-cols-1 items-center gap-8 rounded-corporate border border-ui-border bg-ui-background p-6 sm:p-8 lg:grid-cols-12 lg:p-10'}
+    >
+      <div class="flex flex-col gap-4 lg:col-span-7">
+        <div class="flex items-center gap-2">
+          <span
+            class="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-brand-yellow"
+            aria-hidden="true"></span>
+          <p
+            class={tone === 'dark'
+              ? 'm-0 text-sm font-semibold text-ui-on-nav'
+              : 'm-0 text-sm font-semibold text-ui-primary'}
+          >
+            {eyebrow}
+          </p>
+        </div>
+
+        <h2
+          class={tone === 'dark'
+            ? 'm-0 text-2xl font-bold tracking-tight text-balance text-ui-on-nav sm:text-3xl'
+            : 'm-0 text-2xl font-bold tracking-tight text-balance text-ui-text sm:text-3xl'}
+        >
+          {title}
+        </h2>
+
+        <p
+          class={tone === 'dark'
+            ? 'm-0 max-w-prose text-base leading-relaxed text-pretty text-ui-on-nav/90'
+            : 'm-0 max-w-prose text-base leading-relaxed text-pretty text-ui-text'}
+        >
+          {description}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <Button href={quoteHref} variant="cta" size="lg" iconRight="arrow-right">
+            Solicitar cotización
+          </Button>
+          {
+            whatsappHref ? (
+              <Button
+                href={whatsappHref}
+                variant={tone === 'dark' ? 'outline-light' : 'primary'}
+                size="lg"
+                iconLeft="message-circle"
+                external
+              >
+                Escribir por WhatsApp
+              </Button>
+            ) : (
+              <Button
+                href={mailtoHref}
+                variant={tone === 'dark' ? 'outline-light' : 'primary'}
+                size="lg"
+                iconLeft="mail"
+              >
+                Escribir por correo
+              </Button>
+            )
+          }
+        </div>
+      </div>
+
+      <aside
+        aria-label="Canales corporativos de contacto"
+        class="flex flex-col gap-4 rounded-corporate border border-ui-border bg-ui-surface p-6 text-ui-text lg:col-span-5"
+      >
+        <h3 class="m-0 text-lg font-bold text-ui-text">Canales corporativos de contacto</h3>
+        <ul class="m-0 flex flex-col gap-3 p-0 text-sm text-ui-text">
+          <li class="flex items-start gap-3">
+            <Icon name="mail" size={18} class="mt-0.5 text-ui-primary" />
+            <a
+              href={mailtoHref}
+              class="font-semibold break-all text-ui-primary underline-offset-4 hover:text-ui-primary-hover hover:underline"
+            >
+              {siteConfig.email}
+            </a>
+          </li>
+          {
+            whatsappHref && (
+              <li class="flex items-start gap-3">
+                <Icon name="message-circle" size={18} class="mt-0.5 text-ui-primary" />
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-semibold text-ui-primary underline-offset-4 hover:text-ui-primary-hover hover:underline"
+                >
+                  Atención directa por WhatsApp corporativo
+                </a>
+              </li>
+            )
+          }
+          <li class="flex items-start gap-3">
+            <Icon name="clipboard-check" size={18} class="mt-0.5 text-ui-primary" />
+            <span>Evaluación técnico-comercial directa según sector, sede y alcance.</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>

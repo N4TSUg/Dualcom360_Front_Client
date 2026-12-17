@@ -1,0 +1,197 @@
+---
+import { headerNavigationItems, isRouteActive, resolveQuoteActionHref } from '@/config/navigation';
+import { siteConfig } from '@/config/site';
+import { buildMailtoUrl } from '@/lib/contact';
+import BrandLogo from '@/components/ui/BrandLogo.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+export interface Props {
+  currentPath: string;
+  showDevLogoNote?: boolean;
+}
+
+const { currentPath, showDevLogoNote = false } = Astro.props;
+
+const quoteHref = resolveQuoteActionHref(
+  buildMailtoUrl({
+    email: siteConfig.email,
+    subject: 'Solicitud de cotización — DUALCOM INGENIEROS S.R.L.',
+  }),
+);
+---
+
+<header class="sticky top-0 z-40 border-b-4 border-brand-turquoise bg-ui-nav text-ui-on-nav">
+  <div
+    class="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:gap-4 sm:px-6"
+  >
+    <a
+      href="/"
+      class="inline-flex min-h-control min-w-0 items-center rounded-corporate py-1 no-underline lg:shrink-0"
+      aria-label={`${siteConfig.legalName} — Ir al inicio`}
+    >
+      <BrandLogo tone="dark" size="sm" showDevNote={showDevLogoNote} />
+    </a>
+
+    <nav aria-label="Navegación principal" class="hidden items-center gap-1 lg:flex">
+      <ul class="flex flex-wrap items-center gap-1">
+        {
+          headerNavigationItems.map((item) => {
+            const active = isRouteActive(currentPath, item.href);
+            return (
+              <li>
+                {item.status === 'implemented' ? (
+                  <a
+                    href={item.href}
+                    aria-current={active ? 'page' : undefined}
+                    class={
+                      active
+                        ? 'inline-flex min-h-control items-center border-b-2 border-brand-yellow px-2.5 text-sm font-semibold whitespace-nowrap text-ui-on-nav no-underline'
+                        : 'inline-flex min-h-control items-center rounded-corporate px-2.5 text-sm font-semibold whitespace-nowrap text-ui-on-nav no-underline transition-colors duration-150 hover:bg-ui-primary-hover'
+                    }
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <span
+                    aria-disabled="true"
+                    class="inline-flex min-h-control cursor-default items-center px-2.5 text-sm font-medium whitespace-nowrap text-ui-on-nav/80"
+                  >
+                    {item.label}
+                  </span>
+                )}
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="hidden shrink-0 lg:block">
+      <Button href={quoteHref} variant="cta" size="sm" class="whitespace-nowrap">
+        Solicitar cotización
+      </Button>
+    </div>
+
+    <div class="flex items-center gap-2 lg:hidden">
+      <Button href={quoteHref} variant="cta" size="sm" class="whitespace-nowrap"> Cotizar </Button>
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Abrir menú de navegación"
+        class="inline-flex min-h-control min-w-control cursor-pointer items-center justify-center rounded-corporate border border-ui-on-nav/40 bg-ui-nav text-ui-on-nav transition-colors duration-150 hover:bg-ui-primary-hover"
+      >
+        <span data-menu-icon-open>
+          <Icon name="menu" size={22} />
+        </span>
+        <span data-menu-icon-close hidden>
+          <Icon name="close" size={22} />
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-nav-drawer"
+    aria-label="Navegación móvil"
+    hidden
+    class="border-t border-ui-on-nav/20 bg-ui-nav px-4 py-4 sm:px-6 lg:hidden"
+  >
+    <ul class="flex flex-col gap-1">
+      {
+        headerNavigationItems.map((item) => {
+          const active = isRouteActive(currentPath, item.href);
+          return (
+            <li>
+              {item.status === 'implemented' ? (
+                <a
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  data-mobile-nav-link
+                  class={
+                    active
+                      ? 'flex min-h-control items-center rounded-corporate border-l-4 border-brand-yellow bg-ui-primary-hover px-3 text-base font-semibold text-ui-on-nav no-underline'
+                      : 'flex min-h-control items-center rounded-corporate px-3 text-base font-semibold text-ui-on-nav no-underline transition-colors duration-150 hover:bg-ui-primary-hover'
+                  }
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  class="flex min-h-control items-center px-3 text-base font-medium text-ui-on-nav/80"
+                >
+                  {item.label}
+                </span>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+    <div class="mt-4 border-t border-ui-on-nav/20 pt-4">
+      <Button href={quoteHref} variant="cta" size="md" fullWidth> Solicitar cotización </Button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggleButton = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+
+  if (toggleButton instanceof HTMLButtonElement && drawer instanceof HTMLElement) {
+    const openIcon = toggleButton.querySelector('[data-menu-icon-open]');
+    const closeIcon = toggleButton.querySelector('[data-menu-icon-close]');
+
+    const setMenuOpen = (isOpen: boolean, restoreFocus = false) => {
+      toggleButton.setAttribute('aria-expanded', String(isOpen));
+      toggleButton.setAttribute(
+        'aria-label',
+        isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación',
+      );
+      drawer.hidden = !isOpen;
+
+      if (openIcon instanceof HTMLElement) {
+        openIcon.hidden = isOpen;
+      }
+      if (closeIcon instanceof HTMLElement) {
+        closeIcon.hidden = !isOpen;
+      }
+
+      if (isOpen) {
+        const firstFocusable = drawer.querySelector<HTMLElement>('a[href], button:not([disabled])');
+        firstFocusable?.focus();
+      } else if (restoreFocus) {
+        toggleButton.focus();
+      }
+    };
+
+    toggleButton.addEventListener('click', () => {
+      const currentlyOpen = toggleButton.getAttribute('aria-expanded') === 'true';
+      setMenuOpen(!currentlyOpen, false);
+    });
+
+    document.addEventListener('keydown', (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && toggleButton.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false, true);
+      }
+    });
+
+    drawer.querySelectorAll('a[href]').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (toggleButton.getAttribute('aria-expanded') === 'true') {
+          setMenuOpen(false, false);
+        }
+      });
+    });
+
+    const desktopMediaQuery = window.matchMedia('(min-width: 1024px)');
+    desktopMediaQuery.addEventListener('change', (event: MediaQueryListEvent) => {
+      if (event.matches && toggleButton.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false, false);
+      }
+    });
+  }
+</script>

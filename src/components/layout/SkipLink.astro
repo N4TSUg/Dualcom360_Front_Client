@@ -1,0 +1,15 @@
+---
+export interface Props {
+  targetId?: string;
+  label?: string;
+}
+
+const { targetId = 'main-content', label = 'Saltar al contenido principal' } = Astro.props;
+---
+
+<a
+  href={`#${targetId}`}
+  class="fixed top-2 left-2 z-50 inline-flex min-h-control -translate-y-40 items-center rounded-corporate bg-ui-nav px-4 py-2 text-sm font-semibold text-ui-on-nav no-underline transition-transform duration-150 focus-visible:translate-y-0"
+>
+  {label}
+</a>

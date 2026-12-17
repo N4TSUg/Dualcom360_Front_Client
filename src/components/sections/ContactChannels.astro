@@ -1,0 +1,103 @@
+---
+import { siteConfig } from '@/config/site';
+import { buildMailtoUrl, buildWhatsAppUrl } from '@/lib/contact';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import StatusNotice from '@/components/ui/StatusNotice.astro';
+
+export interface Props {
+  emailSubject?: string;
+  whatsappMessage?: string;
+}
+
+const {
+  emailSubject = 'Solicitud de cotización — DUALCOM INGENIEROS S.R.L.',
+  whatsappMessage = 'Hola equipo de DUALCOM INGENIEROS S.R.L., deseo realizar una consulta comercial.',
+} = Astro.props;
+
+const mailtoHref = buildMailtoUrl({
+  email: siteConfig.email,
+  subject: emailSubject,
+});
+
+const whatsappHref = buildWhatsAppUrl(siteConfig.whatsappNumber, whatsappMessage);
+---
+
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+  <article
+    class="flex flex-col justify-between gap-5 rounded-corporate border border-ui-border bg-ui-surface p-6 sm:p-8"
+  >
+    <div class="flex flex-col gap-4">
+      <div
+        class="flex h-12 w-12 items-center justify-center rounded-corporate border border-ui-border bg-ui-background text-ui-primary"
+      >
+        <Icon name="mail" size={24} />
+      </div>
+      <h3 class="m-0 text-xl font-bold text-ui-text">Correo corporativo directo</h3>
+      <p class="m-0 text-base leading-relaxed text-ui-text">
+        Envíanos tu requerimiento comercial, solicitud de auditoría SG-SST, consultoría SSOMA,
+        capacitación técnica o programa DUALCOM Protege directamente a nuestra bandeja oficial.
+      </p>
+      <div
+        class="rounded-corporate border border-ui-border bg-ui-background px-4 py-3 font-mono text-sm font-semibold break-all text-ui-text"
+      >
+        {siteConfig.email}
+      </div>
+    </div>
+
+    <div>
+      <Button href={mailtoHref} variant="cta" size="lg" iconLeft="mail">
+        Enviar solicitud por correo
+      </Button>
+    </div>
+  </article>
+
+  <article
+    id="canal-whatsapp"
+    class="flex flex-col justify-between gap-5 rounded-corporate border border-ui-border bg-ui-surface p-6 sm:p-8"
+  >
+    <div class="flex flex-col gap-4">
+      <div
+        class="flex h-12 w-12 items-center justify-center rounded-corporate border border-ui-border bg-ui-background text-ui-primary"
+      >
+        <Icon name="message-circle" size={24} />
+      </div>
+      <h3 class="m-0 text-xl font-bold text-ui-text">Canal directo por WhatsApp</h3>
+      <p class="m-0 text-base leading-relaxed text-ui-text">
+        Mensajería directa para coordinar alcances, resolver consultas técnicas iniciales y agilizar
+        propuestas empresariales.
+      </p>
+
+      {
+        !whatsappHref && (
+          <StatusNotice variant="info" title="Atención disponible por correo corporativo">
+            <p class="m-0">
+              Mientras se habilita la línea oficial de WhatsApp, atendemos todas las solicitudes de
+              forma directa en <strong>{siteConfig.email}</strong>.
+            </p>
+          </StatusNotice>
+        )
+      }
+    </div>
+
+    <div>
+      {
+        whatsappHref ? (
+          <Button
+            href={whatsappHref}
+            variant="primary"
+            size="lg"
+            iconLeft="message-circle"
+            external
+          >
+            Escribir por WhatsApp
+          </Button>
+        ) : (
+          <Button href={mailtoHref} variant="primary" size="lg" iconLeft="mail">
+            Coordinar por correo corporativo
+          </Button>
+        )
+      }
+    </div>
+  </article>
+</div>

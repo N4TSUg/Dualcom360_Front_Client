@@ -1,0 +1,201 @@
+---
+import { getFooterRoutes } from '@/config/navigation';
+import { siteConfig } from '@/config/site';
+import { buildMailtoUrl, isApprovedBrochurePath } from '@/lib/contact';
+import BrandLogo from '@/components/ui/BrandLogo.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+export interface Props {
+  showDevLogoNote?: boolean;
+}
+
+const { showDevLogoNote = false } = Astro.props;
+
+const quickLinks = getFooterRoutes('quickLinks');
+const serviceLinks = getFooterRoutes('servicesLines');
+const contactLinks = getFooterRoutes('contactResources');
+
+const mailtoHref = buildMailtoUrl({
+  email: siteConfig.email,
+  subject: 'Consulta corporativa — DUALCOM INGENIEROS S.R.L.',
+});
+
+const brochureAvailable = isApprovedBrochurePath(siteConfig.brochureUrl);
+const brochureFallbackHref = buildMailtoUrl({
+  email: siteConfig.email,
+  subject: 'Solicitud de portafolio corporativo — DUALCOM INGENIEROS S.R.L.',
+});
+
+const activeSocials = [
+  { label: 'LinkedIn', href: siteConfig.social.linkedin },
+  { label: 'Facebook', href: siteConfig.social.facebook },
+  { label: 'Instagram', href: siteConfig.social.instagram },
+  { label: 'YouTube', href: siteConfig.social.youtube },
+].filter((item): item is { label: string; href: string } => Boolean(item.href));
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t-4 border-brand-turquoise bg-ui-nav text-ui-on-nav">
+  <div class="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 py-12 sm:px-6">
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-12">
+      <div class="flex flex-col gap-4 lg:col-span-4">
+        <a
+          href="/"
+          class="inline-flex min-h-control items-center self-start rounded-corporate no-underline"
+          aria-label={`${siteConfig.legalName} — Inicio`}
+        >
+          <BrandLogo tone="dark" size="md" showDevNote={showDevLogoNote} />
+        </a>
+        <p class="max-w-prose text-sm leading-relaxed text-ui-on-nav/90">
+          Empresa peruana de ingeniería, seguridad y salud en el trabajo, consultoría empresarial y
+          capacitación especializada.
+        </p>
+        <p class="text-sm font-semibold text-ui-on-nav">
+          Gestión que construye · Experiencia que respalda · Capacitación que transforma
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3 lg:col-span-2">
+        <h2 class="text-base font-bold text-ui-on-nav">Enlaces rápidos</h2>
+        <ul class="flex flex-col gap-1 text-sm">
+          {
+            quickLinks.map((item) => (
+              <li>
+                {item.status === 'implemented' ? (
+                  <a
+                    href={item.href}
+                    class="inline-flex min-h-control items-center text-ui-on-nav underline-offset-4 hover:underline"
+                  >
+                    {item.footerLabel ?? item.label}
+                  </a>
+                ) : (
+                  <span
+                    aria-disabled="true"
+                    class="inline-flex min-h-control items-center text-ui-on-nav/80"
+                  >
+                    {item.footerLabel ?? item.label}
+                  </span>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-3 lg:col-span-3">
+        <h2 class="text-base font-bold text-ui-on-nav">Servicios y líneas</h2>
+        <ul class="flex flex-col gap-1 text-sm">
+          {
+            serviceLinks.map((item) => (
+              <li>
+                {item.status === 'implemented' ? (
+                  <a
+                    href={item.href}
+                    class="inline-flex min-h-control items-center text-ui-on-nav underline-offset-4 hover:underline"
+                  >
+                    {item.footerLabel ?? item.label}
+                  </a>
+                ) : (
+                  <span
+                    aria-disabled="true"
+                    class="inline-flex min-h-control items-center text-ui-on-nav/80"
+                  >
+                    {item.footerLabel ?? item.label}
+                  </span>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-3 lg:col-span-3">
+        <h2 class="text-base font-bold text-ui-on-nav">Contacto y recursos</h2>
+        <ul class="flex flex-col gap-1 text-sm">
+          <li>
+            <a
+              href={mailtoHref}
+              class="inline-flex min-h-control items-center gap-2 break-all text-ui-on-nav underline-offset-4 hover:underline"
+            >
+              <Icon name="mail" size={16} class="text-brand-turquoise" />
+              <span>{siteConfig.email}</span>
+            </a>
+          </li>
+          <li>
+            {
+              brochureAvailable && siteConfig.brochureUrl ? (
+                <a
+                  href={siteConfig.brochureUrl}
+                  download
+                  class="inline-flex min-h-control items-center gap-2 text-ui-on-nav underline-offset-4 hover:underline"
+                >
+                  <Icon name="download" size={16} class="text-brand-turquoise" />
+                  <span>Portafolio corporativo (PDF)</span>
+                </a>
+              ) : (
+                <a
+                  href={brochureFallbackHref}
+                  class="inline-flex min-h-control items-center gap-2 text-ui-on-nav underline-offset-4 hover:underline"
+                >
+                  <Icon name="file-text" size={16} class="text-brand-turquoise" />
+                  <span>Solicitar portafolio corporativo</span>
+                </a>
+              )
+            }
+          </li>
+          {
+            contactLinks.map((item) => (
+              <li>
+                {item.status === 'implemented' ? (
+                  <a
+                    href={item.href}
+                    class="inline-flex min-h-control items-center text-ui-on-nav underline-offset-4 hover:underline"
+                  >
+                    {item.footerLabel ?? item.label}
+                  </a>
+                ) : (
+                  <span
+                    aria-disabled="true"
+                    class="inline-flex min-h-control items-center text-ui-on-nav/80"
+                  >
+                    {item.footerLabel ?? item.label}
+                  </span>
+                )}
+              </li>
+            ))
+          }
+          {
+            activeSocials.length > 0 && (
+              <li class="pt-2">
+                <div class="flex flex-wrap items-center gap-3">
+                  {activeSocials.map((social) => (
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-control items-center gap-1 text-ui-on-nav underline-offset-4 hover:underline"
+                    >
+                      <span>{social.label}</span>
+                      <Icon name="external-link" size={14} />
+                    </a>
+                  ))}
+                </div>
+              </li>
+            )
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="flex flex-wrap items-center justify-between gap-3 border-t border-ui-on-nav/20 pt-6 text-sm text-ui-on-nav/90"
+    >
+      <p class="m-0">
+        &copy; {currentYear}
+        {siteConfig.legalName}. Todos los derechos reservados.
+      </p>
+      <p class="m-0">Ecosistema {siteConfig.brandShortName} 360</p>
+    </div>
+  </div>
+</footer>

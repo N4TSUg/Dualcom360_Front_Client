@@ -1,0 +1,33 @@
+---
+export interface MethodologyStep {
+  readonly number: string;
+  readonly title: string;
+  readonly description: string;
+}
+
+export interface Props {
+  steps: readonly MethodologyStep[];
+  class?: string;
+}
+
+const { steps, class: className = '' } = Astro.props;
+---
+
+<ol
+  class={`m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4 ${className}`.trim()}
+>
+  {
+    steps.map((step) => (
+      <li class="flex h-full flex-col gap-3 rounded-corporate border border-ui-border bg-ui-surface p-6">
+        <span
+          aria-hidden="true"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ui-nav text-sm font-bold text-ui-on-nav"
+        >
+          {step.number}
+        </span>
+        <h3 class="m-0 text-lg font-bold text-ui-text">{step.title}</h3>
+        <p class="m-0 text-sm leading-relaxed text-ui-text">{step.description}</p>
+      </li>
+    ))
+  }
+</ol>

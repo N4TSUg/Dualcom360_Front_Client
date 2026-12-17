@@ -1,0 +1,181 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+import { buildMailtoUrl, isApprovedBrochurePath } from '@/lib/contact';
+import { isDemoRouteEnabled } from '@/lib/seo';
+import Button from '@/components/ui/Button.astro';
+import Badge from '@/components/ui/Badge.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+
+const demoEnabled = isDemoRouteEnabled(process.env);
+
+const mailtoHref = buildMailtoUrl({
+  email: siteConfig.email,
+  subject: 'Verificación técnica local — DUALCOM 360',
+});
+
+const configChecks = [
+  {
+    label: 'Correo corporativo confirmado',
+    status: 'Configurado',
+    detail: siteConfig.email,
+  },
+  {
+    label: 'Número corporativo de WhatsApp',
+    status: siteConfig.whatsappNumber ? 'Configurado' : 'Pendiente de confirmación',
+    detail: siteConfig.whatsappNumber
+      ? 'Variable PUBLIC_WHATSAPP_NUMBER activa'
+      : 'Configurable vía PUBLIC_WHATSAPP_NUMBER',
+  },
+  {
+    label: 'Portafolio corporativo PDF',
+    status: isApprovedBrochurePath(siteConfig.brochureUrl)
+      ? 'Configurado'
+      : 'Pendiente de incorporación en public/docs/',
+    detail: siteConfig.brochureUrl ?? 'Configurable vía PUBLIC_BROCHURE_URL',
+  },
+  {
+    label: 'Dominio web definitivo',
+    status: siteConfig.siteUrl ? 'Configurado' : 'Pendiente de confirmación',
+    detail: siteConfig.siteUrl ?? 'Configurable vía PUBLIC_SITE_URL',
+  },
+  {
+    label: 'Control de indexación',
+    status: siteConfig.allowIndexing
+      ? 'Indexación habilitada'
+      : 'Bloqueada (entorno local/pruebas)',
+    detail: 'Meta robots forzado a noindex, nofollow en esta vista técnica',
+  },
+];
+
+const tokenChecks = [
+  {
+    name: 'Navegación institucional (--color-nav)',
+    sampleClass: 'bg-ui-nav text-ui-on-nav',
+    contrastNote: 'Texto blanco sobre petróleo #004E62',
+  },
+  {
+    name: 'Primario accesible (--color-primary)',
+    sampleClass: 'bg-ui-primary text-ui-on-primary',
+    contrastNote: 'Texto blanco sobre turquesa oscuro #00717D',
+  },
+  {
+    name: 'Llamado a la acción comercial (--color-cta)',
+    sampleClass: 'bg-ui-cta text-ui-on-cta',
+    contrastNote: 'Texto blanco sobre rojo corporativo #C71517',
+  },
+  {
+    name: 'Advertencia con contraste (--color-warning)',
+    sampleClass: 'bg-ui-warning text-ui-on-warning',
+    contrastNote: 'Texto grafito sobre amarillo #F7AB10',
+  },
+];
+---
+
+<BaseLayout
+  title={`Verificación técnica local — ${siteConfig.brandShortName}`}
+  description="Entorno técnico base de DUALCOM 360 para verificación local de Astro, TypeScript estricto, Tailwind CSS v4, design tokens y accesibilidad."
+  pathname="/"
+  pageIndexable={false}
+  showDevLogoNote={true}
+>
+  <section class="bg-ui-surface py-12 lg:py-16">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 sm:px-6">
+      <div class="flex items-center gap-2">
+        <span
+          class="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-brand-yellow"
+          aria-hidden="true"></span>
+        <p class="m-0 text-sm font-semibold text-ui-primary">
+          Entorno base Astro + TypeScript estricto + Tailwind CSS v4
+        </p>
+      </div>
+
+      <h1 class="m-0 text-3xl font-extrabold tracking-tight text-ui-text sm:text-4xl">
+        Verificación técnica local — Base Sprint 1
+      </h1>
+
+      <p class="m-0 max-w-prose text-base leading-relaxed text-ui-text">
+        Esta vista técnica comprueba la integración de Tailwind CSS v4 con los tokens corporativos
+        de <code class="break-all">src/styles/tokens/design-tokens.css</code> (verificados por SHA-256),
+        el layout corporativo reutilizable, la prevención de indexación y los controles accesibles antes
+        de construir las páginas corporativas definitivas.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <Button
+          href={mailtoHref}
+          variant="cta"
+          size="md"
+          iconLeft="mail"
+          class="verify-action--cta"
+        >
+          Probar enlace de correo
+        </Button>
+        {
+          demoEnabled && (
+            <Button href="/demo-componentes" variant="primary" size="md" iconRight="arrow-right">
+              Abrir vista de componentes (Etapa 2)
+            </Button>
+          )
+        }
+        <Button href="#verificacion-tokens" variant="secondary" size="md">
+          Revisar tokens compartidos
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="verificacion-tokens"
+    class="border-t border-ui-border bg-ui-background py-12 lg:py-16"
+    aria-labelledby="tokens-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6">
+      <SectionHeader
+        headingId="tokens-heading"
+        eyebrow="Sistema visual compartido"
+        title="Tokens oficiales compartidos (sin modificación)"
+        description="Cada muestra valida pares de color accesibles definidos en el archivo oficial del Sprint 0 y mapeados mediante @theme inline en Tailwind CSS v4."
+      />
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {
+          tokenChecks.map((item) => (
+            <article class="overflow-hidden rounded-corporate border border-ui-border bg-ui-surface">
+              <div class={`p-4 font-bold ${item.sampleClass}`}>
+                <span>{item.name}</span>
+              </div>
+              <p class="m-0 p-4 text-sm text-ui-text">{item.contrastNote}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="verificacion-config"
+    class="border-t border-ui-border bg-ui-surface py-12 lg:py-16"
+    aria-labelledby="config-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6">
+      <SectionHeader
+        headingId="config-heading"
+        eyebrow="Variables públicas"
+        title="Estado de configuración pública local"
+      />
+
+      <ul class="m-0 flex list-none flex-col gap-3 p-0">
+        {
+          configChecks.map((check) => (
+            <li class="flex flex-wrap items-center gap-2 rounded-corporate border border-ui-border bg-ui-background p-4 text-sm text-ui-text">
+              <strong>{check.label}:</strong>
+              <Badge tone="neutral">{check.status}</Badge>
+              <span>— {check.detail}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

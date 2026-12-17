@@ -1,0 +1,623 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+import { buildMailtoUrl } from '@/lib/contact';
+import { isDemoRouteEnabled, type BreadcrumbItem } from '@/lib/seo';
+import Button from '@/components/ui/Button.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import StatusNotice from '@/components/ui/StatusNotice.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import ServiceCard from '@/components/ui/ServiceCard.astro';
+import SectorCard from '@/components/ui/SectorCard.astro';
+import AccordionFaq, { type FaqItem } from '@/components/ui/AccordionFaq.astro';
+import HomeHero, { type HeroPillar } from '@/components/sections/HomeHero.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
+import ContactChannels from '@/components/sections/ContactChannels.astro';
+import BrochureBanner from '@/components/sections/BrochureBanner.astro';
+import MethodologySteps, {
+  type MethodologyStep,
+} from '@/components/sections/MethodologySteps.astro';
+
+/**
+ * Vista técnica de demostración del sistema visual (Etapa 2).
+ * Se excluye automáticamente de los builds de producción cuando PUBLIC_ALLOW_INDEXING=true
+ * o PUBLIC_DISABLE_DEMO=true.
+ */
+export function getStaticPaths() {
+  if (!isDemoRouteEnabled(process.env)) {
+    return [];
+  }
+  return [{ params: { demo: 'demo-componentes' } }];
+}
+
+const mailtoHref = buildMailtoUrl({
+  email: siteConfig.email,
+  subject: 'Consulta técnica — DUALCOM INGENIEROS S.R.L.',
+});
+
+const demoBreadcrumbs: readonly BreadcrumbItem[] = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Demostración de componentes' },
+];
+
+const heroPillars: readonly HeroPillar[] = [
+  {
+    title: 'Gestión que construye',
+    description:
+      'Planificación técnica ordenada, alcances transparentes y seguimiento estructurado para cada organización.',
+    icon: 'wrench',
+  },
+  {
+    title: 'Experiencia que respalda',
+    description:
+      'Enfoque preventivo y rigor operativo orientados a proteger personas y sostener la continuidad del negocio.',
+    icon: 'shield-check',
+  },
+  {
+    title: 'Capacitación que transforma',
+    description:
+      'Entrenamiento práctico diseñado para fortalecer competencias reales en equipos operativos y de supervisión.',
+    icon: 'graduation',
+  },
+];
+
+const paletteTokens = [
+  {
+    label: 'Petróleo institucional',
+    token: '--brand-petroleum / bg-ui-nav',
+    hex: '#004E62',
+    boxClass: 'bg-ui-nav text-ui-on-nav',
+  },
+  {
+    label: 'Primario accesible',
+    token: '--color-primary / bg-ui-primary',
+    hex: '#00717D',
+    boxClass: 'bg-ui-primary text-ui-on-primary',
+  },
+  {
+    label: 'CTA comercial',
+    token: '--color-cta / bg-ui-cta',
+    hex: '#C71517',
+    boxClass: 'bg-ui-cta text-ui-on-cta',
+  },
+  {
+    label: 'Turquesa marca (acentos/íconos)',
+    token: '--brand-turquoise / bg-brand-turquoise',
+    hex: '#00B0C2',
+    boxClass: 'bg-brand-turquoise text-brand-graphite',
+  },
+  {
+    label: 'Amarillo acento puntual',
+    token: '--brand-yellow / bg-ui-warning',
+    hex: '#F7AB10',
+    boxClass: 'bg-ui-warning text-ui-on-warning',
+  },
+  {
+    label: 'Grafito texto principal',
+    token: '--brand-graphite / bg-brand-graphite',
+    hex: '#2E3538',
+    boxClass: 'bg-brand-graphite text-brand-white',
+  },
+  {
+    label: 'Éxito accesible',
+    token: '--color-success / bg-ui-success',
+    hex: '#166534',
+    boxClass: 'bg-ui-success text-ui-on-success',
+  },
+  {
+    label: 'Fondo secundario',
+    token: '--color-background / bg-ui-background',
+    hex: '#F5F7F8',
+    boxClass: 'bg-ui-background text-ui-text border border-ui-border',
+  },
+];
+
+const demoServices: readonly {
+  title: string;
+  summary: string;
+  icon: IconName;
+  category: string;
+  highlights: readonly string[];
+}[] = [
+  {
+    title: 'Auditorías legales del SG-SST con auditor autorizado MTPE',
+    summary:
+      'Evaluación independiente del Sistema de Gestión de Seguridad y Salud en el Trabajo conforme a la Ley N.° 29783, con informe técnico y plan de acción.',
+    icon: 'clipboard-check',
+    category: 'Normativa MTPE',
+    highlights: ['Evaluación documental y en campo', 'Informe suscrito por auditor autorizado'],
+  },
+  {
+    title: 'Implementación y evaluación de sistemas de gestión',
+    summary:
+      'Diseño, documentación, seguimiento y verificación de sistemas de gestión alineados a estándares técnicos y normativos aplicables.',
+    icon: 'scale',
+    category: 'Sistemas de gestión',
+    highlights: ['Diagnóstico de brechas', 'Acompañamiento técnico estructurado'],
+  },
+  {
+    title: 'Consultoría y asesoramiento SSOMA',
+    summary:
+      'Soporte técnico en seguridad, salud ocupacional y medio ambiente para operaciones, proyectos y sedes administrativas.',
+    icon: 'shield-check',
+    category: 'SSOMA',
+    highlights: ['Matrices IPERC y mapas de riesgo', 'Asesoría al comité de SST'],
+  },
+  {
+    title: 'Ingeniería y gestión de riesgos',
+    summary:
+      'Evaluación técnica de procesos críticos, controles preventivos y planes de continuidad operacional adaptados a cada empresa.',
+    icon: 'wrench',
+    category: 'Ingeniería',
+    highlights: ['Análisis de riesgos operativos', 'Estándares de control preventivo'],
+  },
+  {
+    title: 'Capacitación y entrenamiento especializado',
+    summary:
+      'Programas prácticos de formación de brigadas, respuesta ante emergencias y trabajos de alto riesgo para equipos reales.',
+    icon: 'graduation',
+    category: 'DUALCOM TRAINING',
+    highlights: ['Talleres presenciales e in-house', 'Evaluación práctica de competencias'],
+  },
+  {
+    title: 'Inspecciones preventivas empresariales',
+    summary:
+      'Verificación periódica de condiciones de seguridad en comercios, restaurantes, hoteles, colegios y PYMES en crecimiento.',
+    icon: 'hard-hat',
+    category: 'DUALCOM Protege',
+    highlights: ['Diagnóstico práctico en sede', 'Recomendaciones priorizadas'],
+  },
+];
+
+const demoSectors: readonly {
+  name: string;
+  description: string;
+  icon: IconName;
+  focusAreas: readonly string[];
+}[] = [
+  {
+    name: 'Construcción',
+    description: 'Prevención en obra, supervisión SSOMA y control de riesgos en trabajos críticos.',
+    icon: 'hard-hat',
+    focusAreas: ['Planes de SST en obra', 'Inspecciones de campo'],
+  },
+  {
+    name: 'Industria',
+    description:
+      'Gestión preventiva en plantas, almacenes y líneas productivas bajo exigencia técnica.',
+    icon: 'factory',
+    focusAreas: ['Auditorías SG-SST', 'Control de riesgos operativos'],
+  },
+  {
+    name: 'Educación',
+    description:
+      'Seguridad preventiva y preparación ante emergencias para instituciones educativas.',
+    icon: 'graduation',
+    focusAreas: ['DUALCOM Protege Escolar', 'Brigadas y evacuación'],
+  },
+  {
+    name: 'Transporte',
+    description:
+      'Seguridad operacional, evaluación de riesgos y formación para operaciones logísticas.',
+    icon: 'truck',
+    focusAreas: ['Gestión preventiva de flota', 'Respuesta ante emergencias'],
+  },
+  {
+    name: 'Hotelería',
+    description: 'Prevención práctica para protección de huéspedes, colaboradores e instalaciones.',
+    icon: 'building',
+    focusAreas: ['Inspecciones preventivas', 'Capacitación de brigadas'],
+  },
+  {
+    name: 'Minería',
+    description:
+      'Soporte técnico, formación especializada y rigor preventivo para operaciones mineras.',
+    icon: 'wrench',
+    focusAreas: ['Trabajos de alto riesgo', 'Asesoramiento SSOMA'],
+  },
+  {
+    name: 'Comercio',
+    description: 'Cumplimiento normativo accesible para tiendas, locales y centros comerciales.',
+    icon: 'store',
+    focusAreas: ['Implementación SG-SST', 'Continuidad de atención'],
+  },
+  {
+    name: 'Servicios',
+    description:
+      'Soluciones de gestión preventiva y capacitación para empresas y oficinas corporativas.',
+    icon: 'users',
+    focusAreas: ['Evaluación de riesgos', 'Formación empresarial'],
+  },
+];
+
+const demoIcons: readonly IconName[] = [
+  'shield-check',
+  'clipboard-check',
+  'wrench',
+  'graduation',
+  'hard-hat',
+  'factory',
+  'building',
+  'truck',
+  'store',
+  'users',
+  'scale',
+  'award',
+  'mail',
+  'message-circle',
+  'file-text',
+  'download',
+  'check-circle',
+  'info',
+  'warning',
+  'arrow-right',
+];
+
+const demoSteps: readonly MethodologyStep[] = [
+  {
+    number: '1',
+    title: 'Identificamos tus necesidades',
+    description: 'Levantamos el alcance, sector, sedes y requerimientos normativos aplicables.',
+  },
+  {
+    number: '2',
+    title: 'Diseñamos soluciones a medida',
+    description: 'Estructuramos un plan técnico proporcional al tamaño y riesgo de tu operación.',
+  },
+  {
+    number: '3',
+    title: 'Ejecutamos con rigor técnico',
+    description: 'Desarrollamos auditorías, asesorías o entrenamientos con evidencia documentada.',
+  },
+  {
+    number: '4',
+    title: 'Acompañamos la mejora',
+    description:
+      'Entregamos recomendaciones claras y seguimiento orientado a resultados sostenibles.',
+  },
+];
+
+const demoFaqs: readonly FaqItem[] = [
+  {
+    question: '¿Con qué frecuencia debe realizarse la auditoría legal del SG-SST?',
+    answer:
+      'Conforme al marco normativo peruano, las empresas que realizan actividades de alto riesgo deben auditar su SG-SST cada dos años y las demás organizaciones cada tres años, salvo disposiciones específicas adicionales.',
+  },
+  {
+    question: '¿Cómo solicito una cotización técnica para mi empresa?',
+    answer:
+      'Puedes escribir directamente a dualcomsrl@gmail.com indicando tu sector económico, servicio requerido, número de sedes y cantidad aproximada de trabajadores.',
+  },
+  {
+    question: '¿Los programas de capacitación se adaptan a cada sector?',
+    answer:
+      'Sí. DUALCOM TRAINING adapta sus módulos prácticos a los riesgos reales, normativa vigente y horarios operativos de cada organización.',
+  },
+];
+---
+
+<BaseLayout
+  title={`Demostración técnica de componentes — ${siteConfig.brandShortName}`}
+  description="Vista técnica interna de verificación visual, responsive y de accesibilidad para el sistema de diseño Tailwind CSS v4 de DUALCOM 360."
+  pathname="/demo-componentes"
+  pageIndexable={false}
+  showDevLogoNote={true}
+>
+  <section class="border-b border-ui-border bg-ui-background py-4">
+    <div
+      class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6"
+    >
+      <div class="flex flex-wrap items-center gap-2">
+        <Badge tone="nav">Entorno local</Badge>
+        <p class="m-0 text-sm font-medium text-ui-text">
+          Vista técnica de verificación visual (excluida de builds de producción, sitemap e
+          indexación).
+        </p>
+      </div>
+      <nav aria-label="Secciones de demostración" class="flex flex-wrap items-center gap-2 text-sm">
+        <a
+          href="#demo-paleta"
+          class="inline-flex min-h-control items-center px-2 font-semibold text-ui-primary hover:text-ui-primary-hover hover:underline"
+        >
+          Paleta
+        </a>
+        <a
+          href="#demo-botones"
+          class="inline-flex min-h-control items-center px-2 font-semibold text-ui-primary hover:text-ui-primary-hover hover:underline"
+        >
+          Botones
+        </a>
+        <a
+          href="#demo-servicios"
+          class="inline-flex min-h-control items-center px-2 font-semibold text-ui-primary hover:text-ui-primary-hover hover:underline"
+        >
+          Servicios
+        </a>
+        <a
+          href="#demo-sectores"
+          class="inline-flex min-h-control items-center px-2 font-semibold text-ui-primary hover:text-ui-primary-hover hover:underline"
+        >
+          Sectores
+        </a>
+        <a
+          href="#demo-contacto"
+          class="inline-flex min-h-control items-center px-2 font-semibold text-ui-primary hover:text-ui-primary-hover hover:underline"
+        >
+          Contacto
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <HomeHero
+    eyebrow="DUALCOM INGENIEROS S.R.L. · Ecosistema DUALCOM 360"
+    title="Soluciones que protegen personas y fortalecen empresas."
+    description="Ingeniería, seguridad y salud en el trabajo, consultoría y capacitación especializada para organizaciones que buscan crecer con seguridad y eficiencia."
+    primaryCtaLabel="Solicitar cotización"
+    primaryCtaHref={mailtoHref}
+    secondaryCtaLabel="Explorar servicios"
+    secondaryCtaHref="#demo-servicios"
+    pillars={heroPillars}
+  />
+
+  <PageHero
+    eyebrow="Componente PageHero + Breadcrumbs"
+    title="Cabecera reutilizable para páginas interiores"
+    description="Proporciona contexto jerárquico, migas de pan accesibles y llamados a la acción consistentes en vistas de catálogo, detalle, sectores y programas."
+    breadcrumbs={demoBreadcrumbs}
+    primaryCtaLabel="Ver canales directos"
+    primaryCtaHref="#demo-contacto"
+    secondaryCtaLabel="Volver a verificación base"
+    secondaryCtaHref="/"
+    headingLevel="h2"
+  />
+
+  <section
+    id="demo-paleta"
+    class="bg-ui-background py-12 lg:py-16"
+    aria-labelledby="paleta-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6">
+      <SectionHeader
+        headingId="paleta-heading"
+        eyebrow="Identidad visual D360-08"
+        title="Paleta corporativa y tipografía"
+        description="Todos los colores provienen sin modificaciones de src/styles/tokens/design-tokens.css (línea base Sprint 0 v0.3 verificada por SHA-256) y se exponen como utilidades Tailwind v4 mediante @theme inline."
+      />
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          paletteTokens.map((item) => (
+            <article class="overflow-hidden rounded-corporate border border-ui-border bg-ui-surface">
+              <div class={`p-4 ${item.boxClass}`}>
+                <p class="m-0 text-sm font-bold">{item.label}</p>
+                <p class="mt-1 mb-0 font-mono text-xs">{item.hex}</p>
+              </div>
+              <div class="p-3">
+                <code class="text-xs text-ui-text">{item.token}</code>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="rounded-corporate border border-ui-border bg-ui-surface p-6 sm:p-8">
+        <div class="flex flex-col gap-4">
+          <p class="m-0 text-xs font-semibold tracking-wider text-ui-primary uppercase">
+            Escala tipográfica (system-ui / Segoe UI / Arial)
+          </p>
+          <p class="m-0 text-3xl font-extrabold tracking-tight text-ui-text sm:text-4xl">
+            Display corporativo — Solvencia técnica y prevención
+          </p>
+          <p class="m-0 text-2xl font-bold text-ui-text">
+            Encabezado de sección — Ingeniería, SST y capacitación
+          </p>
+          <p class="m-0 text-lg font-semibold text-ui-text">
+            Subtítulo de tarjeta — Evaluación independiente con enfoque práctico
+          </p>
+          <p class="m-0 max-w-prose text-base leading-relaxed text-ui-text">
+            Cuerpo base (16 px, interlineado 1.5): pensado para ofrecer lectura cómoda, contraste
+            WCAG 2.2 AA y excelente desempeño de carga sin dependencias de fuentes externas.
+          </p>
+          <p class="m-0 text-sm text-ui-muted">
+            Texto secundario accesible (#68757A sobre blanco) para metadatos y aclaraciones.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="demo-botones"
+    class="border-t border-ui-border bg-ui-surface py-12 lg:py-16"
+    aria-labelledby="botones-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6">
+      <SectionHeader
+        headingId="botones-heading"
+        eyebrow="Controles interactivos ≥ 44 px"
+        title="Botones, etiquetas, avisos e iconografía local"
+        description="Todos los botones garantizan altura mínima de 44 px (--control-min-height) y doble anillo de foco visible por teclado."
+      />
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div
+          class="flex flex-col gap-5 rounded-corporate border border-ui-border bg-ui-background p-6"
+        >
+          <h3 class="m-0 text-lg font-bold text-ui-text">Variantes de botón y tamaños</h3>
+          <div class="flex flex-wrap items-center gap-3">
+            <Button href={mailtoHref} variant="cta" size="lg" iconRight="arrow-right">
+              CTA comercial (rojo)
+            </Button>
+            <Button href="#demo-servicios" variant="primary" size="md" iconLeft="clipboard-check">
+              Acción primaria
+            </Button>
+            <Button href="#demo-sectores" variant="secondary" size="md"> Acción secundaria </Button>
+            <Button type="button" variant="primary" size="sm"> Botón nativo sm </Button>
+          </div>
+          <div class="rounded-corporate bg-ui-nav p-4">
+            <Button href={mailtoHref} variant="outline-light" size="md" iconLeft="mail">
+              Acción sobre fondo petróleo
+            </Button>
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col gap-5 rounded-corporate border border-ui-border bg-ui-background p-6"
+        >
+          <h3 class="m-0 text-lg font-bold text-ui-text">Badges y estados accesibles</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <Badge tone="neutral">Neutro</Badge>
+            <Badge tone="primary" icon="shield-check">Primario</Badge>
+            <Badge tone="nav" showDot>Institucional</Badge>
+            <Badge tone="success" icon="check-circle">Aprobado</Badge>
+            <Badge tone="warning" icon="warning">Atención</Badge>
+            <Badge tone="error" icon="warning">Alerta</Badge>
+          </div>
+          <div class="flex flex-col gap-3">
+            <StatusNotice variant="info" title="Estado informativo">
+              <p class="m-0">Acompaña siempre el color con ícono y texto explícito.</p>
+            </StatusNotice>
+            <StatusNotice variant="success" title="Confirmación accesible">
+              <p class="m-0">Contraste validado con verde institucional #166534.</p>
+            </StatusNotice>
+            <StatusNotice variant="warning" title="Advertencia legible">
+              <p class="m-0">Usa borde izquierdo amarillo con texto grafito de alto contraste.</p>
+            </StatusNotice>
+            <StatusNotice variant="error" title="Error o alerta crítica">
+              <p class="m-0">Diferenciado por rol ARIA, ícono y mensaje claro.</p>
+            </StatusNotice>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-corporate border border-ui-border bg-ui-background p-6">
+        <h3 class="mb-4 text-lg font-bold text-ui-text">Iconografía SVG local (sin CDN)</h3>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-10">
+          {
+            demoIcons.map((iconName) => (
+              <div class="flex flex-col items-center gap-2 rounded-corporate border border-ui-border bg-ui-surface p-3 text-center">
+                <Icon name={iconName} size={22} class="text-ui-primary" />
+                <span class="text-xs text-ui-text">{iconName}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="demo-servicios"
+    class="border-t border-ui-border bg-ui-background py-12 lg:py-16"
+    aria-labelledby="servicios-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6">
+      <SectionHeader
+        headingId="servicios-heading"
+        eyebrow="Catálogo P0 (6 líneas aprobadas)"
+        title="Tarjetas de servicios estratégicos"
+        description="Componente ServiceCard reutilizable para inicio, catálogo y servicios relacionados."
+      />
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          demoServices.map((service) => (
+            <ServiceCard
+              title={service.title}
+              summary={service.summary}
+              icon={service.icon}
+              category={service.category}
+              highlights={service.highlights}
+              href="#demo-contacto"
+              actionLabel="Solicitar información"
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="demo-sectores"
+    class="border-t border-ui-border bg-ui-surface py-12 lg:py-16"
+    aria-labelledby="sectores-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6">
+      <SectionHeader
+        headingId="sectores-heading"
+        eyebrow="Enfoque multisectorial (8 sectores aprobados)"
+        title="Tarjetas de sectores atendidos"
+        description="Componente SectorCard listo para incorporar fotografías locales optimizadas en src/assets/images/ cuando sean autorizadas."
+      />
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          demoSectors.map((sector) => (
+            <SectorCard
+              name={sector.name}
+              description={sector.description}
+              icon={sector.icon}
+              focusAreas={sector.focusAreas}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="border-t border-ui-border bg-ui-background py-12 lg:py-16"
+    aria-labelledby="metodologia-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6">
+      <SectionHeader
+        headingId="metodologia-heading"
+        eyebrow="Metodología de trabajo"
+        title="Ejecución técnica en cuatro etapas"
+        description="Componente MethodologySteps compartido entre el inicio y las fichas de detalle de servicio."
+      />
+      <MethodologySteps steps={demoSteps} />
+    </div>
+  </section>
+
+  <section
+    class="border-t border-ui-border bg-ui-surface py-12 lg:py-16"
+    aria-labelledby="faq-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6">
+      <SectionHeader
+        headingId="faq-heading"
+        eyebrow="Interacción nativa accesible"
+        title="Acordeón de preguntas frecuentes"
+        description="Implementado con elementos nativos <details> y <summary>, operable con teclado sin JavaScript adicional."
+      />
+      <AccordionFaq items={demoFaqs} class="max-w-4xl" />
+    </div>
+  </section>
+
+  <section
+    id="demo-contacto"
+    class="border-t border-ui-border bg-ui-background py-12 lg:py-16"
+    aria-labelledby="canales-heading"
+  >
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6">
+      <SectionHeader
+        headingId="canales-heading"
+        eyebrow="Canales corporativos directos"
+        title="Contacto, cotización y portafolio institucional"
+        description="Componentes ContactChannels y BrochureBanner con correo confirmado, WhatsApp configurable y descarga condicional del portafolio PDF."
+      />
+      <ContactChannels />
+      <BrochureBanner />
+    </div>
+  </section>
+
+  <CtaBanner tone="light" />
+  <CtaBanner
+    tone="dark"
+    eyebrow="Variante oscura institucional"
+    title="¿Necesitas una propuesta técnica a medida para tu operación?"
+    description="Coordinamos evaluación directa según el rubro, cantidad de sedes y requerimientos normativos de tu empresa."
+  />
+</BaseLayout>

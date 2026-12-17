@@ -1,0 +1,110 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+import Button from '@/components/ui/Button.astro';
+import type { BreadcrumbItem } from '@/lib/seo';
+
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  description: string;
+  breadcrumbs?: readonly BreadcrumbItem[];
+  primaryCtaLabel?: string;
+  primaryCtaHref?: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaHref?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  headingLevel?: 'h1' | 'h2';
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  breadcrumbs = [],
+  primaryCtaLabel,
+  primaryCtaHref,
+  secondaryCtaLabel,
+  secondaryCtaHref,
+  image,
+  imageAlt = title,
+  headingLevel = 'h1',
+} = Astro.props;
+---
+
+<section class="border-b border-ui-border bg-ui-surface py-12 lg:py-16">
+  <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6">
+    {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+
+    <div
+      class={image
+        ? 'grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12'
+        : 'flex max-w-3xl flex-col gap-5'}
+    >
+      <div class={image ? 'flex flex-col gap-5 lg:col-span-7' : 'flex flex-col gap-5'}>
+        {
+          eyebrow && (
+            <div class="flex items-center gap-2">
+              <span
+                class="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-brand-yellow"
+                aria-hidden="true"
+              />
+              <p class="m-0 text-sm font-semibold text-ui-primary">{eyebrow}</p>
+            </div>
+          )
+        }
+
+        {
+          headingLevel === 'h1' ? (
+            <h1 class="m-0 text-3xl font-extrabold tracking-tight text-balance text-ui-text sm:text-4xl lg:leading-tight">
+              {title}
+            </h1>
+          ) : (
+            <h2 class="m-0 text-3xl font-extrabold tracking-tight text-balance text-ui-text sm:text-4xl lg:leading-tight">
+              {title}
+            </h2>
+          )
+        }
+
+        <p class="m-0 max-w-prose text-base leading-relaxed text-pretty text-ui-text sm:text-lg">
+          {description}
+        </p>
+
+        {
+          (primaryCtaLabel || secondaryCtaLabel) && (
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              {primaryCtaLabel && primaryCtaHref && (
+                <Button href={primaryCtaHref} variant="cta" size="lg" iconRight="arrow-right">
+                  {primaryCtaLabel}
+                </Button>
+              )}
+              {secondaryCtaLabel && secondaryCtaHref && (
+                <Button href={secondaryCtaHref} variant="secondary" size="lg">
+                  {secondaryCtaLabel}
+                </Button>
+              )}
+            </div>
+          )
+        }
+      </div>
+
+      {
+        image && (
+          <div class="lg:col-span-5">
+            <div class="overflow-hidden rounded-corporate border border-ui-border bg-ui-background">
+              <Image
+                src={image}
+                alt={imageAlt}
+                class="aspect-4/3 h-auto w-full object-cover"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

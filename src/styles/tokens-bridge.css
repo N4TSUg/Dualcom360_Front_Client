@@ -1,0 +1,4 @@
+/* Puente de importación hacia los tokens corporativos oficiales (Sprint 0 v0.3).
+   La copia local en ./tokens/design-tokens.css está protegida mediante validación SHA-256
+   en tests/unit/tokens-integrity.test.ts. No modificar localmente sin aprobación formal. */
+@import './tokens/design-tokens.css';

@@ -1,0 +1,63 @@
+---
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+
+export type StatusNoticeVariant = 'info' | 'success' | 'warning' | 'error';
+
+export interface Props {
+  variant?: StatusNoticeVariant;
+  title: string;
+  class?: string;
+}
+
+const { variant = 'info', title, class: className = '' } = Astro.props;
+
+const variantConfig: Record<
+  StatusNoticeVariant,
+  { container: string; iconColor: string; icon: IconName; srPrefix: string }
+> = {
+  info: {
+    container: 'border-ui-primary bg-ui-surface',
+    iconColor: 'text-ui-primary',
+    icon: 'info',
+    srPrefix: 'Información:',
+  },
+  success: {
+    container: 'border-ui-success bg-ui-surface',
+    iconColor: 'text-ui-success',
+    icon: 'check-circle',
+    srPrefix: 'Confirmación:',
+  },
+  warning: {
+    container: 'border-ui-text border-l-ui-warning bg-ui-surface',
+    iconColor: 'text-ui-text',
+    icon: 'warning',
+    srPrefix: 'Advertencia:',
+  },
+  error: {
+    container: 'border-ui-error bg-ui-surface',
+    iconColor: 'text-ui-error',
+    icon: 'warning',
+    srPrefix: 'Error:',
+  },
+};
+
+const current = variantConfig[variant];
+---
+
+<div
+  role={variant === 'error' ? 'alert' : 'note'}
+  class={`flex items-start gap-3 rounded-corporate border border-l-4 p-4 text-ui-text ${current.container} ${className}`.trim()}
+>
+  <span class={`mt-0.5 shrink-0 ${current.iconColor}`}>
+    <Icon name={current.icon} size={20} />
+  </span>
+  <div class="min-w-0 flex-1 space-y-1">
+    <p class="m-0 text-sm font-bold text-ui-text">
+      <span class="sr-only">{current.srPrefix} </span>
+      {title}
+    </p>
+    <div class="text-sm leading-relaxed text-ui-text">
+      <slot />
+    </div>
+  </div>
+</div>

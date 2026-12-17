@@ -1,0 +1,62 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { siteConfig } from '@/config/site';
+
+export interface Props {
+  /** Archivo oficial independiente del logotipo (cuando sea entregado y aprobado). */
+  logoAsset?: ImageMetadata;
+  /** Contraste del contenedor padre: 'dark' (sobre petróleo) o 'light' (sobre blanco). */
+  tone?: 'dark' | 'light';
+  size?: 'sm' | 'md' | 'lg';
+  showDevNote?: boolean;
+}
+
+const { logoAsset, tone = 'dark', size = 'md', showDevNote = false } = Astro.props;
+
+const imageHeightClasses: Record<NonNullable<Props['size']>, string> = {
+  sm: 'h-10 w-auto',
+  md: 'h-12 w-auto',
+  lg: 'h-14 w-auto',
+};
+
+const titleSizeClasses: Record<NonNullable<Props['size']>, string> = {
+  sm: 'text-lg',
+  md: 'text-xl',
+  lg: 'text-2xl',
+};
+
+const toneClasses: Record<NonNullable<Props['tone']>, string> = {
+  dark: 'text-ui-on-nav',
+  light: 'text-ui-text',
+};
+
+const subtitleToneClasses: Record<NonNullable<Props['tone']>, string> = {
+  dark: 'text-ui-on-nav/90',
+  light: 'text-ui-muted',
+};
+---
+
+{
+  logoAsset ? (
+    <Image
+      src={logoAsset}
+      alt={`Logotipo oficial de ${siteConfig.legalName}`}
+      class={`${imageHeightClasses[size]} object-contain`}
+      loading="eager"
+      decoding="async"
+    />
+  ) : (
+    <span
+      data-logo-mode="dev-text-temporary"
+      class={`inline-flex min-w-0 flex-col leading-tight ${toneClasses[tone]}`}
+    >
+      <span class={`font-extrabold tracking-wide ${titleSizeClasses[size]}`}>
+        {siteConfig.brandShortName}
+      </span>
+      <span class={`text-xs font-semibold break-words ${subtitleToneClasses[tone]}`}>
+        {showDevNote ? 'Texto temporal (dev)' : 'INGENIEROS S.R.L.'}
+      </span>
+    </span>
+  )
+}

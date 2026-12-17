@@ -1,0 +1,9 @@
+{
+  "name": "dualcom360-design-tokens",
+  "version": "0.3.0-sprint0",
+  "sourceDocument": "D360-08 — Guía de identidad visual digital (Sprint 0 v0.3)",
+  "file": "design-tokens.css",
+  "sha256": "758AB084B2DB07606087D2F0554A803C6384F1358601345E4ADDAD05FB6BC361",
+  "sharedWith": ["Dualcom360_Front_Client (Astro)", "Dualcom360_Front_Admin (Angular)"],
+  "policy": "Copia íntegra de solo lectura sincronizada desde la línea base oficial de DUALCOM 360. No modificar localmente sin aprobación formal."
+}

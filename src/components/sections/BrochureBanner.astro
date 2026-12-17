@@ -1,0 +1,71 @@
+---
+import { siteConfig } from '@/config/site';
+import { buildMailtoUrl, isApprovedBrochurePath } from '@/lib/contact';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import StatusNotice from '@/components/ui/StatusNotice.astro';
+
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Portafolio corporativo institucional',
+  description = 'Conoce el resumen ejecutivo de nuestras líneas de ingeniería, seguridad y salud en el trabajo, capacitación y prevención empresarial.',
+} = Astro.props;
+
+const brochureAvailable = isApprovedBrochurePath(siteConfig.brochureUrl);
+const brochureMailtoHref = buildMailtoUrl({
+  email: siteConfig.email,
+  subject: 'Solicitud de portafolio corporativo — DUALCOM INGENIEROS S.R.L.',
+  body: 'Hola equipo de DUALCOM INGENIEROS S.R.L., solicito el envío del portafolio corporativo actualizado.',
+});
+---
+
+<article
+  class="flex flex-col gap-5 rounded-corporate border border-ui-border bg-ui-surface p-6 sm:flex-row sm:items-start sm:p-8"
+>
+  <div
+    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-corporate bg-ui-nav text-ui-on-nav"
+  >
+    <Icon name="file-text" size={28} />
+  </div>
+
+  <div class="flex min-w-0 flex-1 flex-col gap-4">
+    <div class="space-y-2">
+      <h3 class="m-0 text-xl font-bold text-ui-text">{title}</h3>
+      <p class="m-0 max-w-prose text-base leading-relaxed text-ui-text">{description}</p>
+    </div>
+
+    {
+      brochureAvailable && siteConfig.brochureUrl ? (
+        <div class="flex flex-wrap items-center gap-3">
+          <Button href={siteConfig.brochureUrl} variant="primary" size="md" iconLeft="download">
+            Descargar portafolio (PDF)
+          </Button>
+        </div>
+      ) : (
+        <div class="flex flex-col gap-4">
+          <StatusNotice variant="info" title="Solicitud directa por correo institucional">
+            <p class="m-0">
+              Solicita la edición vigente del portafolio corporativo escribiendo directamente a{' '}
+              <a
+                href={brochureMailtoHref}
+                class="font-semibold text-ui-primary underline hover:text-ui-primary-hover"
+              >
+                {siteConfig.email}
+              </a>
+              .
+            </p>
+          </StatusNotice>
+          <div>
+            <Button href={brochureMailtoHref} variant="primary" size="md" iconLeft="mail">
+              Solicitar portafolio por correo
+            </Button>
+          </div>
+        </div>
+      )
+    }
+  </div>
+</article>

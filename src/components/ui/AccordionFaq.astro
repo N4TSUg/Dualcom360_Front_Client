@@ -1,0 +1,35 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+
+export interface FaqItem {
+  readonly question: string;
+  readonly answer: string;
+}
+
+export interface Props {
+  items: readonly FaqItem[];
+  class?: string;
+}
+
+const { items, class: className = '' } = Astro.props;
+---
+
+<div class={`flex flex-col gap-3 ${className}`.trim()}>
+  {
+    items.map((item) => (
+      <details class="group rounded-corporate border border-ui-border bg-ui-surface transition-colors duration-150 open:border-ui-primary">
+        <summary class="flex min-h-control cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 text-base font-semibold text-ui-text marker:content-none [&::-webkit-details-marker]:hidden">
+          <span>{item.question}</span>
+          <Icon
+            name="chevron-down"
+            size={20}
+            class="text-ui-primary transition-transform duration-150 group-open:rotate-180"
+          />
+        </summary>
+        <div class="border-t border-ui-border px-5 py-4 text-sm leading-relaxed text-ui-text">
+          <p class="m-0">{item.answer}</p>
+        </div>
+      </details>
+    ))
+  }
+</div>

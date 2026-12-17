@@ -1,0 +1,70 @@
+---
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+
+export type ButtonVariant = 'cta' | 'primary' | 'secondary' | 'outline-light';
+export type ButtonSize = 'sm' | 'md' | 'lg';
+
+export interface Props {
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  fullWidth?: boolean;
+  iconLeft?: IconName;
+  iconRight?: IconName;
+  external?: boolean;
+  ariaLabel?: string;
+  class?: string;
+}
+
+const {
+  href,
+  type = 'button',
+  variant = 'primary',
+  size = 'md',
+  fullWidth = false,
+  iconLeft,
+  iconRight,
+  external = false,
+  ariaLabel,
+  class: className = '',
+} = Astro.props;
+
+const baseClasses =
+  'inline-flex min-h-control items-center justify-center gap-2 rounded-corporate border-2 font-semibold no-underline transition-colors duration-150 ease-out cursor-pointer';
+
+const variantClasses: Record<ButtonVariant, string> = {
+  cta: 'border-transparent bg-ui-cta text-ui-on-cta hover:bg-ui-cta-hover',
+  primary: 'border-transparent bg-ui-primary text-ui-on-primary hover:bg-ui-primary-hover',
+  secondary: 'border-ui-nav bg-ui-surface text-ui-nav hover:bg-ui-background',
+  'outline-light': 'border-ui-on-nav bg-transparent text-ui-on-nav hover:bg-ui-primary',
+};
+
+const sizeClasses: Record<ButtonSize, string> = {
+  sm: 'px-4 py-2 text-sm',
+  md: 'px-5 py-2.5 text-sm sm:text-base',
+  lg: 'px-6 py-3 text-base',
+};
+
+const widthClass = fullWidth ? 'w-full' : 'w-auto';
+const classes =
+  `${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${widthClass} ${className}`.trim();
+const rel = external ? 'noopener noreferrer' : undefined;
+const target = external ? '_blank' : undefined;
+---
+
+{
+  href ? (
+    <a href={href} class={classes} target={target} rel={rel} aria-label={ariaLabel}>
+      {iconLeft && <Icon name={iconLeft} size={18} />}
+      <slot />
+      {iconRight && <Icon name={iconRight} size={18} />}
+    </a>
+  ) : (
+    <button type={type} class={classes} aria-label={ariaLabel}>
+      {iconLeft && <Icon name={iconLeft} size={18} />}
+      <slot />
+      {iconRight && <Icon name={iconRight} size={18} />}
+    </button>
+  )
+}

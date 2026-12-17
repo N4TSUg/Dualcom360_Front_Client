@@ -1,0 +1,51 @@
+/* Capa oficial de integración de Tailwind CSS v4 con los tokens corporativos de DUALCOM 360.
+   - src/styles/tokens/design-tokens.css es copia íntegra verificada por SHA-256 de la línea base Sprint 0 v0.3.
+   - @theme inline mapea variables corporativas sin duplicar valores hexadecimales ni crear referencias circulares. */
+
+@import './tokens-bridge.css';
+@import 'tailwindcss';
+@import './base.css';
+
+@theme inline {
+  /* Paleta de marca oficial (muestreada del membrete — Sprint 0 v0.3) */
+  --color-brand-turquoise: var(--brand-turquoise);
+  --color-brand-red: var(--brand-red);
+  --color-brand-graphite: var(--brand-graphite);
+  --color-brand-silver: var(--brand-silver);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-petroleum: var(--brand-petroleum);
+  --color-brand-white: var(--brand-white);
+
+  /* Roles semánticos de interfaz accesibles (WCAG 2.2 AA — D360-08) */
+  --color-ui-primary: var(--color-primary);
+  --color-ui-primary-hover: var(--color-primary-hover);
+  --color-ui-on-primary: var(--color-on-primary);
+  --color-ui-cta: var(--color-cta);
+  --color-ui-cta-hover: var(--color-cta-hover);
+  --color-ui-on-cta: var(--color-on-cta);
+  --color-ui-text: var(--color-text);
+  --color-ui-muted: var(--color-text-muted);
+  --color-ui-surface: var(--color-surface);
+  --color-ui-background: var(--color-background);
+  --color-ui-nav: var(--color-nav);
+  --color-ui-on-nav: var(--color-on-nav);
+  --color-ui-border: var(--color-border-decorative);
+  --color-ui-control: var(--color-control-border);
+  --color-ui-success: var(--color-success);
+  --color-ui-on-success: var(--color-on-success);
+  --color-ui-error: var(--color-error);
+  --color-ui-on-error: var(--color-on-error);
+  --color-ui-warning: var(--color-warning);
+  --color-ui-on-warning: var(--color-on-warning);
+
+  /* Tipografía oficial sin dependencias externas */
+  --font-sans: var(--font-family);
+
+  /* Forma y geometría corporativa */
+  --radius-corporate: var(--radius);
+
+  /* Alturas y espaciados corporativos clave */
+  --spacing-control: var(--control-min-height);
+  --spacing-section-sm: var(--space-12);
+  --spacing-section: 4rem;
+}

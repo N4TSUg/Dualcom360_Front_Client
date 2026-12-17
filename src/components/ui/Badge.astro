@@ -1,0 +1,31 @@
+---
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+
+export type BadgeTone = 'neutral' | 'primary' | 'nav' | 'success' | 'warning' | 'error';
+
+export interface Props {
+  tone?: BadgeTone;
+  icon?: IconName;
+  showDot?: boolean;
+  class?: string;
+}
+
+const { tone = 'neutral', icon, showDot = false, class: className = '' } = Astro.props;
+
+const toneClasses: Record<BadgeTone, string> = {
+  neutral: 'border-ui-border bg-ui-background text-ui-text',
+  primary: 'border-ui-primary bg-ui-primary text-ui-on-primary',
+  nav: 'border-ui-nav bg-ui-nav text-ui-on-nav',
+  success: 'border-ui-success bg-ui-success text-ui-on-success',
+  warning: 'border-ui-text bg-ui-warning text-ui-on-warning',
+  error: 'border-ui-error bg-ui-error text-ui-on-error',
+};
+---
+
+<span
+  class={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold leading-4 ${toneClasses[tone]} ${className}`.trim()}
+>
+  {showDot && <span class="h-2 w-2 shrink-0 rounded-full bg-brand-yellow" aria-hidden="true" />}
+  {icon && <Icon name={icon} size={14} />}
+  <slot />
+</span>
