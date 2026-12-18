@@ -40,7 +40,10 @@ describe('HTTP security headers and environment isolation (preproduction vs prod
     expect(output).toContain('X-Robots-Tag: noindex, nofollow');
     expect(output).toContain('X-Content-Type-Options: nosniff');
     expect(output).toContain('Referrer-Policy: strict-origin-when-cross-origin');
-    expect(output).toContain('Permissions-Policy:');
+    expect(output).toContain(
+      'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+    );
+    expect(output).not.toContain('interest-cohort');
     expect(output).toContain('X-Frame-Options: DENY');
     expect(output).not.toContain('Strict-Transport-Security');
   });
