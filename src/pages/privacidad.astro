@@ -21,26 +21,27 @@ const privacyMailtoHref = buildMailtoUrl({
 
 const sections = [
   { id: 'responsable', label: '1. Responsable del tratamiento' },
-  { id: 'funcionamiento', label: '2. Funcionamiento real del portal web' },
+  { id: 'funcionamiento', label: '2. Funcionamiento real del portal y formularios' },
   { id: 'datos-y-canales', label: '3. Datos recibidos por canales comerciales' },
-  { id: 'finalidades', label: '4. Finalidades del tratamiento' },
-  { id: 'proveedores', label: '5. Proveedores tecnológicos y registros técnicos' },
-  { id: 'derechos-arco', label: '6. Derechos del titular de datos personales' },
-  { id: 'canal-contacto', label: '7. Canal de atención y vigencia' },
+  { id: 'finalidades', label: '4. Finalidades, consentimiento y comunicaciones' },
+  { id: 'conservacion', label: '5. Conservación y bancos de datos' },
+  { id: 'proveedores', label: '6. Proveedores externos y transferencias' },
+  { id: 'derechos-arco', label: '7. Derechos del titular (ARCO)' },
+  { id: 'canal-contacto', label: '8. Canal de atención y vigencia' },
 ] as const;
 ---
 
 <BaseLayout
   title="Aviso de Privacidad — DUALCOM INGENIEROS S.R.L."
-  description="Información transparente sobre el tratamiento de datos personales de DUALCOM INGENIEROS S.R.L. (RUC 20604438901) conforme a la Ley N.° 29733 y su reglamento vigente (D.S. N.° 016-2024-JUS)."
+  description="Borrador de aviso de privacidad de DUALCOM INGENIEROS S.R.L. (RUC 20604438901) conforme a la Ley N.° 29733 y su Reglamento vigente (D.S. N.° 016-2024-JUS)."
   pathname="/privacidad"
   pageIndexable={false}
   structuredData={breadcrumbJsonLd ? [breadcrumbJsonLd] : []}
 >
   <PageHero
-    eyebrow="Protección de datos personales · Ley N.° 29733"
+    eyebrow="Protección de datos personales · Ley N.° 29733 y D.S. N.° 016-2024-JUS"
     title="Aviso de privacidad"
-    description="Información clara sobre cómo funciona actualmente este portal web corporativo y cómo tratamos los datos que nos compartas voluntariamente a través de nuestros canales comerciales oficiales."
+    description="Información transparente sobre el funcionamiento actual de este portal corporativo estático y sobre el tratamiento de los datos que nos compartas voluntariamente por nuestros canales comerciales oficiales."
     breadcrumbs={breadcrumbs}
   />
 
@@ -51,12 +52,12 @@ const sections = [
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
       <StatusNotice
         variant="warning"
-        title="Documento sujeto a revisión legal y aprobación final de Gerencia"
+        title="Borrador sujeto a revisión legal y aprobación formal de Gerencia"
       >
         <p class="m-0">
-          Este aviso describe con precisión el funcionamiento actual del portal corporativo y se
-          mantiene excluido de indexación y del mapa de sitio hasta contar con la validación
-          jurídica definitiva y aprobación formal de Gerencia de {siteConfig.legalName}
+          Este documento constituye una propuesta técnica alineada al funcionamiento real actual del
+          portal público de {siteConfig.legalName} y se mantiene excluido de indexación y del mapa de
+          sitio hasta contar con revisión jurídica definitiva y aprobación expresa de Gerencia.
         </p>
       </StatusNotice>
     </div>
@@ -138,24 +139,27 @@ const sections = [
           id="funcionamiento"
           class="scroll-mt-24 space-y-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs sm:p-8"
         >
-          <h2 class="m-0 text-xl font-bold text-ui-text">2. Funcionamiento real del portal web</h2>
+          <h2 class="m-0 text-xl font-bold text-ui-text">
+            2. Funcionamiento real del portal y tratamiento mediante formularios
+          </h2>
           <p class="m-0 text-base leading-relaxed text-ui-text">
-            Este portal web es un sitio estático informativo y comercial. En su versión actual:
+            Este portal web corporativo opera actualmente como un sitio estático informativo y
+            comercial:
           </p>
           <ul class="m-0 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ui-text">
             <li>
-              El asistente de solicitud de cotización prepara el resumen de tu mensaje únicamente de
-              manera local en tu navegador para facilitar el envío voluntario.
+              El asistente de solicitud de cotización (<code>/cotizacion</code>) valida y estructura
+              el resumen del requerimiento exclusivamente de manera local en el navegador del
+              usuario.
             </li>
             <li>
-              El portal <strong
-                >no almacena formularios en un servidor o base de datos propia</strong
-              >, no utiliza <code>localStorage</code> ni <code>sessionStorage</code> para guardar tus
-              datos personales y no ejecuta envíos automáticos en segundo plano.
+              El portal <strong>no envía formularios a un servidor o base de datos propia</strong>,
+              no persiste datos personales en <code>localStorage</code> ni{' '}
+              <code>sessionStorage</code> y no realiza envíos automáticos en segundo plano.
             </li>
             <li>
-              No se utilizan cookies publicitarias ni herramientas comerciales de analítica o
-              seguimiento de terceros.
+              El sitio <strong>no utiliza cookies de seguimiento</strong>, píxeles publicitarios ni
+              herramientas comerciales de analítica de terceros.
             </li>
           </ul>
         </article>
@@ -168,15 +172,27 @@ const sections = [
             3. Datos recibidos por canales comerciales
           </h2>
           <p class="m-0 text-base leading-relaxed text-ui-text">
-            Únicamente cuando decides comunicarte voluntariamente con {siteConfig.legalName} por correo
-            electrónico ({siteConfig.email}), WhatsApp corporativo ({siteConfig.phoneDisplay}) o
-            llamada telefónica, recibiremos los datos de contacto y organización que decidas incluir
-            en tu mensaje (tales como nombre, cargo, empresa, sector, ciudad, correo electrónico,
-            teléfono y detalle de tu requerimiento).
+            Únicamente cuando decides iniciar contacto voluntariamente con {siteConfig.legalName} a través
+            del correo electrónico oficial ({siteConfig.email}), WhatsApp corporativo ({
+              siteConfig.phoneDisplay
+            }) o llamada telefónica, recibiremos los datos que incluyas en tu comunicación:
           </p>
+          <ul class="m-0 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ui-text">
+            <li>
+              <strong>Datos de contacto y representación:</strong> nombre y apellidos, correo electrónico
+              y, opcionalmente, cargo y teléfono o WhatsApp.
+            </li>
+            <li>
+              <strong>Datos de la organización y del requerimiento:</strong> razón social o nombre de
+              la entidad, tipo de organización, sector económico, departamento/ciudad, servicio o programa
+              de interés, descripción del requerimiento y, opcionalmente, RUC, número aproximado de trabajadores,
+              número de sedes y fecha estimada.
+            </li>
+          </ul>
           <p class="m-0 text-sm leading-relaxed text-ui-text">
-            Recomendamos no compartir datos sensibles, información médica de trabajadores ni
-            documentación confidencial durante una consulta comercial inicial.
+            Por principio de minimización de datos, recomendamos no enviar datos sensibles,
+            información médica ocupacional de trabajadores ni documentación confidencial durante una
+            consulta comercial inicial.
           </p>
         </article>
 
@@ -184,16 +200,50 @@ const sections = [
           id="finalidades"
           class="scroll-mt-24 space-y-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs sm:p-8"
         >
-          <h2 class="m-0 text-xl font-bold text-ui-text">4. Finalidades del tratamiento</h2>
+          <h2 class="m-0 text-xl font-bold text-ui-text">
+            4. Finalidades, consentimiento y comunicaciones comerciales
+          </h2>
           <p class="m-0 text-base leading-relaxed text-ui-text">
-            La información proporcionada voluntariamente mediante nuestros canales comerciales se
-            utiliza exclusivamente para:
+            Los datos proporcionados voluntariamente a través de nuestros canales comerciales se
+            tratan exclusivamente para las siguientes finalidades necesarias:
           </p>
           <ul class="m-0 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ui-text">
-            <li>Atender tus consultas técnicas y comerciales.</li>
+            <li>Atender consultas técnicas, normativas y comerciales formuladas por el titular.</li>
             <li>Elaborar y remitir cotizaciones o propuestas técnicas solicitadas.</li>
-            <li>Coordinar reuniones, visitas técnicas o la prestación de servicios acordados.</li>
+            <li>
+              Coordinar reuniones, visitas técnicas o la ejecución de servicios cuando el titular
+              decida avanzar con una relación precontractual o contractual.
+            </li>
           </ul>
+          <p class="m-0 text-sm leading-relaxed text-ui-text">
+            <strong>Comunicaciones comerciales:</strong>
+            {siteConfig.legalName} no incorpora los datos de contacto en listas de envío masivo ni remite
+            publicidad o promociones no solicitadas sin contar previamente con el consentimiento libre,
+            previo, expreso e informado del titular cuando así lo exija la normativa vigente.
+          </p>
+        </article>
+
+        <article
+          id="conservacion"
+          class="scroll-mt-24 space-y-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs sm:p-8"
+        >
+          <h2 class="m-0 text-xl font-bold text-ui-text">
+            5. Conservación de datos y bancos de datos personales
+          </h2>
+          <p class="m-0 text-base leading-relaxed text-ui-text">
+            En aplicación del principio de proporcionalidad y calidad, la información recibida por
+            correo electrónico o mensajería corporativa se conserva únicamente durante el tiempo
+            necesario para atender la consulta o cotización solicitada, gestionar la relación
+            precontractual o contractual que derive de ella y cumplir las obligaciones legales
+            aplicables, procediendo luego a su supresión o bloqueo conforme corresponda.
+          </p>
+          <p class="m-0 text-sm leading-relaxed text-ui-text">
+            En la fase actual, el portal web no opera un banco de datos automatizado propio en
+            servidores web. Cuando se incorporen módulos futuros con almacenamiento digital (como
+            gestión comercial o inscripciones), se actualizará previamente este aviso y se evaluarán
+            las inscripciones y obligaciones aplicables ante la Autoridad Nacional de Protección de
+            Datos Personales (ANPD).
+          </p>
         </article>
 
         <article
@@ -201,19 +251,20 @@ const sections = [
           class="scroll-mt-24 space-y-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs sm:p-8"
         >
           <h2 class="m-0 text-xl font-bold text-ui-text">
-            5. Proveedores tecnológicos externos y registros técnicos
+            6. Proveedores externos y transferencias de datos
           </h2>
           <p class="m-0 text-base leading-relaxed text-ui-text">
-            Cuando nos escribes mediante correo electrónico (Gmail / Google) o mensajería
-            instantánea (WhatsApp / Meta), la transmisión y soporte de dichas comunicaciones se rige
-            adicionalmente por los términos y políticas de privacidad de los respectivos proveedores
-            tecnológicos elegidos por ti para contactarnos.
+            {siteConfig.legalName} no vende ni cede datos personales a terceros con fines publicitarios.
+            Al utilizar voluntariamente correo electrónico (Gmail / Google) o mensajería instantánea (WhatsApp
+            / Meta) para comunicarte con nosotros, el soporte técnico y la transmisión de los mensajes
+            se realizan mediante la infraestructura de dichos proveedores, la cual puede ubicarse fuera
+            del territorio peruano (flujo transfronterizo derivado del canal elegido) y se rige además
+            por sus propias políticas de privacidad.
           </p>
           <p class="m-0 text-sm leading-relaxed text-ui-text">
-            Asimismo, el proveedor de alojamiento web donde se publique el sitio puede generar
-            registros técnicos estándar de acceso y seguridad (como dirección IP, fecha/hora y ruta
-            solicitada) necesarios para la operación, disponibilidad y protección de la
-            infraestructura.
+            Asimismo, la plataforma de alojamiento estático donde se publique el portal puede
+            generar registros técnicos estándar de acceso y seguridad (como dirección IP, fecha/hora
+            y recurso solicitado) estrictamente para operar, entregar y proteger el servicio web.
           </p>
         </article>
 
@@ -222,14 +273,19 @@ const sections = [
           class="scroll-mt-24 space-y-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs sm:p-8"
         >
           <h2 class="m-0 text-xl font-bold text-ui-text">
-            6. Derechos del titular de datos personales
+            7. Derechos del titular de datos personales (ARCO)
           </h2>
           <p class="m-0 text-base leading-relaxed text-ui-text">
             Conforme a la Ley N.° 29733 y el Decreto Supremo N.° 016-2024-JUS, si nos has remitido
             datos personales por nuestros canales comerciales puedes ejercer los derechos de
             <strong>información, acceso, rectificación, cancelación y oposición (ARCO)</strong>, así
-            como revocar tu consentimiento cuando corresponda, respecto de la información que obre
-            bajo control de {siteConfig.legalName}
+            como revocar tu consentimiento cuando el tratamiento se sustente en él, respecto de los
+            datos bajo control de {siteConfig.legalName}
+          </p>
+          <p class="m-0 text-sm leading-relaxed text-ui-text">
+            En caso de considerar que tu solicitud no fue atendida conforme a ley, también tienes
+            derecho a acudir ante la Autoridad Nacional de Protección de Datos Personales del
+            Ministerio de Justicia y Derechos Humanos (MINJUSDH).
           </p>
         </article>
 
@@ -237,10 +293,12 @@ const sections = [
           id="canal-contacto"
           class="scroll-mt-24 space-y-3 rounded-corporate border border-ui-border bg-ui-surface p-6 shadow-xs sm:p-8"
         >
-          <h2 class="m-0 text-xl font-bold text-ui-text">7. Canal de atención y vigencia</h2>
+          <h2 class="m-0 text-xl font-bold text-ui-text">8. Canal de atención y vigencia</h2>
           <p class="m-0 text-base leading-relaxed text-ui-text">
             Para consultas relacionadas con la protección de datos personales o para solicitar el
-            ejercicio de tus derechos, puedes escribir a nuestro correo electrónico oficial:{' '}
+            ejercicio de tus derechos ARCO, puedes escribir a nuestro correo electrónico oficial:{
+              ' '
+            }
             <a
               href={privacyMailtoHref}
               class="font-semibold break-all text-ui-primary underline underline-offset-4 hover:text-ui-primary-hover"
@@ -250,9 +308,9 @@ const sections = [
             .
           </p>
           <p class="m-0 text-sm leading-relaxed text-ui-text">
-            Este aviso se actualizará cuando {siteConfig.legalName} apruebe formalmente su texto jurídico
-            definitivo o incorpore funcionalidades digitales adicionales que impliquen tratamiento directo
-            de datos en sistemas propios.
+            Este borrador de aviso se actualizará cuando {siteConfig.legalName} apruebe formalmente su
+            versión jurídica definitiva, confirme su domicilio legal para publicación o incorpore funcionalidades
+            digitales que impliquen tratamiento automatizado en sistemas propios.
           </p>
         </article>
       </div>
