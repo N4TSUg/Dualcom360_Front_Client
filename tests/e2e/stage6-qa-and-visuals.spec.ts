@@ -181,81 +181,79 @@ test.describe('Stage 6D comprehensive QA, responsive (320-1920px), and accessibi
     ).toBeLessThanOrEqual(56);
   });
 
-  test('captures organized Stage 6D visual evidence matrix when CAPTURE_STAGE6_EVIDENCE=true', async ({
-    page,
-  }) => {
-    test.skip(
-      process.env.CAPTURE_STAGE6_EVIDENCE !== 'true',
-      'Set CAPTURE_STAGE6_EVIDENCE=true to capture Stage 6D PNG evidences.',
-    );
-    test.setTimeout(180_000);
+  if (process.env.CAPTURE_STAGE6_EVIDENCE === 'true') {
+    test('captures organized Stage 6D visual evidence matrix when CAPTURE_STAGE6_EVIDENCE=true', async ({
+      page,
+    }) => {
+      test.setTimeout(180_000);
 
-    const outDir = path.resolve('artifacts/evidencias/etapa-6/6d');
-    fs.mkdirSync(outDir, { recursive: true });
+      const outDir = path.resolve('artifacts/evidencias/etapa-6/6d');
+      fs.mkdirSync(outDir, { recursive: true });
 
-    const captureRoutes = [
-      { slug: 'inicio', path: '/' },
-      { slug: 'nosotros', path: '/nosotros' },
-      { slug: 'servicios', path: '/servicios' },
-      { slug: 'auditoria-mtpe', path: '/servicios/auditoria-legal-sg-sst-mtpe' },
-      { slug: 'consultoria-ssoma', path: '/servicios/consultoria-ssoma' },
-      { slug: 'training', path: '/training' },
-      { slug: 'protege', path: '/protege' },
-      { slug: 'contacto', path: '/contacto' },
-      { slug: 'cotizacion', path: '/cotizacion' },
-      { slug: 'privacidad', path: '/privacidad' },
-      { slug: 'error-404', path: '/404' },
-    ] as const;
+      const captureRoutes = [
+        { slug: 'inicio', path: '/' },
+        { slug: 'nosotros', path: '/nosotros' },
+        { slug: 'servicios', path: '/servicios' },
+        { slug: 'auditoria-mtpe', path: '/servicios/auditoria-legal-sg-sst-mtpe' },
+        { slug: 'consultoria-ssoma', path: '/servicios/consultoria-ssoma' },
+        { slug: 'training', path: '/training' },
+        { slug: 'protege', path: '/protege' },
+        { slug: 'contacto', path: '/contacto' },
+        { slug: 'cotizacion', path: '/cotizacion' },
+        { slug: 'privacidad', path: '/privacidad' },
+        { slug: 'error-404', path: '/404' },
+      ] as const;
 
-    const captureViewports = [
-      { suffix: 'desktop-1440px', width: 1440, height: 900 },
-      { suffix: 'tablet-768px', width: 768, height: 1024 },
-      { suffix: 'mobile-390px', width: 390, height: 844 },
-    ] as const;
+      const captureViewports = [
+        { suffix: 'desktop-1440px', width: 1440, height: 900 },
+        { suffix: 'tablet-768px', width: 768, height: 1024 },
+        { suffix: 'mobile-390px', width: 390, height: 844 },
+      ] as const;
 
-    for (const vp of captureViewports) {
-      await page.setViewportSize({ width: vp.width, height: vp.height });
-      for (const route of captureRoutes) {
-        await page.goto(route.path, { waitUntil: 'networkidle' });
-        await page.screenshot({
-          path: path.join(outDir, `${route.slug}-${vp.suffix}.png`),
-          fullPage: true,
-        });
+      for (const vp of captureViewports) {
+        await page.setViewportSize({ width: vp.width, height: vp.height });
+        for (const route of captureRoutes) {
+          await page.goto(route.path, { waitUntil: 'networkidle' });
+          await page.screenshot({
+            path: path.join(outDir, `${route.slug}-${vp.suffix}.png`),
+            fullPage: true,
+          });
+        }
       }
-    }
 
-    // Specific UI state captures: mobile menu open (390px), quote errors (1440px), quote summary (1440px)
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/', { waitUntil: 'networkidle' });
-    await page.click('#mobile-menu-toggle');
-    await expect(page.locator('#mobile-nav-drawer')).toBeVisible();
-    await page.screenshot({ path: path.join(outDir, 'menu-movil-abierto-390px.png') });
+      // Specific UI state captures: mobile menu open (390px), quote errors (1440px), quote summary (1440px)
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto('/', { waitUntil: 'networkidle' });
+      await page.click('#mobile-menu-toggle');
+      await expect(page.locator('#mobile-nav-drawer')).toBeVisible();
+      await page.screenshot({ path: path.join(outDir, 'menu-movil-abierto-390px.png') });
 
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/cotizacion?servicio=consultoria-ssoma', { waitUntil: 'networkidle' });
-    await page.click('#generate-quote-summary-btn');
-    await expect(page.locator('#quote-error-summary')).toBeVisible();
-    await page.screenshot({
-      path: path.join(outDir, 'cotizacion-errores-1440px.png'),
-      fullPage: true,
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto('/cotizacion?servicio=consultoria-ssoma', { waitUntil: 'networkidle' });
+      await page.click('#generate-quote-summary-btn');
+      await expect(page.locator('#quote-error-summary')).toBeVisible();
+      await page.screenshot({
+        path: path.join(outDir, 'cotizacion-errores-1440px.png'),
+        fullPage: true,
+      });
+
+      await page.fill('#companyName', 'Industrias Cajamarca S.A.C.');
+      await page.selectOption('#organizationType', 'Pequeña o mediana empresa (PYME)');
+      await page.selectOption('#sector', 'Industria');
+      await page.selectOption('#department', 'Cajamarca');
+      await page.fill('#city', 'Cajamarca');
+      await page.fill(
+        '#description',
+        'Solicitamos consultoría SSOMA para actualización de matriz IPERC y soporte al comité SST.',
+      );
+      await page.fill('#contactName', 'Lucía Fernández');
+      await page.fill('#contactEmail', 'lfernandez@industrias.example');
+      await page.click('#generate-quote-summary-btn');
+      await expect(page.locator('#quote-review-ready')).toBeVisible();
+      await page.screenshot({
+        path: path.join(outDir, 'cotizacion-resumen-1440px.png'),
+        fullPage: true,
+      });
     });
-
-    await page.fill('#companyName', 'Industrias Cajamarca S.A.C.');
-    await page.selectOption('#organizationType', 'Pequeña o mediana empresa (PYME)');
-    await page.selectOption('#sector', 'Industria');
-    await page.selectOption('#department', 'Cajamarca');
-    await page.fill('#city', 'Cajamarca');
-    await page.fill(
-      '#description',
-      'Solicitamos consultoría SSOMA para actualización de matriz IPERC y soporte al comité SST.',
-    );
-    await page.fill('#contactName', 'Lucía Fernández');
-    await page.fill('#contactEmail', 'lfernandez@industrias.example');
-    await page.click('#generate-quote-summary-btn');
-    await expect(page.locator('#quote-review-ready')).toBeVisible();
-    await page.screenshot({
-      path: path.join(outDir, 'cotizacion-resumen-1440px.png'),
-      fullPage: true,
-    });
-  });
+  }
 });
