@@ -12,7 +12,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "build:deploy": "node -e \"const { execSync } = require('node:child_process'); execSync('npm run build', { stdio: 'inherit', env: { ...process.env, PUBLIC_DISABLE_DEMO: 'true', PUBLIC_DEPLOY_TARGET: 'release' } });\"",
+    "build:deploy": "node -e \"const { execSync } = require('node:child_process'); const env = { ...process.env, PUBLIC_DISABLE_DEMO: 'true', PUBLIC_DEPLOY_TARGET: 'release' }; execSync('npm run build', { stdio: 'inherit', env }); execSync('node scripts/generate-headers.mjs', { stdio: 'inherit', env });\"",
     "preview": "astro preview",
     "check": "astro check",
     "lint": "eslint .",

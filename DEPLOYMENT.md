@@ -30,6 +30,7 @@ Todas las variables son públicas (`PUBLIC_*`). **Nunca configurar secretos, tok
 | `PUBLIC_DISABLE_DEMO`    | `true`                              | `true`                                                                            |
 | `PUBLIC_DEPLOY_TARGET`   | `release`                           | `release`                                                                         |
 | `PUBLIC_ALLOW_INDEXING`  | `false` (**obligatorio**)           | `true` _(solo tras autorización formal de lanzamiento)_                           |
+| `PUBLIC_ENABLE_HSTS`     | `false` (**obligatorio**)           | `true` _(solo tras verificar HTTPS en dominio propio; sin `preload`)_             |
 | `PUBLIC_SITE_URL`        | _(vacío)_                           | `https://<dominio-oficial-confirmado>` (sin `/` final)                            |
 | `PUBLIC_WHATSAPP_NUMBER` | `51944326402`                       | `51944326402`                                                                     |
 | `PUBLIC_COMPANY_RUC`     | `20604438901`                       | `20604438901`                                                                     |
@@ -46,7 +47,16 @@ Todas las variables son públicas (`PUBLIC_*`). **Nunca configurar secretos, tok
 
 ### 3.1 Plataforma recomendada: Cloudflare Pages (o alternativa Netlify)
 
-Al activar el despliegue, incorporar `public/_headers` (sin configurar ninguna regla SPA catch-all `/* /index.html 200`, para que la plataforma sirva automáticamente `dist/404.html` con estado HTTP `404` real):
+`npm run build:deploy` ejecuta automáticamente `scripts/generate-headers.mjs` y genera `dist/_headers` de forma determinista a partir del artefacto compilado y de las variables de entorno (sin versionar un `public/_headers` estático que pudiera filtrar reglas temporales de preproducción hacia producción):
+
+- **Cálculo automático de CSP:** calcula el hash SHA-256 exacto de los scripts inline ejecutables presentes en `dist/*.html` (cero `'unsafe-inline'`, cero `'unsafe-eval'`).
+- **Aislamiento de ambientes:**
+  - En **preproducción** (`PUBLIC_ALLOW_INDEXING=false` o sin `PUBLIC_SITE_URL` HTTPS): emite `X-Robots-Tag: noindex, nofollow` globalmente y omite `Strict-Transport-Security`.
+  - En **producción indexable** (`PUBLIC_ALLOW_INDEXING=true` + `PUBLIC_SITE_URL` HTTPS válido): retira el `X-Robots-Tag` global, conserva `X-Robots-Tag: noindex, nofollow` solo en `/privacidad`, `/blog` y `/404`, y añade `Strict-Transport-Security: max-age=31536000; includeSubDomains` (**sin `preload`**) únicamente si `PUBLIC_ENABLE_HSTS=true`.
+- **Validación automática de exclusiones:** falla el build si existe `dist/demo-componentes`, si existe `dist/docs/portafolio-dualcom.pdf` sin aprobación o si falta `dist/404.html`.
+- **HTTP 404 real:** no configurar reglas SPA catch-all (`/* /index.html 200`); Cloudflare Pages y Netlify sirven automáticamente `dist/404.html` con estado HTTP `404` real.
+
+Ejemplo de `dist/_headers` generado en **preproducción** (`PUBLIC_ALLOW_INDEXING=false`):
 
 ```text
 /*
@@ -56,16 +66,11 @@ Al activar el despliegue, incorporar `public/_headers` (sin configurar ninguna r
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   X-Frame-Options: DENY
   Cross-Origin-Opener-Policy: same-origin
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Robots-Tag: noindex, nofollow
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 ```
-
-> **Advertencias importantes:**
->
-> 1. **HSTS:** activar `Strict-Transport-Security` únicamente cuando el certificado HTTPS/TLS del dominio esté verificado y estable. **No utilizar `preload`** sin autorización expresa de Gerencia.
-> 2. **Hash CSP del menú móvil:** si en un cambio futuro se modifica el bloque `<script>` de `src/components/layout/SiteHeader.astro`, recalcular el hash SHA-256 sobre el script compilado en `dist/index.html` y actualizar `Content-Security-Policy` antes de publicar.
 
 ### 3.2 Alternativa servidor propio: Nginx
 

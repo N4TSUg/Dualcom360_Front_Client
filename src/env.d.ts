@@ -3,6 +3,7 @@
 interface ImportMetaEnv {
   readonly PUBLIC_SITE_URL?: string;
   readonly PUBLIC_ALLOW_INDEXING?: string;
+  readonly PUBLIC_ENABLE_HSTS?: string;
   readonly PUBLIC_DISABLE_DEMO?: string;
   readonly PUBLIC_DEPLOY_TARGET?: string;
   readonly PUBLIC_WHATSAPP_NUMBER?: string;
