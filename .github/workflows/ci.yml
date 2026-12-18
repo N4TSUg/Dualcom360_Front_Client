@@ -1,0 +1,85 @@
+name: CI — DUALCOM 360 Client Frontend
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-security-gates:
+    name: Build, Lint, Unit, E2E & Security Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies cleanly
+        run: npm ci
+
+      - name: Type-check Astro and TypeScript
+        run: npm run check
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Check Prettier formatting
+        run: npm run format:check
+
+      - name: Run unit tests (including design-tokens SHA-256 and PDF guard)
+        run: npm run test:unit
+
+      - name: Build production-safe deploy artifact (excluding demo routes)
+        run: npm run build:deploy
+
+      - name: Verify release build invariants (no demo page, no unapproved PDF, 404 present)
+        run: |
+          if [ -e "dist/demo-componentes" ]; then
+            echo "ERROR: Technical demo page must not be emitted in build:deploy"
+            exit 1
+          fi
+          if [ -e "dist/docs/portafolio-dualcom.pdf" ]; then
+            echo "ERROR: Unapproved portfolio PDF must not be emitted in public release build"
+            exit 1
+          fi
+          if [ ! -f "dist/404.html" ]; then
+            echo "ERROR: Expected static 404.html artifact is missing"
+            exit 1
+          fi
+
+      - name: Install Playwright Chromium browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Build local test bundle for E2E suite
+        run: npm run build
+
+      - name: Run Playwright E2E and WCAG 2.2 AA accessibility tests
+        run: npm run test:e2e
+
+      - name: Fail on high or critical npm vulnerabilities (all dependencies)
+        run: npm audit --audit-level=high
+
+      - name: Fail on high or critical npm vulnerabilities (production dependencies)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Log residual moderate/low advisories (informational)
+        run: npm audit || true
