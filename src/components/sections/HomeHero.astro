@@ -107,9 +107,9 @@ const {
               <p class="mt-1 mb-0 text-sm text-ui-on-nav/90">{pillarsSubtitle}</p>
             </div>
             <div class="bg-ui-background p-6">
-              <ul class="m-0 flex flex-col gap-4 p-0">
+              <ul class="m-0 flex flex-col gap-3.5 p-0">
                 {pillars.map((pillar) => (
-                  <li class="flex items-start gap-3 rounded-corporate border border-ui-border bg-ui-surface p-4">
+                  <li class="flex items-start gap-3 rounded-corporate border border-ui-border bg-ui-surface p-4 shadow-xs transition-colors duration-150 hover:border-ui-primary">
                     <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-corporate bg-ui-nav text-brand-turquoise">
                       <Icon name={pillar.icon} size={20} />
                     </span>

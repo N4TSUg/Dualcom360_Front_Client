@@ -41,7 +41,7 @@ const defaultMailtoHref = buildMailtoUrl({
   <PageHero
     eyebrow="Asistente comercial · DUALCOM INGENIEROS S.R.L."
     title="Prepara tu solicitud de cotización de forma clara y directa."
-    description="Completa los cuatro bloques para generar un resumen ordenado y editable. No almacenamos tus datos en servidores externos: tú revisas el mensaje y completas el envío desde WhatsApp o tu correo."
+    description="Completa los cuatro bloques para generar un resumen ordenado y editable en tu navegador, sin almacenamiento en servidores propios ni cookies. Luego podrás revisarlo y enviarlo voluntariamente por WhatsApp o correo electrónico."
     breadcrumbs={breadcrumbs}
   >
     <aside
@@ -89,7 +89,7 @@ const defaultMailtoHref = buildMailtoUrl({
         role="alert"
         tabindex="-1"
         hidden
-        class="rounded-corporate border border-l-4 border-ui-error bg-ui-surface p-5 text-ui-text shadow-xs"
+        class="scroll-mt-24 rounded-corporate border border-l-4 border-ui-error bg-ui-surface p-5 text-ui-text shadow-xs"
       >
         <div class="flex items-start gap-3">
           <Icon name="warning" size={20} class="mt-0.5 text-ui-error" />
@@ -97,7 +97,7 @@ const defaultMailtoHref = buildMailtoUrl({
             <p class="m-0 text-sm font-bold text-ui-text">
               Revisa los siguientes campos antes de generar el resumen:
             </p>
-            <ul id="quote-error-list" class="m-0 list-disc space-y-1 pl-5 text-sm text-ui-text">
+            <ul id="quote-error-list" class="m-0 list-disc space-y-1.5 pl-5 text-sm text-ui-text">
             </ul>
           </div>
         </div>
@@ -471,7 +471,7 @@ const defaultMailtoHref = buildMailtoUrl({
         <section
           id="quote-review-section"
           aria-labelledby="review-block-heading"
-          class="flex flex-col gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-yellow bg-ui-surface p-6 shadow-xs sm:p-8"
+          class="flex scroll-mt-24 flex-col gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-yellow bg-ui-surface p-6 shadow-xs sm:p-8"
         >
           <div class="flex items-center gap-3 border-b border-ui-border pb-4">
             <span
@@ -499,11 +499,13 @@ const defaultMailtoHref = buildMailtoUrl({
             tu mensaje listo para revisión.
           </div>
 
-          <div id="quote-review-ready" hidden class="flex flex-col gap-4">
-            <StatusNotice variant="info" title="Resumen listo para revisar y enviar">
-              <p class="m-0">
-                Esta solicitud se preparó únicamente en tu navegador y todavía no ha sido enviada.
-                Para completarla, utiliza uno de los canales directos a continuación.
+          <div id="quote-review-ready" hidden class="flex scroll-mt-24 flex-col gap-4">
+            <StatusNotice variant="info" title="Resumen generado localmente — pendiente de envío">
+              <p id="quote-generated-status" role="status" aria-live="polite" class="m-0">
+                Este resumen se generó únicamente en tu navegador y todavía no ha sido enviado ni
+                registrado. Para completar tu solicitud, revisa o edita el texto y abre WhatsApp, tu
+                aplicación de correo electrónico o cópialo manualmente; el envío se procesará a
+                través del canal externo que elijas.
               </p>
             </StatusNotice>
 
@@ -681,7 +683,12 @@ const defaultMailtoHref = buildMailtoUrl({
         }
         if (errorList instanceof HTMLElement) {
           const li = document.createElement('li');
-          li.textContent = message;
+          const link = document.createElement('a');
+          link.href = `#${fieldId}`;
+          link.textContent = message;
+          link.className =
+            'inline-flex min-h-7 items-center py-1 font-medium text-ui-primary underline underline-offset-2 hover:text-ui-primary-hover';
+          li.appendChild(link);
           errorList.appendChild(li);
         }
       }
@@ -780,7 +787,13 @@ const defaultMailtoHref = buildMailtoUrl({
       if (reviewPlaceholder instanceof HTMLElement) reviewPlaceholder.hidden = true;
       if (reviewReady instanceof HTMLElement) {
         reviewReady.hidden = false;
-        reviewReady.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        const reviewSection = document.getElementById('quote-review-section');
+        if (reviewSection instanceof HTMLElement) {
+          reviewSection.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }
+        if (summaryTextarea instanceof HTMLTextAreaElement) {
+          summaryTextarea.focus({ preventScroll: true });
+        }
       }
     });
 

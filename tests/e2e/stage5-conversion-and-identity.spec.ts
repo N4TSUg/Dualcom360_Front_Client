@@ -71,6 +71,11 @@ test.describe('Stage 5 corporate identity, contact, quote assistant, privacy, 40
     await expect(page.locator('main a[href^="https://wa.me/51944326402"]').first()).toBeVisible();
     await expect(page.locator('main a[href^="mailto:dualcomsrl@gmail.com"]').first()).toBeVisible();
 
+    // Verificar lema oficial legible como texto HTML en el pie de página
+    await expect(page.getByRole('contentinfo')).toContainText(
+      'Gestión que construye · Experiencia que respalda · Capacitación que transforma',
+    );
+
     // Verificar botón flotante de WhatsApp
     const floatingWa = page.locator('[data-whatsapp-floating="true"]');
     await expect(floatingWa).toBeVisible();
@@ -158,6 +163,9 @@ test.describe('Stage 5 corporate identity, contact, quote assistant, privacy, 40
     await expect(page.locator('#quote-error-summary')).toBeHidden();
     await expect(page.locator('#quote-review-ready')).toBeVisible();
 
+    // Verificar gestión automática de foco en el resumen editable generado
+    await expect(page.locator('#quote-summary-textarea')).toBeFocused();
+
     const summaryValue = await page.locator('#quote-summary-textarea').inputValue();
     expect(summaryValue).toContain('SOLICITUD DE COTIZACIÓN — DUALCOM INGENIEROS');
     expect(summaryValue).toContain('Empresa: Industrias Cajamarca S.A.C.');
@@ -165,10 +173,16 @@ test.describe('Stage 5 corporate identity, contact, quote assistant, privacy, 40
     expect(summaryValue).toContain('DUALCOM TRAINING');
     expect(summaryValue).not.toContain('Fecha estimada:');
 
+    // Verificar que editar el resumen actualiza dinámicamente los enlaces de WhatsApp y correo
+    const editedNote = `${summaryValue}\nNota adicional: Atención en turno mañana.`;
+    await page.locator('#quote-summary-textarea').fill(editedNote);
+
     const waHref = await page.locator('#quote-whatsapp-link').getAttribute('href');
     expect(waHref).toMatch(/^https:\/\/wa\.me\/51944326402\?text=/);
+    expect(decodeURIComponent(waHref ?? '')).toContain('Nota adicional: Atención en turno mañana.');
     const mailHref = await page.locator('#quote-email-link').getAttribute('href');
     expect(mailHref).toMatch(/^mailto:dualcomsrl@gmail\.com\?/);
+    expect(decodeURIComponent(mailHref ?? '')).toContain('Nota');
 
     // Probar copia al portapapeles
     await page.locator('#quote-copy-btn').click();
