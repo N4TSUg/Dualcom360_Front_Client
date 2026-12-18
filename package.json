@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Portal web corporativo público (P0) de DUALCOM INGENIEROS S.R.L. — ecosistema DUALCOM 360.",
   "engines": {
-    "node": ">=20.19.0",
+    "node": ">=22.22.0",
     "npm": ">=10.0.0"
   },
   "scripts": {
@@ -23,11 +23,11 @@
     "verify": "npm run check && npm run lint && npm run format:check && npm run test:unit && npm run build"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.3.0",
-    "astro": "^5.7.0"
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "7.4.1"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
+    "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.10.1",
     "@eslint/js": "^9.25.0",
     "@playwright/test": "^1.52.0",
@@ -42,6 +42,6 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^5.8.0",
     "typescript-eslint": "^8.30.0",
-    "vitest": "^3.1.2"
+    "vitest": "^5.1.2"
   }
 }
