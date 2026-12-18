@@ -1,6 +1,8 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import { siteConfig } from '@/config/site';
+import { getApprovedPhoto, type CorporatePhotoSlot } from '@/data/media';
 import Button from '@/components/ui/Button.astro';
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
 
@@ -21,6 +23,8 @@ export interface Props {
   secondaryCtaHref?: string;
   image?: ImageMetadata;
   imageAlt?: string;
+  photoSlot?: CorporatePhotoSlot;
+  highlights?: readonly string[];
   pillarsTitle?: string;
   pillarsSubtitle?: string;
   pillars?: readonly HeroPillar[];
@@ -36,27 +40,32 @@ const {
   secondaryCtaLabel,
   secondaryCtaHref,
   image,
-  imageAlt = 'Equipo técnico de DUALCOM INGENIEROS S.R.L.',
-  pillarsTitle = 'Propuesta de valor',
-  pillarsSubtitle = 'Enfoque técnico, prevención práctica y formación aplicada',
+  imageAlt,
+  photoSlot,
+  highlights = [],
+  pillarsTitle = 'Propuesta de valor institucional',
+  pillarsSubtitle = 'Gestión que construye · Experiencia que respalda · Capacitación que transforma',
   pillars = [],
 } = Astro.props;
+
+const resolvedImage = image ?? (photoSlot ? getApprovedPhoto(photoSlot) : null);
+const resolvedAlt = imageAlt ?? photoSlot?.alt ?? 'Equipo técnico de DUALCOM INGENIEROS S.R.L.';
 ---
 
-<section class="border-b border-ui-border bg-ui-surface py-10 lg:py-14">
+<section class="border-b border-ui-border bg-ui-surface py-10 sm:py-12 lg:py-16">
   <div
-    class="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10"
+    class="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12"
   >
-    <div class="flex flex-col gap-4 lg:col-span-6">
+    <div class="flex flex-col gap-5 lg:col-span-6">
       <div class="flex items-center gap-2">
         <span
           class="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-brand-yellow"
           aria-hidden="true"></span>
-        <p class="m-0 text-sm font-semibold text-ui-primary">{eyebrow}</p>
+        <p class="m-0 text-sm font-semibold tracking-wide text-ui-primary">{eyebrow}</p>
       </div>
 
       <h1
-        class="m-0 text-3xl leading-tight font-bold tracking-tight text-balance text-ui-text sm:text-4xl lg:text-[2.625rem] lg:leading-[1.15]"
+        class="m-0 text-3xl leading-[1.14] font-bold tracking-tight text-balance text-ui-text sm:text-4xl lg:text-[2.75rem]"
       >
         {title}
       </h1>
@@ -65,7 +74,7 @@ const {
         {description}
       </p>
 
-      <div class="flex flex-wrap items-center gap-3 pt-2">
+      <div class="flex flex-wrap items-center gap-3 pt-1">
         <Button
           href={primaryCtaHref}
           variant="cta"
@@ -83,38 +92,64 @@ const {
           )
         }
       </div>
+
+      {
+        highlights.length > 0 && (
+          <ul
+            aria-label="Atributos comerciales clave"
+            class="m-0 flex flex-wrap gap-x-5 gap-y-2 border-t border-ui-border p-0 pt-4 text-sm font-medium text-ui-text"
+          >
+            {highlights.map((item) => (
+              <li class="flex items-center gap-1.5">
+                <Icon name="check-circle" size={16} class="text-ui-primary" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
     </div>
 
     <div class="lg:col-span-6">
       {
-        image ? (
-          <div class="overflow-hidden rounded-corporate border border-ui-border bg-ui-background shadow-sm">
+        resolvedImage ? (
+          <figure class="m-0 overflow-hidden rounded-corporate border border-ui-border bg-ui-nav shadow-md">
             <Image
-              src={image}
-              alt={imageAlt}
-              class="aspect-video h-auto w-full object-cover"
+              src={resolvedImage}
+              alt={resolvedAlt}
+              class="aspect-3/2 h-auto w-full object-cover"
               loading="eager"
               decoding="async"
             />
-          </div>
+            {photoSlot?.caption && (
+              <figcaption class="border-t-2 border-brand-turquoise bg-ui-nav px-5 py-3 text-sm font-medium text-ui-on-nav">
+                {photoSlot.caption}
+              </figcaption>
+            )}
+          </figure>
         ) : (
           <aside
             aria-label={pillarsTitle}
-            class="overflow-hidden rounded-corporate border border-ui-border bg-ui-surface shadow-sm"
+            class="overflow-hidden rounded-corporate border border-brand-turquoise/30 bg-ui-nav text-ui-on-nav shadow-md"
           >
-            <div class="border-b-4 border-brand-turquoise bg-ui-nav px-6 py-4 text-ui-on-nav">
-              <h2 class="m-0 text-lg font-bold text-ui-on-nav">{pillarsTitle}</h2>
-              <p class="mt-1 mb-0 text-sm text-ui-on-nav/90">{pillarsSubtitle}</p>
+            <div class="border-b border-ui-on-nav/15 px-5 py-5 sm:px-6">
+              <p class="m-0 text-xs font-semibold tracking-wider text-ui-on-nav/80 uppercase">
+                {pillarsTitle}
+              </p>
+              <p class="mt-1.5 mb-0 text-base font-bold text-ui-on-nav sm:text-lg">
+                {pillarsSubtitle}
+              </p>
             </div>
-            <div class="bg-ui-background p-6">
-              <ul class="m-0 flex flex-col gap-4 p-0">
+
+            <div class="p-5 sm:p-6">
+              <ul class="m-0 flex flex-col gap-3 p-0">
                 {pillars.map((pillar) => (
-                  <li class="flex items-start gap-3 rounded-corporate border border-ui-border bg-ui-surface p-4">
+                  <li class="flex items-start gap-3.5 rounded-corporate border border-ui-on-nav/15 bg-ui-surface p-4 text-ui-text shadow-xs transition-colors duration-150 hover:border-brand-turquoise">
                     <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-corporate bg-ui-nav text-brand-turquoise">
                       <Icon name={pillar.icon} size={20} />
                     </span>
                     <div class="min-w-0">
-                      <h3 class="m-0 text-base font-bold text-ui-text">{pillar.title}</h3>
+                      <h2 class="m-0 text-base font-bold text-ui-text">{pillar.title}</h2>
                       <p class="mt-1 mb-0 text-sm leading-relaxed text-ui-text">
                         {pillar.description}
                       </p>
@@ -122,6 +157,13 @@ const {
                   </li>
                 ))}
               </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-ui-on-nav/20 bg-brand-graphite px-5 py-3.5 text-xs text-ui-on-nav sm:px-6">
+              <span>
+                <strong>{siteConfig.legalName}</strong> · RUC {siteConfig.ruc}
+              </span>
+              <span>Base {siteConfig.operatingBase} · Cobertura nacional</span>
             </div>
           </aside>
         )

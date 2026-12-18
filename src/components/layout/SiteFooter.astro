@@ -36,7 +36,7 @@ const currentYear = new Date().getFullYear();
 ---
 
 <footer class="border-t-4 border-brand-turquoise bg-ui-nav text-ui-on-nav">
-  <div class="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 pt-12 pb-20 sm:px-6 sm:pb-16">
+  <div class="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 pt-12 pb-24 sm:px-6 sm:pb-16">
     <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-12">
       <div class="flex flex-col gap-4 lg:col-span-4">
         <a
@@ -50,7 +50,10 @@ const currentYear = new Date().getFullYear();
           Empresa peruana de ingeniería, seguridad y salud en el trabajo, consultoría empresarial y
           capacitación especializada.
         </p>
-        <div class="space-y-1 text-xs text-ui-on-nav/90">
+        <p class="m-0 text-xs font-semibold tracking-wide text-ui-on-nav">
+          Gestión que construye · Experiencia que respalda · Capacitación que transforma
+        </p>
+        <div class="space-y-1 border-t border-ui-on-nav/20 pt-3 text-xs text-ui-on-nav/90">
           {
             siteConfig.ruc && (
               <p class="m-0 font-semibold text-ui-on-nav">
@@ -229,10 +232,10 @@ const currentYear = new Date().getFullYear();
     </div>
 
     <div
-      class="flex flex-wrap items-center justify-between gap-3 border-t border-ui-on-nav/20 pt-6 text-sm text-ui-on-nav/90 sm:pr-36"
+      class="flex flex-wrap items-center justify-between gap-3 border-t border-ui-on-nav/20 pt-6 text-sm text-ui-on-nav/90 sm:pr-44"
     >
       <p class="m-0">
-        &copy; {currentYear}
+        &copy; {currentYear}{' '}
         {siteConfig.legalName} Todos los derechos reservados.
       </p>
       <p class="m-0">Ecosistema {siteConfig.ecosystemName}</p>

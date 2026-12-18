@@ -23,7 +23,7 @@ const mailtoHref = buildMailtoUrl({
 const whatsappHref = buildWhatsAppUrl(siteConfig.whatsappNumber, whatsappMessage);
 ---
 
-<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
   <article
     class="flex h-full flex-col justify-between gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-petroleum bg-ui-surface p-6 shadow-xs"
   >
@@ -50,11 +50,23 @@ const whatsappHref = buildWhatsAppUrl(siteConfig.whatsappNumber, whatsappMessage
     <div>
       {
         siteConfig.phoneHref ? (
-          <Button href={siteConfig.phoneHref} variant="primary" size="md" iconLeft="phone">
+          <Button
+            href={siteConfig.phoneHref}
+            variant="primary"
+            size="md"
+            iconLeft="phone"
+            class="w-full sm:w-auto lg:w-full"
+          >
             Llamar ahora
           </Button>
         ) : (
-          <Button href={mailtoHref} variant="primary" size="md" iconLeft="mail">
+          <Button
+            href={mailtoHref}
+            variant="primary"
+            size="md"
+            iconLeft="mail"
+            class="w-full sm:w-auto lg:w-full"
+          >
             Escribir por correo
           </Button>
         )
@@ -95,11 +107,24 @@ const whatsappHref = buildWhatsAppUrl(siteConfig.whatsappNumber, whatsappMessage
     <div>
       {
         whatsappHref ? (
-          <Button href={whatsappHref} variant="cta" size="md" iconLeft="message-circle" external>
+          <Button
+            href={whatsappHref}
+            variant="cta"
+            size="md"
+            iconLeft="message-circle"
+            external
+            class="w-full sm:w-auto lg:w-full"
+          >
             Escribir por WhatsApp
           </Button>
         ) : (
-          <Button href={mailtoHref} variant="cta" size="md" iconLeft="mail">
+          <Button
+            href={mailtoHref}
+            variant="cta"
+            size="md"
+            iconLeft="mail"
+            class="w-full sm:w-auto lg:w-full"
+          >
             Coordinar por correo
           </Button>
         )
@@ -108,7 +133,7 @@ const whatsappHref = buildWhatsAppUrl(siteConfig.whatsappNumber, whatsappMessage
   </article>
 
   <article
-    class="flex h-full flex-col justify-between gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-yellow bg-ui-surface p-6 shadow-xs"
+    class="flex h-full flex-col justify-between gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-yellow bg-ui-surface p-6 shadow-xs md:col-span-2 lg:col-span-1"
   >
     <div class="flex flex-col gap-3">
       <div
@@ -122,14 +147,20 @@ const whatsappHref = buildWhatsAppUrl(siteConfig.whatsappNumber, whatsappMessage
         multisede y documentación comercial.
       </p>
       <div
-        class="rounded-corporate border border-ui-border bg-ui-background px-4 py-3 font-mono text-sm font-semibold break-all text-ui-text"
+        class="rounded-corporate border border-ui-border bg-ui-background px-4 py-3 font-mono text-sm font-semibold break-words text-ui-text"
       >
         {siteConfig.email}
       </div>
     </div>
 
     <div>
-      <Button href={mailtoHref} variant="secondary" size="md" iconLeft="mail">
+      <Button
+        href={mailtoHref}
+        variant="secondary"
+        size="md"
+        iconLeft="mail"
+        class="w-full sm:w-auto lg:w-full"
+      >
         Enviar correo corporativo
       </Button>
     </div>

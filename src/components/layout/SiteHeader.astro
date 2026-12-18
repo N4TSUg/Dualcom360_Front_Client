@@ -152,6 +152,11 @@ const quoteHref = resolveQuoteActionHref(
       );
       drawer.hidden = !isOpen;
 
+      const floatingWhatsApp = document.querySelector('[data-whatsapp-floating="true"]');
+      if (floatingWhatsApp instanceof HTMLElement) {
+        floatingWhatsApp.hidden = isOpen;
+      }
+
       if (openIcon instanceof HTMLElement) {
         openIcon.hidden = isOpen;
       }

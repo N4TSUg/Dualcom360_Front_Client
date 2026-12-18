@@ -36,12 +36,13 @@ const defaultMailtoHref = buildMailtoUrl({
   description="Asistente guiado de DUALCOM INGENIEROS S.R.L. para estructurar tu solicitud de cotización en auditorías SG-SST MTPE, consultoría SSOMA, DUALCOM TRAINING o DUALCOM Protege y enviarla por WhatsApp o correo."
   pathname="/cotizacion"
   pageIndexable={true}
+  showWhatsAppFloating={false}
   structuredData={breadcrumbJsonLd ? [breadcrumbJsonLd] : []}
 >
   <PageHero
     eyebrow="Asistente comercial · DUALCOM INGENIEROS S.R.L."
     title="Prepara tu solicitud de cotización de forma clara y directa."
-    description="Completa los cuatro bloques para generar un resumen ordenado y editable. No almacenamos tus datos en servidores externos: tú revisas el mensaje y completas el envío desde WhatsApp o tu correo."
+    description="Completa los cuatro bloques para generar un resumen ordenado y editable en tu navegador, sin almacenamiento en servidores propios ni cookies. Luego podrás revisarlo y enviarlo voluntariamente por WhatsApp o correo electrónico."
     breadcrumbs={breadcrumbs}
   >
     <aside
@@ -72,11 +73,53 @@ const defaultMailtoHref = buildMailtoUrl({
 
   <section
     id="asistente-cotizacion"
-    class="border-b border-ui-border bg-ui-background py-10 lg:py-14"
+    class="border-b border-ui-border bg-ui-background py-8 lg:py-14"
     aria-labelledby="asistente-heading"
   >
-    <div class="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 sm:px-6">
+    <div class="mx-auto flex w-full max-w-5xl flex-col gap-5 px-4 sm:gap-6 sm:px-6">
       <h2 id="asistente-heading" class="sr-only">Formulario guiado de solicitud de cotización</h2>
+
+      <div
+        class="flex flex-wrap items-center justify-between gap-3 rounded-corporate border border-ui-border bg-ui-surface px-4 py-3 text-xs font-medium text-ui-text shadow-xs sm:px-5"
+      >
+        <ol
+          aria-label="Pasos del asistente"
+          class="m-0 flex flex-wrap items-center gap-x-3 gap-y-1.5 p-0"
+        >
+          <li class="inline-flex items-center gap-1.5">
+            <span
+              class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-ui-primary text-[11px] font-bold text-ui-on-primary"
+              >1</span
+            >
+            <span>Organización</span>
+          </li>
+          <li class="inline-flex items-center gap-1.5">
+            <span
+              class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-ui-primary text-[11px] font-bold text-ui-on-primary"
+              >2</span
+            >
+            <span>Requerimiento</span>
+          </li>
+          <li class="inline-flex items-center gap-1.5">
+            <span
+              class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-ui-primary text-[11px] font-bold text-ui-on-primary"
+              >3</span
+            >
+            <span>Contacto</span>
+          </li>
+          <li class="inline-flex items-center gap-1.5">
+            <span
+              class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-ui-nav text-[11px] font-bold text-ui-on-nav"
+              >4</span
+            >
+            <span>Resumen</span>
+          </li>
+        </ol>
+        <p class="m-0 text-xs text-ui-muted">
+          <span class="font-bold text-ui-error" aria-hidden="true">*</span> Campos obligatorios · Los
+          opcionales se agrupan al final de cada bloque.
+        </p>
+      </div>
 
       <div id="quote-prefill-notice" hidden>
         <StatusNotice variant="info" title="Servicio o programa precargado">
@@ -89,7 +132,7 @@ const defaultMailtoHref = buildMailtoUrl({
         role="alert"
         tabindex="-1"
         hidden
-        class="rounded-corporate border border-l-4 border-ui-error bg-ui-surface p-5 text-ui-text shadow-xs"
+        class="scroll-mt-24 rounded-corporate border border-l-4 border-ui-error bg-ui-surface p-5 text-ui-text shadow-xs"
       >
         <div class="flex items-start gap-3">
           <Icon name="warning" size={20} class="mt-0.5 text-ui-error" />
@@ -97,7 +140,7 @@ const defaultMailtoHref = buildMailtoUrl({
             <p class="m-0 text-sm font-bold text-ui-text">
               Revisa los siguientes campos antes de generar el resumen:
             </p>
-            <ul id="quote-error-list" class="m-0 list-disc space-y-1 pl-5 text-sm text-ui-text">
+            <ul id="quote-error-list" class="m-0 list-disc space-y-1.5 pl-5 text-sm text-ui-text">
             </ul>
           </div>
         </div>
@@ -112,26 +155,26 @@ const defaultMailtoHref = buildMailtoUrl({
       >
         <!-- Bloque 1 — Organización -->
         <fieldset
-          class="m-0 flex flex-col gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-petroleum bg-ui-surface p-6 shadow-xs sm:p-8"
+          class="m-0 flex flex-col gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-petroleum bg-ui-surface p-4 shadow-xs sm:p-6 lg:p-8"
         >
           <legend class="sr-only">Bloque 1 — Organización</legend>
-          <div class="flex items-center gap-3 border-b border-ui-border pb-4">
+          <div class="flex items-center gap-3 border-b border-ui-border pb-3.5 sm:pb-4">
             <span
-              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ui-primary text-sm font-bold text-ui-on-primary"
+              class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ui-primary text-sm font-bold text-ui-on-primary sm:h-9 sm:w-9"
               aria-hidden="true"
             >
               1
             </span>
             <div>
-              <h3 class="m-0 text-xl font-bold text-ui-text">Bloque 1 — Organización</h3>
+              <h3 class="m-0 text-lg font-bold text-ui-text sm:text-xl">Bloque 1 — Organización</h3>
               <p class="m-0 text-sm text-ui-muted">
                 Información general de tu empresa, entidad o institución educativa.
               </p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div class="flex flex-col gap-1.5">
+          <div class="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
+            <div class="flex flex-col gap-1.5 md:col-span-2">
               <label for="companyName" class="text-sm font-semibold text-ui-text">
                 Nombre de empresa o institución <span class="text-ui-error" aria-hidden="true"
                   >*</span
@@ -187,23 +230,6 @@ const defaultMailtoHref = buildMailtoUrl({
             </div>
 
             <div class="flex flex-col gap-1.5">
-              <label for="ruc" class="text-sm font-semibold text-ui-text">
-                RUC <span class="font-normal text-ui-muted">(opcional, 11 dígitos)</span>
-              </label>
-              <input
-                id="ruc"
-                name="ruc"
-                type="text"
-                inputmode="numeric"
-                maxlength="11"
-                placeholder="Ej. 20XXXXXXXXX"
-                aria-describedby="ruc-error"
-                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
-              />
-              <p id="ruc-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
-            </div>
-
-            <div class="flex flex-col gap-1.5">
               <label for="department" class="text-sm font-semibold text-ui-text">
                 Departamento o región <span class="text-ui-error" aria-hidden="true">*</span>
               </label>
@@ -239,30 +265,58 @@ const defaultMailtoHref = buildMailtoUrl({
               <p id="city-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
             </div>
           </div>
+
+          <div
+            class="flex flex-col gap-3 rounded-corporate border border-ui-border bg-ui-background p-3.5 sm:p-4"
+          >
+            <p class="m-0 text-xs font-semibold tracking-wide text-ui-text uppercase">
+              Dato complementario (opcional)
+            </p>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div class="flex flex-col gap-1.5">
+                <label for="ruc" class="text-sm font-semibold text-ui-text">
+                  RUC <span class="font-normal">(opcional, 11 dígitos)</span>
+                </label>
+                <input
+                  id="ruc"
+                  name="ruc"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="11"
+                  placeholder="Ej. 20XXXXXXXXX"
+                  aria-describedby="ruc-error"
+                  class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+                />
+                <p id="ruc-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
+              </div>
+            </div>
+          </div>
         </fieldset>
 
         <!-- Bloque 2 — Requerimiento -->
         <fieldset
-          class="m-0 flex flex-col gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-turquoise bg-ui-surface p-6 shadow-xs sm:p-8"
+          class="m-0 flex flex-col gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-turquoise bg-ui-surface p-4 shadow-xs sm:p-6 lg:p-8"
         >
           <legend class="sr-only">Bloque 2 — Requerimiento</legend>
-          <div class="flex items-center gap-3 border-b border-ui-border pb-4">
+          <div class="flex items-center gap-3 border-b border-ui-border pb-3.5 sm:pb-4">
             <span
-              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ui-primary text-sm font-bold text-ui-on-primary"
+              class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ui-primary text-sm font-bold text-ui-on-primary sm:h-9 sm:w-9"
               aria-hidden="true"
             >
               2
             </span>
             <div>
-              <h3 class="m-0 text-xl font-bold text-ui-text">Bloque 2 — Requerimiento</h3>
+              <h3 class="m-0 text-lg font-bold text-ui-text sm:text-xl">
+                Bloque 2 — Requerimiento
+              </h3>
               <p class="m-0 text-sm text-ui-muted">
                 Selecciona la línea de servicio o programa y detalla brevemente el alcance.
               </p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div class="flex flex-col gap-1.5 md:col-span-2">
+          <div class="grid grid-cols-1 gap-4 sm:gap-5">
+            <div class="flex flex-col gap-1.5">
               <label for="serviceKey" class="text-sm font-semibold text-ui-text">
                 Servicio o programa requerido <span class="text-ui-error" aria-hidden="true">*</span
                 >
@@ -289,38 +343,6 @@ const defaultMailtoHref = buildMailtoUrl({
             </div>
 
             <div class="flex flex-col gap-1.5">
-              <label for="workersCount" class="text-sm font-semibold text-ui-text">
-                Cantidad aproximada de trabajadores{' '}
-                <span class="font-normal text-ui-muted">(opcional)</span>
-              </label>
-              <input
-                id="workersCount"
-                name="workersCount"
-                type="text"
-                maxlength="40"
-                placeholder="Ej. 25 trabajadores / 120 colaboradores"
-                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
-              />
-            </div>
-
-            <div class="flex flex-col gap-1.5">
-              <label for="sitesCount" class="text-sm font-semibold text-ui-text">
-                Número de sedes <span class="font-normal text-ui-muted">(opcional)</span>
-              </label>
-              <input
-                id="sitesCount"
-                name="sitesCount"
-                type="text"
-                inputmode="numeric"
-                maxlength="4"
-                placeholder="Ej. 1"
-                aria-describedby="sitesCount-error"
-                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
-              />
-              <p id="sitesCount-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
-            </div>
-
-            <div class="flex flex-col gap-1.5 md:col-span-2">
               <label for="description" class="text-sm font-semibold text-ui-text">
                 Descripción del requerimiento <span class="text-ui-error" aria-hidden="true">*</span
                 >
@@ -340,45 +362,87 @@ const defaultMailtoHref = buildMailtoUrl({
               </p>
               <p id="description-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
             </div>
+          </div>
 
-            <div class="flex flex-col gap-1.5">
-              <label for="estimatedDate" class="text-sm font-semibold text-ui-text">
-                Fecha estimada de atención <span class="font-normal text-ui-muted">(opcional)</span>
-              </label>
-              <input
-                id="estimatedDate"
-                name="estimatedDate"
-                type="date"
-                aria-describedby="estimatedDate-error"
-                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
-              />
-              <p id="estimatedDate-error" class="m-0 text-xs font-semibold text-ui-error" hidden>
-              </p>
+          <div
+            class="flex flex-col gap-3 rounded-corporate border border-ui-border bg-ui-background p-3.5 sm:p-4"
+          >
+            <p class="m-0 text-xs font-semibold tracking-wide text-ui-text uppercase">
+              Detalles complementarios del alcance (opcionales)
+            </p>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <div class="flex flex-col gap-1.5">
+                <label for="workersCount" class="text-sm font-semibold text-ui-text">
+                  Trabajadores aprox. <span class="font-normal">(opcional)</span>
+                </label>
+                <input
+                  id="workersCount"
+                  name="workersCount"
+                  type="text"
+                  maxlength="40"
+                  placeholder="Ej. 25 trabajadores"
+                  class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+                />
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="sitesCount" class="text-sm font-semibold text-ui-text">
+                  Número de sedes <span class="font-normal">(opcional)</span>
+                </label>
+                <input
+                  id="sitesCount"
+                  name="sitesCount"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="4"
+                  placeholder="Ej. 1"
+                  aria-describedby="sitesCount-error"
+                  class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+                />
+                <p id="sitesCount-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="estimatedDate" class="text-sm font-semibold text-ui-text">
+                  Fecha estimada <span class="font-normal">(opcional)</span>
+                </label>
+                <input
+                  id="estimatedDate"
+                  name="estimatedDate"
+                  type="date"
+                  aria-describedby="estimatedDate-error"
+                  class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+                />
+                <p id="estimatedDate-error" class="m-0 text-xs font-semibold text-ui-error" hidden>
+                </p>
+              </div>
             </div>
           </div>
         </fieldset>
 
         <!-- Bloque 3 — Contacto -->
         <fieldset
-          class="m-0 flex flex-col gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-petroleum bg-ui-surface p-6 shadow-xs sm:p-8"
+          class="m-0 flex flex-col gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-petroleum bg-ui-surface p-4 shadow-xs sm:p-6 lg:p-8"
         >
           <legend class="sr-only">Bloque 3 — Contacto</legend>
-          <div class="flex items-center gap-3 border-b border-ui-border pb-4">
+          <div class="flex items-center gap-3 border-b border-ui-border pb-3.5 sm:pb-4">
             <span
-              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ui-primary text-sm font-bold text-ui-on-primary"
+              class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ui-primary text-sm font-bold text-ui-on-primary sm:h-9 sm:w-9"
               aria-hidden="true"
             >
               3
             </span>
             <div>
-              <h3 class="m-0 text-xl font-bold text-ui-text">Bloque 3 — Persona de contacto</h3>
+              <h3 class="m-0 text-lg font-bold text-ui-text sm:text-xl">
+                Bloque 3 — Persona de contacto
+              </h3>
               <p class="m-0 text-sm text-ui-muted">
                 Datos de quien recibirá la respuesta técnico-comercial.
               </p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div class="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
             <div class="flex flex-col gap-1.5">
               <label for="contactName" class="text-sm font-semibold text-ui-text">
                 Nombre del contacto <span class="text-ui-error" aria-hidden="true">*</span>
@@ -398,21 +462,6 @@ const defaultMailtoHref = buildMailtoUrl({
             </div>
 
             <div class="flex flex-col gap-1.5">
-              <label for="contactRole" class="text-sm font-semibold text-ui-text">
-                Cargo <span class="font-normal text-ui-muted">(opcional)</span>
-              </label>
-              <input
-                id="contactRole"
-                name="contactRole"
-                type="text"
-                autocomplete="organization-title"
-                maxlength="100"
-                placeholder="Ej. Jefe de Operaciones / Administrador / Director"
-                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
-              />
-            </div>
-
-            <div class="flex flex-col gap-1.5">
               <label for="contactEmail" class="text-sm font-semibold text-ui-text">
                 Correo electrónico <span class="text-ui-error" aria-hidden="true">*</span>
               </label>
@@ -429,30 +478,57 @@ const defaultMailtoHref = buildMailtoUrl({
               />
               <p id="contactEmail-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
             </div>
+          </div>
 
-            <div class="flex flex-col gap-1.5">
-              <label for="contactPhone" class="text-sm font-semibold text-ui-text">
-                Teléfono o WhatsApp <span class="font-normal text-ui-muted">(opcional)</span>
-              </label>
-              <input
-                id="contactPhone"
-                name="contactPhone"
-                type="tel"
-                autocomplete="tel"
-                maxlength="30"
-                placeholder="Ej. +51 9XX XXX XXX"
-                aria-describedby="contactPhone-error"
-                class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
-              />
-              <p id="contactPhone-error" class="m-0 text-xs font-semibold text-ui-error" hidden></p>
+          <div
+            class="flex flex-col gap-3 rounded-corporate border border-ui-border bg-ui-background p-3.5 sm:p-4"
+          >
+            <p class="m-0 text-xs font-semibold tracking-wide text-ui-text uppercase">
+              Datos de contacto complementarios (opcionales)
+            </p>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div class="flex flex-col gap-1.5">
+                <label for="contactRole" class="text-sm font-semibold text-ui-text">
+                  Cargo <span class="font-normal">(opcional)</span>
+                </label>
+                <input
+                  id="contactRole"
+                  name="contactRole"
+                  type="text"
+                  autocomplete="organization-title"
+                  maxlength="100"
+                  placeholder="Ej. Jefe de Operaciones / Administrador"
+                  class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+                />
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="contactPhone" class="text-sm font-semibold text-ui-text">
+                  Teléfono o WhatsApp <span class="font-normal">(opcional)</span>
+                </label>
+                <input
+                  id="contactPhone"
+                  name="contactPhone"
+                  type="tel"
+                  autocomplete="tel"
+                  maxlength="30"
+                  placeholder="Ej. +51 9XX XXX XXX"
+                  aria-describedby="contactPhone-error"
+                  class="min-h-control rounded-corporate border border-ui-border bg-ui-surface px-3.5 py-2 text-base text-ui-text transition-colors duration-150 focus:border-ui-primary"
+                />
+                <p id="contactPhone-error" class="m-0 text-xs font-semibold text-ui-error" hidden>
+                </p>
+              </div>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3 border-t border-ui-border pt-4">
+          <div
+            class="flex flex-col gap-3 border-t border-ui-border pt-4 sm:flex-row sm:items-center"
+          >
             <button
               id="generate-quote-summary-btn"
               type="submit"
-              class="inline-flex min-h-control cursor-pointer items-center justify-center gap-2 rounded-corporate border-2 border-ui-cta bg-ui-cta px-6 py-2.5 text-base font-semibold text-ui-on-cta transition-colors duration-150 hover:border-ui-cta-hover hover:bg-ui-cta-hover"
+              class="inline-flex min-h-control w-full cursor-pointer items-center justify-center gap-2 rounded-corporate border-2 border-ui-cta bg-ui-cta px-6 py-2.5 text-base font-semibold text-ui-on-cta transition-colors duration-150 hover:border-ui-cta-hover hover:bg-ui-cta-hover sm:w-auto"
             >
               <Icon name="clipboard-check" size={18} />
               <span>Generar resumen de solicitud</span>
@@ -460,7 +536,7 @@ const defaultMailtoHref = buildMailtoUrl({
             <button
               id="reset-quote-form-btn"
               type="reset"
-              class="inline-flex min-h-control cursor-pointer items-center justify-center gap-2 rounded-corporate border-2 border-ui-border bg-ui-surface px-4 py-2 text-sm font-semibold text-ui-text transition-colors duration-150 hover:border-ui-primary hover:text-ui-primary"
+              class="inline-flex min-h-control w-full cursor-pointer items-center justify-center gap-2 rounded-corporate border-2 border-ui-border bg-ui-surface px-4 py-2 text-sm font-semibold text-ui-text transition-colors duration-150 hover:border-ui-primary hover:text-ui-primary sm:w-auto"
             >
               Limpiar formulario
             </button>
@@ -471,7 +547,7 @@ const defaultMailtoHref = buildMailtoUrl({
         <section
           id="quote-review-section"
           aria-labelledby="review-block-heading"
-          class="flex flex-col gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-yellow bg-ui-surface p-6 shadow-xs sm:p-8"
+          class="flex scroll-mt-24 flex-col gap-5 rounded-corporate border border-t-4 border-ui-border border-t-brand-yellow bg-ui-surface p-4 shadow-xs sm:p-6 lg:p-8"
         >
           <div class="flex items-center gap-3 border-b border-ui-border pb-4">
             <span
@@ -499,11 +575,13 @@ const defaultMailtoHref = buildMailtoUrl({
             tu mensaje listo para revisión.
           </div>
 
-          <div id="quote-review-ready" hidden class="flex flex-col gap-4">
-            <StatusNotice variant="info" title="Resumen listo para revisar y enviar">
-              <p class="m-0">
-                Esta solicitud se preparó únicamente en tu navegador y todavía no ha sido enviada.
-                Para completarla, utiliza uno de los canales directos a continuación.
+          <div id="quote-review-ready" hidden class="flex scroll-mt-24 flex-col gap-4">
+            <StatusNotice variant="info" title="Resumen generado localmente — pendiente de envío">
+              <p id="quote-generated-status" role="status" aria-live="polite" class="m-0">
+                Este resumen se generó únicamente en tu navegador y todavía no ha sido enviado ni
+                registrado. Para completar tu solicitud, revisa o edita el texto y abre WhatsApp, tu
+                aplicación de correo electrónico o cópialo manualmente; el envío se procesará a
+                través del canal externo que elijas.
               </p>
             </StatusNotice>
 
@@ -529,13 +607,13 @@ const defaultMailtoHref = buildMailtoUrl({
               </StatusNotice>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3 pt-1">
+            <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 id="quote-whatsapp-link"
                 href={defaultWhatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-control items-center justify-center gap-2 rounded-corporate border-2 border-ui-cta bg-ui-cta px-5 py-2.5 text-sm font-semibold text-ui-on-cta no-underline transition-colors duration-150 hover:border-ui-cta-hover hover:bg-ui-cta-hover"
+                class="inline-flex min-h-control w-full items-center justify-center gap-2 rounded-corporate border-2 border-ui-cta bg-ui-cta px-5 py-2.5 text-sm font-semibold text-ui-on-cta no-underline transition-colors duration-150 hover:border-ui-cta-hover hover:bg-ui-cta-hover sm:w-auto"
               >
                 <Icon name="message-circle" size={18} />
                 <span>Preparar solicitud por WhatsApp</span>
@@ -544,7 +622,7 @@ const defaultMailtoHref = buildMailtoUrl({
               <a
                 id="quote-email-link"
                 href={defaultMailtoHref}
-                class="inline-flex min-h-control items-center justify-center gap-2 rounded-corporate border-2 border-ui-primary bg-ui-primary px-5 py-2.5 text-sm font-semibold text-ui-on-primary no-underline transition-colors duration-150 hover:border-ui-primary-hover hover:bg-ui-primary-hover"
+                class="inline-flex min-h-control w-full items-center justify-center gap-2 rounded-corporate border-2 border-ui-primary bg-ui-primary px-5 py-2.5 text-sm font-semibold text-ui-on-primary no-underline transition-colors duration-150 hover:border-ui-primary-hover hover:bg-ui-primary-hover sm:w-auto"
               >
                 <Icon name="mail" size={18} />
                 <span>Preparar solicitud por correo electrónico</span>
@@ -553,7 +631,7 @@ const defaultMailtoHref = buildMailtoUrl({
               <button
                 id="quote-copy-btn"
                 type="button"
-                class="inline-flex min-h-control cursor-pointer items-center justify-center gap-2 rounded-corporate border-2 border-ui-primary bg-ui-surface px-5 py-2.5 text-sm font-semibold text-ui-primary transition-colors duration-150 hover:bg-ui-background"
+                class="inline-flex min-h-control w-full cursor-pointer items-center justify-center gap-2 rounded-corporate border-2 border-ui-primary bg-ui-surface px-5 py-2.5 text-sm font-semibold text-ui-primary transition-colors duration-150 hover:bg-ui-background sm:w-auto"
               >
                 <Icon name="copy" size={18} />
                 <span>Copiar solicitud al portapapeles</span>
@@ -681,7 +759,12 @@ const defaultMailtoHref = buildMailtoUrl({
         }
         if (errorList instanceof HTMLElement) {
           const li = document.createElement('li');
-          li.textContent = message;
+          const link = document.createElement('a');
+          link.href = `#${fieldId}`;
+          link.textContent = message;
+          link.className =
+            'inline-flex min-h-7 items-center py-1 font-medium text-ui-primary underline underline-offset-2 hover:text-ui-primary-hover';
+          li.appendChild(link);
           errorList.appendChild(li);
         }
       }
@@ -780,7 +863,13 @@ const defaultMailtoHref = buildMailtoUrl({
       if (reviewPlaceholder instanceof HTMLElement) reviewPlaceholder.hidden = true;
       if (reviewReady instanceof HTMLElement) {
         reviewReady.hidden = false;
-        reviewReady.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        const reviewSection = document.getElementById('quote-review-section');
+        if (reviewSection instanceof HTMLElement) {
+          reviewSection.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }
+        if (summaryTextarea instanceof HTMLTextAreaElement) {
+          summaryTextarea.focus({ preventScroll: true });
+        }
       }
     });
 
