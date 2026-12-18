@@ -105,29 +105,80 @@ test.describe('Stage 6D comprehensive QA, responsive (320-1920px), and accessibi
     expect(privacyAxe.violations).toEqual([]);
   });
 
-  test('verifies floating WhatsApp button does not overlap footer copyright at 1440px and 390px', async ({
+  test('verifies floating WhatsApp button does not overlap footer, mobile menu, or quote form across viewports', async ({
     page,
   }) => {
+    // 1. On /cotizacion, floating WhatsApp is disabled to guarantee zero overlap with form controls/errors
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/cotizacion', { waitUntil: 'networkidle' });
+    await expect(page.locator('[data-whatsapp-floating="true"]')).toHaveCount(0);
+
+    // 2. When mobile menu opens on /, floating WhatsApp hides cleanly and restores on close
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const floatingWa = page.locator('[data-whatsapp-floating="true"]');
+    await expect(floatingWa).toBeVisible();
+    await page.click('#mobile-menu-toggle');
+    await expect(page.locator('#mobile-nav-drawer')).toBeVisible();
+    await expect(floatingWa).toBeHidden();
+    await page.keyboard.press('Escape');
+    await expect(floatingWa).toBeVisible();
+
+    // 3. No overlap with footer copyright or footer links at 390px, 768px, and 1440px
     for (const vp of [
-      { width: 1440, height: 900 },
       { width: 390, height: 844 },
+      { width: 768, height: 1024 },
+      { width: 1440, height: 900 },
     ]) {
       await page.setViewportSize(vp);
       await page.goto('/', { waitUntil: 'networkidle' });
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 
       const overlap = await page.evaluate(() => {
-        const wa = document.querySelector(
-          'a[href^="https://wa.me/51944326402"][aria-label*="WhatsApp"]',
-        );
-        const copyright = document.querySelector('footer p');
-        if (!wa || !copyright) return false;
+        const wa = document.querySelector('[data-whatsapp-floating="true"]');
+        const footerItems = Array.from(document.querySelectorAll('footer p, footer a'));
+        if (!wa) return false;
         const a = wa.getBoundingClientRect();
-        const b = copyright.getBoundingClientRect();
-        return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom);
+        return footerItems.some((item) => {
+          const b = item.getBoundingClientRect();
+          if (b.width === 0 || b.height === 0) return false;
+          return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom);
+        });
       });
-      expect(overlap, `Floating WhatsApp overlapped footer at ${vp.width}px`).toBe(false);
+      expect(overlap, `Floating WhatsApp overlapped footer content at ${vp.width}px`).toBe(false);
     }
+  });
+
+  test('verifies sticky header stays pinned at top=0 during scroll and tablet contact email stays single-line', async ({
+    page,
+  }) => {
+    // 1. Sticky header behavior during scroll on / and /cotizacion
+    await page.setViewportSize({ width: 1440, height: 900 });
+    for (const route of ['/', '/cotizacion']) {
+      await page.goto(route, { waitUntil: 'networkidle' });
+      for (const y of [0, 500, 1100]) {
+        await page.evaluate((pos) => window.scrollTo(0, pos), y);
+        const headerTop = await page.evaluate(
+          () => document.querySelector('header')?.getBoundingClientRect().top ?? -999,
+        );
+        expect(
+          Math.abs(headerTop),
+          `Sticky header drifted at scrollY=${y} on ${route}`,
+        ).toBeLessThanOrEqual(1);
+      }
+    }
+
+    // 2. Contact email card on tablet (768px) does not wrap mid-word
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto('/contacto', { waitUntil: 'networkidle' });
+    const emailBox = await page
+      .locator('main div.font-mono', { hasText: 'dualcomsrl@gmail.com' })
+      .first()
+      .boundingBox();
+    expect(emailBox, 'Expected corporate email display box on /contacto').not.toBeNull();
+    expect(
+      emailBox?.height ?? 999,
+      'Corporate email box wrapped unexpectedly on tablet 768px',
+    ).toBeLessThanOrEqual(56);
   });
 
   test('captures organized Stage 6D visual evidence matrix when CAPTURE_STAGE6_EVIDENCE=true', async ({
