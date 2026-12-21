@@ -5,15 +5,28 @@ export interface MailtoOptions {
 }
 
 export function buildMailtoUrl({ email, subject, body }: MailtoOptions): string {
-  const params = new URLSearchParams();
-  if (subject && subject.trim().length > 0) {
-    params.set('subject', subject.trim());
+  const cleanEmail = email.trim();
+  const queryParts: string[] = [];
+
+  // RFC 6068: usar codificación porcentual (%20 para espacios, %2B para "+", %0D%0A para CRLF)
+  // en lugar de URLSearchParams (application/x-www-form-urlencoded), que Outlook muestra como "+".
+  const normalizedSubject = subject
+    ?.replace(/[\r\n]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (normalizedSubject && normalizedSubject.length > 0) {
+    queryParts.push(`subject=${encodeURIComponent(normalizedSubject)}`);
   }
-  if (body && body.trim().length > 0) {
-    params.set('body', body.trim());
+
+  const trimmedBody = body?.trim();
+  if (trimmedBody && trimmedBody.length > 0) {
+    const crlfBody = trimmedBody.replace(/\r\n|\r|\n/g, '\r\n');
+    queryParts.push(`body=${encodeURIComponent(crlfBody)}`);
   }
-  const query = params.toString();
-  return query ? `mailto:${email}?${query}` : `mailto:${email}`;
+
+  return queryParts.length > 0
+    ? `mailto:${cleanEmail}?${queryParts.join('&')}`
+    : `mailto:${cleanEmail}`;
 }
 
 export function buildWhatsAppUrl(phoneDigits: string | null, message?: string): string | null {

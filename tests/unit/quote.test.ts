@@ -127,4 +127,39 @@ describe('quote assistant logic', () => {
     expect(hugeLinks.whatsappHref).toBeNull();
     expect(hugeLinks.mailtoExceedsLimit).toBe(true);
   });
+
+  it('preserves edited quote summary in RFC 6068 mailto without + spaces while keeping WhatsApp intact', () => {
+    const baseMessage = formatQuoteMessage(validSample);
+    const editedSummary = `${baseMessage}\nNota adicional: Sedes #1 & #2 (100% presencial)? Contacto +51 944 326 402`;
+
+    const links = buildQuoteChannelLinks({
+      message: editedSummary,
+      email: 'dualcomsrl@gmail.com',
+      whatsappNumber: '51944326402',
+      serviceLabel: 'Auditorías legales del SG-SST\nMTPE',
+    });
+
+    expect(links.mailtoHref).toMatch(/^mailto:dualcomsrl@gmail\.com\?subject=.*&body=/);
+    expect(links.mailtoHref).not.toContain('+');
+    expect(links.mailtoHref).toContain('%20');
+    expect(links.mailtoHref).toContain('%0D%0A');
+    expect(links.mailtoHref).toContain('%2B51%20944%20326%20402');
+    expect(links.mailtoHref).toContain('%231%20%26%20%232');
+    expect(links.mailtoHref).toContain('100%25');
+    expect(links.mailtoHref).toContain('%3F');
+
+    const query = links.mailtoHref.split('?')[1] ?? '';
+    const params = Object.fromEntries(query.split('&').map((p) => p.split('=')));
+    expect(params.subject).not.toMatch(/%0[DA]/i);
+    expect(decodeURIComponent(params.subject ?? '')).toBe(
+      'Solicitud de cotización: Auditorías legales del SG-SST MTPE — DUALCOM INGENIEROS',
+    );
+    expect(decodeURIComponent(params.body ?? '')).toBe(editedSummary.replace(/\n/g, '\r\n'));
+
+    // WhatsApp no se altera y conserva su codificación original
+    expect(links.whatsappHref).toMatch(/^https:\/\/wa\.me\/51944326402\?text=/);
+    expect(decodeURIComponent((links.whatsappHref ?? '').split('?text=')[1] ?? '')).toBe(
+      editedSummary,
+    );
+  });
 });
