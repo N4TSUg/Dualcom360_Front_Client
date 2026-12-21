@@ -173,16 +173,28 @@ test.describe('Stage 5 corporate identity, contact, quote assistant, privacy, 40
     expect(summaryValue).toContain('DUALCOM TRAINING');
     expect(summaryValue).not.toContain('Fecha estimada:');
 
-    // Verificar que editar el resumen actualiza dinámicamente los enlaces de WhatsApp y correo
-    const editedNote = `${summaryValue}\nNota adicional: Atención en turno mañana.`;
+    // Verificar que editar el resumen actualiza dinámicamente los enlaces de WhatsApp y correo (RFC 6068)
+    const editedNote = `${summaryValue}\nNota adicional: Atención en turno mañana & tarde (100% presencial) #2? +51 987 654 321`;
     await page.locator('#quote-summary-textarea').fill(editedNote);
 
     const waHref = await page.locator('#quote-whatsapp-link').getAttribute('href');
     expect(waHref).toMatch(/^https:\/\/wa\.me\/51944326402\?text=/);
-    expect(decodeURIComponent(waHref ?? '')).toContain('Nota adicional: Atención en turno mañana.');
+    expect(decodeURIComponent(waHref ?? '')).toContain('Nota adicional: Atención en turno mañana');
     const mailHref = await page.locator('#quote-email-link').getAttribute('href');
-    expect(mailHref).toMatch(/^mailto:dualcomsrl@gmail\.com\?/);
-    expect(decodeURIComponent(mailHref ?? '')).toContain('Nota');
+    expect(mailHref).toMatch(/^mailto:dualcomsrl@gmail\.com\?subject=.*&body=/);
+    expect(mailHref).not.toContain('+');
+    expect(mailHref).toContain('%20');
+    expect(mailHref).toContain('%0D%0A');
+    expect(mailHref).toContain('%2B51%20987%20654%20321');
+    expect(mailHref).toContain('%26');
+    expect(mailHref).toContain('100%25');
+    expect(mailHref).toContain('%232%3F');
+    const mailQuery = (mailHref ?? '').split('?')[1] ?? '';
+    const mailParams = Object.fromEntries(mailQuery.split('&').map((p) => p.split('=')));
+    expect(mailParams.subject).not.toMatch(/%0[DA]/i);
+    expect(decodeURIComponent(mailParams.body ?? '')).toContain(
+      'Nota adicional: Atención en turno mañana & tarde (100% presencial) #2? +51 987 654 321',
+    );
 
     // Probar copia al portapapeles
     await page.locator('#quote-copy-btn').click();
